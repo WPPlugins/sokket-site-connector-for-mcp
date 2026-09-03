@@ -1,0 +1,1086 @@
+# Copyright (C) 2026 BeautifulPlugins
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sokket – Site Connector for MCP 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-03T20:01:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sokket-site-connector-for-mcp\n"
+
+#. Plugin Name of the plugin
+#: sokket-site-connector-for-mcp.php
+#: includes/Admin/Admin.php:209
+msgid "Sokket – Site Connector for MCP"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: sokket-site-connector-for-mcp.php
+msgid "https://beautifulplugins.com/sokket-site-connector-for-mcp/"
+msgstr ""
+
+#. Description of the plugin
+#: sokket-site-connector-for-mcp.php
+msgid "Turn your site into a self-hosted MCP (Model Context Protocol) server so AI clients such as Claude, ChatGPT, and Cursor can connect with permissions you control."
+msgstr ""
+
+#. Author of the plugin
+#: sokket-site-connector-for-mcp.php
+msgid "BeautifulPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: sokket-site-connector-for-mcp.php
+msgid "https://beautifulplugins.com"
+msgstr ""
+
+#: includes/Admin/Admin.php:210
+#: includes/Admin/views/header.php:44
+msgid "Sokket"
+msgstr ""
+
+#: includes/Admin/Admin.php:220
+#: includes/Admin/Admin.php:221
+#: includes/Admin/views/header.php:20
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/Admin.php:229
+#: includes/Admin/Admin.php:230
+#: includes/Admin/views/dashboard.php:83
+#: includes/Admin/views/header.php:21
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/Admin.php:238
+#: includes/Admin/Admin.php:239
+#: includes/Admin/views/header.php:22
+msgid "Connections"
+msgstr ""
+
+#: includes/Admin/Admin.php:275
+#: includes/Admin/views/oauth.php:41
+msgid "General"
+msgstr ""
+
+#: includes/Admin/Admin.php:276
+#: includes/Admin/views/oauth.php:104
+msgid "Access"
+msgstr ""
+
+#: includes/Admin/Admin.php:279
+#: includes/Admin/views/dashboard.php:199
+msgid "OAuth"
+msgstr ""
+
+#: includes/Admin/Admin.php:280
+#: includes/Admin/views/clients.php:62
+msgid "Connect your AI client"
+msgstr ""
+
+#: includes/Admin/Admin.php:369
+msgid "Copied!"
+msgstr ""
+
+#: includes/Admin/Admin.php:370
+msgid "Copy failed — select and copy manually."
+msgstr ""
+
+#: includes/Admin/Admin.php:371
+msgid "Testing…"
+msgstr ""
+
+#: includes/Admin/Admin.php:372
+msgid "Endpoint reachable. Authentication is enforced as expected."
+msgstr ""
+
+#: includes/Admin/Admin.php:373
+msgid "Endpoint reachable and responding to MCP requests."
+msgstr ""
+
+#: includes/Admin/Admin.php:374
+msgid "Endpoint did not return a JSON response. A security plugin, firewall, or permalink issue may be blocking the REST API."
+msgstr ""
+
+#: includes/Admin/Admin.php:375
+msgid "Could not reach the endpoint from your browser."
+msgstr ""
+
+#: includes/Admin/Admin.php:376
+msgid "The server is disabled. Enable it and save first."
+msgstr ""
+
+#: includes/Admin/Admin.php:612
+msgid "Settings saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:613
+msgid "Token created. Copy it now — it will not be shown again."
+msgstr ""
+
+#: includes/Admin/Admin.php:614
+msgid "Token permissions updated."
+msgstr ""
+
+#: includes/Admin/Admin.php:615
+msgid "Token revoked."
+msgstr ""
+
+#: includes/Admin/Admin.php:616
+msgid "Token deleted."
+msgstr ""
+
+#: includes/Admin/Admin.php:617
+msgid "A label and a user are required to create a token."
+msgstr ""
+
+#: includes/Admin/Admin.php:618
+msgid "The token could not be created."
+msgstr ""
+
+#: includes/Admin/Admin.php:619
+msgid "That token no longer exists."
+msgstr ""
+
+#: includes/Admin/Admin.php:620
+msgid "Activity log cleared."
+msgstr ""
+
+#: includes/Admin/Admin.php:622
+msgid "OAuth client created."
+msgstr ""
+
+#: includes/Admin/Admin.php:623
+msgid "OAuth client deleted, along with every connection it held."
+msgstr ""
+
+#: includes/Admin/Admin.php:624
+msgid "A name and at least one valid redirect URI are required. Plaintext HTTP is only allowed on localhost."
+msgstr ""
+
+#: includes/Admin/Admin.php:625
+msgid "Connection revoked. The client must be authorized again."
+msgstr ""
+
+#: includes/Admin/Admin.php:643
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/Admin/views/access.php:21
+msgid "Your new token"
+msgstr ""
+
+#: includes/Admin/views/access.php:22
+msgid "Copy it now. For security, it is stored only as a hash and cannot be shown again."
+msgstr ""
+
+#: includes/Admin/views/access.php:26
+msgid "Copy token"
+msgstr ""
+
+#. translators: %s: token label.
+#: includes/Admin/views/access.php:38
+#, php-format
+msgid "Edit permissions: %s"
+msgstr ""
+
+#: includes/Admin/views/access.php:58
+msgid "Update permissions"
+msgstr ""
+
+#: includes/Admin/views/access.php:68
+#: includes/OAuth/Consent.php:385
+msgid "Cancel"
+msgstr ""
+
+#: includes/Admin/views/access.php:74
+#: includes/Admin/views/access.php:124
+msgid "Create token"
+msgstr ""
+
+#: includes/Admin/views/access.php:83
+#: includes/Admin/views/access.php:138
+msgid "Label"
+msgstr ""
+
+#: includes/Admin/views/access.php:87
+msgid "e.g. Claude Code on my laptop"
+msgstr ""
+
+#: includes/Admin/views/access.php:92
+msgid "Run as user"
+msgstr ""
+
+#: includes/Admin/views/access.php:107
+msgid "Every request with this token runs as this user and can never exceed their capabilities."
+msgstr ""
+
+#: includes/Admin/views/access.php:130
+msgid "Tokens"
+msgstr ""
+
+#: includes/Admin/views/access.php:133
+msgid "No tokens yet. Create one above to connect an AI client."
+msgstr ""
+
+#: includes/Admin/views/access.php:139
+#: includes/Admin/views/dashboard.php:224
+msgid "Token"
+msgstr ""
+
+#: includes/Admin/views/access.php:140
+#: includes/Admin/views/general.php:94
+#: includes/Admin/views/oauth.php:103
+msgid "User"
+msgstr ""
+
+#: includes/Admin/views/access.php:141
+#: includes/Admin/views/partials/tool-checkboxes.php:15
+msgid "Scope"
+msgstr ""
+
+#: includes/Admin/views/access.php:142
+msgid "Created (UTC)"
+msgstr ""
+
+#: includes/Admin/views/access.php:143
+msgid "Last used (UTC)"
+msgstr ""
+
+#: includes/Admin/views/access.php:144
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/views/access.php:160
+msgid "revoked"
+msgstr ""
+
+#: includes/Admin/views/access.php:163
+#: includes/Admin/views/dashboard.php:203
+#: includes/Admin/views/dashboard.php:228
+msgid "read-write"
+msgstr ""
+
+#: includes/Admin/views/access.php:163
+#: includes/Admin/views/dashboard.php:203
+#: includes/Admin/views/dashboard.php:228
+msgid "read-only"
+msgstr ""
+
+#. translators: %d: number of allowed tools.
+#: includes/Admin/views/access.php:168
+#, php-format
+msgid "%d tool"
+msgid_plural "%d tools"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/views/access.php:189
+msgid "Edit"
+msgstr ""
+
+#: includes/Admin/views/access.php:195
+#: includes/Admin/views/oauth.php:141
+msgid "Revoke"
+msgstr ""
+
+#: includes/Admin/views/access.php:202
+#: includes/Admin/views/oauth.php:195
+msgid "Delete"
+msgstr ""
+
+#: includes/Admin/views/access.php:213
+msgid "WordPress Application Passwords also work as an alternative: they authenticate with the user’s full capabilities and all tools enabled."
+msgstr ""
+
+#: includes/Admin/views/aside.php:19
+msgid "AI Content Writer"
+msgstr ""
+
+#: includes/Admin/views/aside.php:20
+msgid "Automatic Content Generator and Auto Poster"
+msgstr ""
+
+#: includes/Admin/views/aside.php:24
+msgid "Bloqra Blocks"
+msgstr ""
+
+#: includes/Admin/views/aside.php:25
+msgid "Gutenberg Blocks & Page Builder for Block Editor"
+msgstr ""
+
+#: includes/Admin/views/aside.php:29
+msgid "Send Emails"
+msgstr ""
+
+#: includes/Admin/views/aside.php:30
+msgid "Newsletters, Automation & Email Marketing for WordPress"
+msgstr ""
+
+#: includes/Admin/views/aside.php:35
+msgid "Image Generator"
+msgstr ""
+
+#: includes/Admin/views/aside.php:36
+msgid "Automatic Image Generator for WordPress"
+msgstr ""
+
+#: includes/Admin/views/aside.php:40
+msgid "UTM Manager"
+msgstr ""
+
+#: includes/Admin/views/aside.php:41
+msgid "UTM Tracking, Lead Attribution & Campaign Analytics"
+msgstr ""
+
+#: includes/Admin/views/aside.php:58
+msgid "Support &amp; Documentation"
+msgstr ""
+
+#: includes/Admin/views/aside.php:59
+msgid "Stuck connecting a client, or unsure which tools to allow? Browse the docs or reach out — we are happy to help."
+msgstr ""
+
+#: includes/Admin/views/aside.php:61
+msgid "Get Support"
+msgstr ""
+
+#: includes/Admin/views/aside.php:62
+msgid "Read the Docs"
+msgstr ""
+
+#: includes/Admin/views/aside.php:68
+msgid "Popular plugins you may choose"
+msgstr ""
+
+#: includes/Admin/views/clients.php:19
+msgid "Claude Code"
+msgstr ""
+
+#: includes/Admin/views/clients.php:20
+msgid "Run this command in your terminal, replacing YOUR_TOKEN with a token from the Access tab:"
+msgstr ""
+
+#: includes/Admin/views/clients.php:24
+msgid "Claude Desktop"
+msgstr ""
+
+#: includes/Admin/views/clients.php:25
+msgid "Settings → Connectors → Add custom connector, then paste this URL. Leave Client ID and Client Secret blank — the connector configures itself and asks you to sign in and approve. This requires OAuth to be enabled on the General tab."
+msgstr ""
+
+#: includes/Admin/views/clients.php:30
+msgid "Claude Desktop (bearer token)"
+msgstr ""
+
+#: includes/Admin/views/clients.php:31
+msgid "Use this instead if you would rather not enable OAuth. It proxies through mcp-remote and needs Node.js. On Windows the cmd wrapper and the environment variable are both required — Claude Desktop strips spaces inside args. Add it to claude_desktop_config.json:"
+msgstr ""
+
+#: includes/Admin/views/clients.php:35
+msgid "ChatGPT"
+msgstr ""
+
+#: includes/Admin/views/clients.php:36
+msgid "In ChatGPT: Settings → Connectors → Create (developer mode). Paste the endpoint URL below, choose \"Bearer\" authentication, and enter a token from the Access tab:"
+msgstr ""
+
+#: includes/Admin/views/clients.php:40
+msgid "Cursor"
+msgstr ""
+
+#: includes/Admin/views/clients.php:41
+msgid "Add this to .cursor/mcp.json (project) or ~/.cursor/mcp.json (global):"
+msgstr ""
+
+#: includes/Admin/views/clients.php:45
+msgid "VS Code"
+msgstr ""
+
+#: includes/Admin/views/clients.php:46
+msgid "Add this to .vscode/mcp.json in your workspace:"
+msgstr ""
+
+#: includes/Admin/views/clients.php:50
+msgid "Windsurf"
+msgstr ""
+
+#: includes/Admin/views/clients.php:51
+msgid "Add this to ~/.codeium/windsurf/mcp_config.json:"
+msgstr ""
+
+#: includes/Admin/views/clients.php:55
+msgid "Other (generic MCP client)"
+msgstr ""
+
+#: includes/Admin/views/clients.php:56
+msgid "Use these connection details in any MCP-compatible client:"
+msgstr ""
+
+#: includes/Admin/views/clients.php:65
+msgid "Every client connects to the same endpoint — only the setup steps differ. Create a token on the Access tab first."
+msgstr ""
+
+#: includes/Admin/views/clients.php:69
+msgid "Your client:"
+msgstr ""
+
+#: includes/Admin/views/clients.php:83
+#: includes/Admin/views/general.php:62
+#: includes/Admin/views/oauth.php:52
+#: includes/Admin/views/oauth.php:58
+#: includes/Admin/views/oauth.php:64
+#: includes/Admin/views/oauth.php:80
+#: includes/Admin/views/oauth.php:86
+msgid "Copy"
+msgstr ""
+
+#: includes/Admin/views/clients.php:90
+msgid "This plugin never connects to any AI provider. Your AI client connects to your site, authenticated with your token, and can only use the tools that token allows."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:44
+msgid "Active tokens"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:48
+msgid "OAuth connections"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:52
+msgid "Tools available"
+msgstr ""
+
+#. translators: %s: user display name.
+#: includes/Admin/views/dashboard.php:68
+#, php-format
+msgid "👋 Hello %s"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:74
+msgid "Welcome to Sokket"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:75
+msgid "Your site is its own MCP server. Connect Claude, ChatGPT, Cursor or any MCP client straight to WordPress — with the tools and permissions you decide, and no data ever sent to an AI vendor by this plugin."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:79
+msgid "Connect a client"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:100
+msgid "Server Status"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:101
+msgid "Where MCP clients reach this site, and how they are allowed to authenticate."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:104
+msgid "Configure"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:111
+msgid "MCP server"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:113
+#: includes/Admin/views/dashboard.php:119
+#: includes/Admin/views/general.php:20
+#: includes/Admin/views/oauth.php:23
+msgid "Enabled"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:113
+#: includes/Admin/views/dashboard.php:119
+#: includes/Admin/views/general.php:20
+#: includes/Admin/views/oauth.php:23
+msgid "Disabled"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:117
+#: includes/Admin/views/oauth.php:19
+msgid "OAuth 2.1"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:123
+#: includes/Admin/views/general.php:58
+#: includes/Admin/views/oauth.php:50
+msgid "Endpoint URL"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:132
+msgid "Recent Activity"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:134
+msgid "View all"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:140
+msgid "No tool calls recorded yet. Once a client connects and runs a tool, it will show up here."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:154
+msgid "UTC"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:168
+msgid "Active Connections"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:170
+msgid "Manage"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:177
+msgid "Nothing is connected yet."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:178
+msgid "Create a token"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:179
+msgid "or enable OAuth to let a client sign in."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:239
+msgid "Join Our Community"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:240
+msgid "Get the latest updates, tutorials and news. Have a question or want to say hi? Come join us!"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:246
+msgid "Facebook"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:252
+msgid "LinkedIn"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:258
+msgid "YouTube"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:264
+msgid "Enjoying the plugin?"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:266
+msgid "5 out of 5 stars"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:272
+msgid "Leave a Review"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:276
+msgid "A 5-star review takes a minute and helps us grow and keep improving the plugin. Thank you!"
+msgstr ""
+
+#: includes/Admin/views/general.php:16
+msgid "Server status"
+msgstr ""
+
+#: includes/Admin/views/general.php:31
+msgid "Enable MCP server"
+msgstr ""
+
+#: includes/Admin/views/general.php:36
+msgid "Accept authenticated MCP connections on this site"
+msgstr ""
+
+#: includes/Admin/views/general.php:39
+msgid "While disabled, every request to the endpoint is rejected before it is parsed."
+msgstr ""
+
+#: includes/Admin/views/general.php:45
+msgid "Enable OAuth 2.1"
+msgstr ""
+
+#: includes/Admin/views/general.php:50
+msgid "Let clients connect with the endpoint URL alone, approved by sign-in"
+msgstr ""
+
+#: includes/Admin/views/general.php:53
+msgid "Required by connector interfaces that have no field for a bearer token, such as Claude Desktop. Manually issued tokens keep working either way."
+msgstr ""
+
+#: includes/Admin/views/general.php:67
+#: includes/Admin/views/general.php:70
+msgid "Test connection"
+msgstr ""
+
+#: includes/Admin/views/general.php:74
+msgid "Sends an MCP handshake to your own endpoint from this browser and reports the result."
+msgstr ""
+
+#: includes/Admin/views/general.php:80
+msgid "Save changes"
+msgstr ""
+
+#: includes/Admin/views/general.php:85
+msgid "Recent activity"
+msgstr ""
+
+#: includes/Admin/views/general.php:88
+msgid "No tool calls recorded yet."
+msgstr ""
+
+#: includes/Admin/views/general.php:93
+msgid "Time (UTC)"
+msgstr ""
+
+#: includes/Admin/views/general.php:95
+msgid "Tool"
+msgstr ""
+
+#: includes/Admin/views/general.php:96
+msgid "Outcome"
+msgstr ""
+
+#: includes/Admin/views/general.php:119
+msgid "Clear activity log"
+msgstr ""
+
+#: includes/Admin/views/header.php:49
+msgid "Primary"
+msgstr ""
+
+#: includes/Admin/views/header.php:63
+msgid "Support"
+msgstr ""
+
+#. translators: %s: link to the General tab.
+#: includes/Admin/views/oauth.php:32
+#, php-format
+msgid "Turn OAuth on from the %s tab. Until then the discovery documents return 404 and connector interfaces cannot configure themselves."
+msgstr ""
+
+#: includes/Admin/views/oauth.php:46
+msgid "Clients discover everything they need from the endpoint URL. Each connection is approved by a signed-in user, acts as that user, and can be revoked below."
+msgstr ""
+
+#: includes/Admin/views/oauth.php:56
+msgid "Discovery document"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:62
+msgid "Authorization endpoint"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:73
+msgid "Client credentials"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:74
+msgid "Copy the secret now. It is stored only as a hash and cannot be shown again."
+msgstr ""
+
+#: includes/Admin/views/oauth.php:78
+#: includes/Admin/views/oauth.php:161
+msgid "Client ID"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:84
+#: includes/Admin/views/oauth.php:233
+msgid "Client secret"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:94
+msgid "Active connections"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:97
+msgid "No client has been authorized yet."
+msgstr ""
+
+#: includes/Admin/views/oauth.php:102
+msgid "Client"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:105
+msgid "Approved (UTC)"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:106
+#: includes/Admin/views/oauth.php:164
+msgid "Last used"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:128
+#: includes/OAuth/Consent.php:359
+msgid "Read-only"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:130
+#: includes/OAuth/Consent.php:368
+msgid "Full access"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:152
+msgid "Registered clients"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:154
+msgid "Clients that discover this site register themselves automatically. Add one by hand only for an interface that asks you to paste a client ID and secret."
+msgstr ""
+
+#: includes/Admin/views/oauth.php:160
+#: includes/Admin/views/oauth.php:213
+msgid "Name"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:162
+#: includes/Admin/views/oauth.php:222
+msgid "Redirect URIs"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:163
+msgid "Origin"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:184
+msgid "Added by admin"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:186
+msgid "Self-registered"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:204
+msgid "Add a client manually"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:217
+msgid "e.g. Claude Desktop"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:228
+msgid "One per line, matched exactly. HTTPS only, except on localhost."
+msgstr ""
+
+#: includes/Admin/views/oauth.php:237
+msgid "Issue a client secret"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:240
+msgid "Only for interfaces that ask for one. Apps that cannot keep a secret should rely on PKCE instead."
+msgstr ""
+
+#: includes/Admin/views/oauth.php:246
+msgid "Create client"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:19
+msgid "Read-only — block every write tool for this token, even if checked below"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:24
+#: includes/Admin/views/partials/tool-checkboxes.php:27
+msgid "Allowed tools"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:38
+msgid "write"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:40
+msgid "read"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:47
+msgid "Write tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:90
+msgid "Authentication required. Provide a bearer token or an Application Password."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:110
+msgid "OAuth connections are disabled on this site."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:120
+msgid "The access token is invalid, expired, or revoked."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:129
+msgid "The user bound to this connection no longer exists."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:171
+msgid "Invalid or revoked token."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:180
+msgid "The user bound to this token no longer exists."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:271
+msgid "Rate limit exceeded. Try again in a minute."
+msgstr ""
+
+#: includes/Auth/PermissionGuard.php:37
+msgid "This token is not permitted to call this tool."
+msgstr ""
+
+#: includes/Auth/PermissionGuard.php:44
+msgid "The connected user lacks the capability required by this tool."
+msgstr ""
+
+#: includes/Auth/TokenManager.php:46
+msgid "The selected user does not exist."
+msgstr ""
+
+#: includes/Auth/TokenManager.php:69
+msgid "Failed to create the token."
+msgstr ""
+
+#: includes/Mcp/Server.php:225
+msgid "The tool failed with an internal error."
+msgstr ""
+
+#: includes/OAuth/ClientRepository.php:55
+msgid "Unnamed client"
+msgstr ""
+
+#: includes/OAuth/ClientRepository.php:91
+msgid "Failed to register the client."
+msgstr ""
+
+#: includes/OAuth/ClientRepository.php:127
+msgid "Redirect URIs must be absolute."
+msgstr ""
+
+#: includes/OAuth/ClientRepository.php:132
+msgid "Redirect URIs must not contain a fragment."
+msgstr ""
+
+#: includes/OAuth/ClientRepository.php:140
+msgid "That redirect URI scheme is not allowed."
+msgstr ""
+
+#: includes/OAuth/ClientRepository.php:144
+msgid "Plaintext HTTP redirect URIs are only allowed on loopback addresses."
+msgstr ""
+
+#: includes/OAuth/ClientRepository.php:155
+msgid "At least one valid redirect URI is required."
+msgstr ""
+
+#: includes/OAuth/Consent.php:80
+msgid "This site is not accepting OAuth connections."
+msgstr ""
+
+#: includes/OAuth/Consent.php:141
+msgid "Missing client_id."
+msgstr ""
+
+#: includes/OAuth/Consent.php:146
+msgid "Unknown client. It may have been removed by an administrator."
+msgstr ""
+
+#: includes/OAuth/Consent.php:150
+msgid "The redirect URI does not match any registered for this client."
+msgstr ""
+
+#: includes/OAuth/Consent.php:225
+msgid "This authorization form expired. Start the connection again from your client."
+msgstr ""
+
+#: includes/OAuth/Consent.php:229
+msgid "You must be signed in to approve a connection."
+msgstr ""
+
+#: includes/OAuth/Consent.php:327
+#: includes/OAuth/Consent.php:329
+msgid "Authorize connection"
+msgstr ""
+
+#. translators: 1: client application name, 2: site name.
+#: includes/OAuth/Consent.php:335
+#, php-format
+msgid "%1$s wants to connect to %2$s through the Model Context Protocol."
+msgstr ""
+
+#. translators: %s: WordPress username.
+#: includes/OAuth/Consent.php:346
+#, php-format
+msgid "It will act as %s and can never exceed that account's permissions."
+msgstr ""
+
+#: includes/OAuth/Consent.php:354
+msgid "Access level"
+msgstr ""
+
+#: includes/OAuth/Consent.php:360
+msgid "Browse posts, search content, and inspect site information. Nothing can be changed."
+msgstr ""
+
+#: includes/OAuth/Consent.php:369
+msgid "Everything above, plus creating and updating posts and pages."
+msgstr ""
+
+#: includes/OAuth/Consent.php:382
+msgid "Approve"
+msgstr ""
+
+#: includes/OAuth/Consent.php:391
+msgid "You can revoke this connection at any time from the MCP Connector settings."
+msgstr ""
+
+#: includes/OAuth/Consent.php:407
+#: includes/OAuth/Consent.php:408
+msgid "Authorization failed"
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:106
+#: includes/OAuth/RestEndpoints.php:165
+msgid "OAuth is not enabled on this site."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:110
+msgid "Registration rate limit exceeded. Try again later."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:115
+msgid "redirect_uris is required."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:183
+msgid "Unsupported grant_type."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:208
+#: includes/OAuth/RestEndpoints.php:251
+msgid "The approving user no longer exists."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:243
+msgid "The refresh token is invalid or expired."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:247
+msgid "The refresh token belongs to a different client."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:319
+msgid "client_id is required."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:324
+msgid "Unknown client."
+msgstr ""
+
+#: includes/OAuth/RestEndpoints.php:328
+msgid "Client authentication failed."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:97
+msgid "Failed to issue an authorization code."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:121
+#: includes/OAuth/TokenRepository.php:130
+msgid "The authorization code is invalid."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:137
+msgid "The authorization code has already been used."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:141
+msgid "The authorization code has expired."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:145
+msgid "The authorization code was issued to a different client."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:149
+msgid "The redirect URI does not match the authorization request."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:153
+msgid "PKCE verification failed."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:254
+msgid "Failed to issue an access token."
+msgstr ""
+
+#: includes/OAuth/TokenRepository.php:272
+msgid "Failed to issue a refresh token."
+msgstr ""
+
+#: includes/Rest/Controller.php:182
+msgid "The MCP server is disabled on this site."
+msgstr ""
+
+#: includes/Rest/Controller.php:197
+msgid "Cross-origin requests are not allowed."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:326
+msgid "No readable PHP error log file is configured on this server."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:338
+msgid "The PHP error log could not be read."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:369
+msgid "Invalid post status filter."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:425
+#: includes/Tools/CoreTools.php:565
+msgid "Post not found."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:429
+msgid "You are not allowed to access this post."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:460
+msgid "A search query is required."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:516
+msgid "A title is required."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:569
+msgid "You are not allowed to edit this post."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:595
+msgid "Provide at least one field to update."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:623
+msgid "Unknown post type."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:627
+msgid "You are not allowed to work with this post type."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:646
+msgid "Status must be draft, pending, private, or publish."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:652
+msgid "You are not allowed to publish this post type."
+msgstr ""

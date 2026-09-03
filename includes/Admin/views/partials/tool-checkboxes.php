@@ -1,0 +1,50 @@
+<?php
+/**
+ * Shared tool allowlist + read-only fields for token forms.
+ *
+ * @package SOKKET
+ *
+ * @var array[] $tools                Registered tool definitions.
+ * @var array   $sokket_checked_tools Tool names to pre-check.
+ * @var bool    $sokket_read_only     Whether the read-only box is checked.
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<tr>
+	<th scope="row"><?php esc_html_e( 'Scope', 'sokket-site-connector-for-mcp' ); ?></th>
+	<td>
+		<label>
+			<input type="checkbox" name="sokket_read_only" value="1" <?php checked( $sokket_read_only ); ?> />
+			<?php esc_html_e( 'Read-only — block every write tool for this token, even if checked below', 'sokket-site-connector-for-mcp' ); ?>
+		</label>
+	</td>
+</tr>
+<tr>
+	<th scope="row"><?php esc_html_e( 'Allowed tools', 'sokket-site-connector-for-mcp' ); ?></th>
+	<td>
+		<fieldset class="sokket-tools">
+			<legend class="screen-reader-text"><?php esc_html_e( 'Allowed tools', 'sokket-site-connector-for-mcp' ); ?></legend>
+			<?php foreach ( $tools as $sokket_tool ) : ?>
+				<label class="sokket-tool">
+					<input
+						type="checkbox"
+						name="sokket_tools[]"
+						value="<?php echo esc_attr( $sokket_tool['name'] ); ?>"
+						<?php checked( in_array( $sokket_tool['name'], $sokket_checked_tools, true ) ); ?>
+					/>
+					<code><?php echo esc_html( $sokket_tool['name'] ); ?></code>
+					<?php if ( ! empty( $sokket_tool['is_write'] ) ) : ?>
+						<span class="sokket-badge sokket-badge-write"><?php esc_html_e( 'write', 'sokket-site-connector-for-mcp' ); ?></span>
+					<?php else : ?>
+						<span class="sokket-badge sokket-badge-read"><?php esc_html_e( 'read', 'sokket-site-connector-for-mcp' ); ?></span>
+					<?php endif; ?>
+					<span class="description"><?php echo esc_html( $sokket_tool['description'] ); ?></span>
+				</label>
+			<?php endforeach; ?>
+		</fieldset>
+		<p class="description">
+			<?php esc_html_e( 'Write tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user.', 'sokket-site-connector-for-mcp' ); ?>
+		</p>
+	</td>
+</tr>

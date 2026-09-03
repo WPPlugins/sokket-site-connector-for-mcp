@@ -1,0 +1,28 @@
+{
+  "name": "beautifulplugins/sokket-site-connector-for-mcp",
+  "description": "A lightweight, self-hosted MCP (Model Context Protocol) server for WordPress.",
+  "homepage": "https://beautifulplugins.com/sokket-site-connector-for-mcp/",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "prefer-stable": true,
+  "minimum-stability": "dev",
+  "require": {
+    "php": ">=7.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "SOKKET\\": "includes/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "allow-plugins": {
+      "composer/*": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "scripts": {
+    "makepot": "wp --allow-root i18n make-pot . --include=*.php,includes --exclude=vendor,node_modules,src,assets --domain=sokket-site-connector-for-mcp"
+  }
+}

@@ -1,0 +1,260 @@
+<?php
+/**
+ * MCP server core.
+ *
+ * @package SOKKET
+ */
+
+namespace SOKKET\Mcp;
+
+use SOKKET\Audit\AuditLog;
+use SOKKET\Auth\PermissionGuard;
+use SOKKET\Rest\JsonRpc;
+use SOKKET\Tools\Registry;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Dispatches JSON-RPC messages to MCP method handlers.
+ *
+ * @since 1.0.0
+ */
+class Server {
+
+	const SERVER_NAME = 'sokket-site-connector-for-mcp';
+
+	/**
+	 * Supported protocol versions, newest first.
+	 */
+	const SUPPORTED_PROTOCOL_VERSIONS = array( '2025-11-25', '2025-06-18', '2025-03-26' );
+
+	/**
+	 * Tool registry.
+	 *
+	 * @var Registry
+	 */
+	private $registry;
+
+	/**
+	 * Permission guard.
+	 *
+	 * @var PermissionGuard
+	 */
+	private $guard;
+
+	/**
+	 * Audit log.
+	 *
+	 * @var AuditLog
+	 */
+	private $audit;
+
+	/**
+	 * Protocol version negotiated by the last initialize call.
+	 *
+	 * @var string
+	 */
+	private $negotiated_version = '';
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Registry        $registry Tool registry.
+	 * @param PermissionGuard $guard    Permission guard.
+	 * @param AuditLog        $audit    Audit log.
+	 */
+	public function __construct( Registry $registry, PermissionGuard $guard, AuditLog $audit ) {
+		$this->registry = $registry;
+		$this->guard    = $guard;
+		$this->audit    = $audit;
+	}
+
+	/**
+	 * Get the protocol version negotiated by the last initialize call.
+	 *
+	 * @since 1.0.0
+	 * @return string Empty string when initialize has not run in this request.
+	 */
+	public function get_negotiated_version() {
+		return $this->negotiated_version;
+	}
+
+	/**
+	 * Handle one normalized JSON-RPC message.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $message Normalized message from JsonRpc::parse().
+	 * @param array $context Authenticated request context.
+	 * @return array|null JSON-RPC response object, or null for notifications.
+	 */
+	public function handle( array $message, array $context ) {
+		$is_notification = JsonRpc::is_notification( $message );
+		$id              = $is_notification ? null : $message['id'];
+		$method          = $message['method'];
+		$params          = $message['params'];
+
+		// Notifications receive no response; only the initialized/cancelled
+		// no-ops are recognized.
+		if ( $is_notification ) {
+			return null;
+		}
+
+		switch ( $method ) {
+			case 'initialize':
+				return $this->handle_initialize( $id, $params );
+
+			case 'ping':
+				return JsonRpc::success( $id, new \stdClass() );
+
+			case 'tools/list':
+				return $this->handle_tools_list( $id, $context );
+
+			case 'tools/call':
+				return $this->handle_tools_call( $id, $params, $context );
+
+			default:
+				return JsonRpc::error( $id, JsonRpc::METHOD_NOT_FOUND, 'Method not found: ' . $method );
+		}
+	}
+
+	/**
+	 * Handle the initialize handshake.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param mixed $id     Request id.
+	 * @param array $params Request params.
+	 * @return array
+	 */
+	private function handle_initialize( $id, array $params ) {
+		$requested = isset( $params['protocolVersion'] ) && is_string( $params['protocolVersion'] ) ? $params['protocolVersion'] : '';
+
+		// Per spec: echo a supported requested version, otherwise reply with
+		// the latest version this server supports.
+		$this->negotiated_version = in_array( $requested, self::SUPPORTED_PROTOCOL_VERSIONS, true )
+			? $requested
+			: self::SUPPORTED_PROTOCOL_VERSIONS[0];
+
+		return JsonRpc::success(
+			$id,
+			array(
+				'protocolVersion' => $this->negotiated_version,
+				'capabilities'    => array(
+					'tools' => array( 'listChanged' => false ),
+				),
+				'serverInfo'      => array(
+					'name'    => self::SERVER_NAME,
+					'title'   => 'Sokket – Site Connector for MCP',
+					'version' => SOKKET_VERSION,
+				),
+			)
+		);
+	}
+
+	/**
+	 * Handle tools/list.
+	 *
+	 * Only tools the token allows and the user has capability for are listed.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param mixed $id      Request id.
+	 * @param array $context Request context.
+	 * @return array
+	 */
+	private function handle_tools_list( $id, array $context ) {
+		$tools = array();
+
+		foreach ( $this->registry->get_tools() as $tool ) {
+			if ( ! $this->guard->tool_allowed( $context, $tool ) ) {
+				continue;
+			}
+
+			if ( ! current_user_can( $tool['capability'] ) ) {
+				continue;
+			}
+
+			$tools[] = array(
+				'name'        => $tool['name'],
+				'description' => $tool['description'],
+				'inputSchema' => empty( $tool['input_schema'] )
+					? array(
+						'type'       => 'object',
+						'properties' => new \stdClass(),
+					)
+					: $tool['input_schema'],
+				'annotations' => array(
+					'readOnlyHint' => empty( $tool['is_write'] ),
+				),
+			);
+		}
+
+		return JsonRpc::success( $id, array( 'tools' => $tools ) );
+	}
+
+	/**
+	 * Handle tools/call.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param mixed $id      Request id.
+	 * @param array $params  Request params.
+	 * @param array $context Request context.
+	 * @return array
+	 */
+	private function handle_tools_call( $id, array $params, array $context ) {
+		$name = isset( $params['name'] ) && is_string( $params['name'] ) ? sanitize_key( $params['name'] ) : '';
+		$args = isset( $params['arguments'] ) && is_array( $params['arguments'] ) ? $params['arguments'] : array();
+
+		$tool = $this->registry->get_tool( $name );
+		if ( null === $tool ) {
+			return JsonRpc::error( $id, JsonRpc::INVALID_PARAMS, 'Unknown tool: ' . $name );
+		}
+
+		$allowed = $this->guard->can_call( $context, $tool );
+		if ( is_wp_error( $allowed ) ) {
+			$this->audit->record( $context, $name, 'denied' );
+
+			return JsonRpc::error( $id, JsonRpc::FORBIDDEN, $allowed->get_error_message() );
+		}
+
+		try {
+			$result = call_user_func( $tool['callback'], $args );
+		} catch ( \Throwable $e ) {
+			$result = new \WP_Error( 'sokket_tool_exception', __( 'The tool failed with an internal error.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		if ( is_wp_error( $result ) ) {
+			$this->audit->record( $context, $name, 'error' );
+
+			return JsonRpc::success(
+				$id,
+				array(
+					'content' => array(
+						array(
+							'type' => 'text',
+							'text' => $result->get_error_message(),
+						),
+					),
+					'isError' => true,
+				)
+			);
+		}
+
+		$this->audit->record( $context, $name, 'success' );
+
+		return JsonRpc::success(
+			$id,
+			array(
+				'content' => array(
+					array(
+						'type' => 'text',
+						'text' => (string) wp_json_encode( $result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
+					),
+				),
+				'isError' => false,
+			)
+		);
+	}
+}
