@@ -29,6 +29,7 @@ final class CoreTools {
 				'description'  => 'Get an overview of the site: WordPress version, PHP version, active theme, environment type, and debug settings.',
 				'capability'   => 'manage_options',
 				'is_write'     => false,
+				'group'        => 'site',
 				'callback'     => array( __CLASS__, 'get_site_info' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -40,6 +41,7 @@ final class CoreTools {
 				'description'  => 'List installed plugins with their version, active state, and available updates.',
 				'capability'   => 'activate_plugins',
 				'is_write'     => false,
+				'group'        => 'site',
 				'callback'     => array( __CLASS__, 'list_plugins' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -51,6 +53,7 @@ final class CoreTools {
 				'description'  => 'List installed themes with their version and whether they are active.',
 				'capability'   => 'switch_themes',
 				'is_write'     => false,
+				'group'        => 'site',
 				'callback'     => array( __CLASS__, 'list_themes' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -62,6 +65,7 @@ final class CoreTools {
 				'description'  => 'Read the last lines of the PHP error log configured on the server (the path from ini_get("error_log") only). Useful for debugging.',
 				'capability'   => 'manage_options',
 				'is_write'     => false,
+				'group'        => 'site',
 				'callback'     => array( __CLASS__, 'get_php_error_log_tail' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -80,6 +84,7 @@ final class CoreTools {
 				'description'  => 'List posts or pages with id, title, status, and dates. Supports pagination.',
 				'capability'   => 'edit_posts',
 				'is_write'     => false,
+				'group'        => 'content',
 				'callback'     => array( __CLASS__, 'list_posts' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -111,6 +116,7 @@ final class CoreTools {
 				'description'  => 'Get one post or page in full, including its content.',
 				'capability'   => 'edit_posts',
 				'is_write'     => false,
+				'group'        => 'content',
 				'callback'     => array( __CLASS__, 'get_post' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -128,6 +134,7 @@ final class CoreTools {
 				'description'  => 'Search post and page titles and content for a keyword.',
 				'capability'   => 'edit_posts',
 				'is_write'     => false,
+				'group'        => 'content',
 				'callback'     => array( __CLASS__, 'search_content' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -155,6 +162,7 @@ final class CoreTools {
 				'description'  => 'Create a new post or page. Created as draft unless another status is requested and permitted.',
 				'capability'   => 'edit_posts',
 				'is_write'     => true,
+				'group'        => 'content',
 				'callback'     => array( __CLASS__, 'create_post' ),
 				'input_schema' => array(
 					'type'       => 'object',
@@ -188,6 +196,7 @@ final class CoreTools {
 				'description'  => 'Update the title, content, excerpt, or status of an existing post or page.',
 				'capability'   => 'edit_posts',
 				'is_write'     => true,
+				'group'        => 'content',
 				'callback'     => array( __CLASS__, 'update_post' ),
 				'input_schema' => array(
 					'type'       => 'object',

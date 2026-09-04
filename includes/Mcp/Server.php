@@ -242,7 +242,12 @@ class Server {
 			);
 		}
 
-		$this->audit->record( $context, $name, 'success' );
+		// Tools that act on a single object return its id, which the audit log
+		// records so an upload or moderation action can be traced. Arguments
+		// are still never stored.
+		$object_id = isset( $result['id'] ) && is_numeric( $result['id'] ) ? (int) $result['id'] : 0;
+
+		$this->audit->record( $context, $name, 'success', $object_id );
 
 		return JsonRpc::success(
 			$id,

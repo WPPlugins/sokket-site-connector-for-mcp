@@ -149,6 +149,10 @@ $sokket_hero_stats = array(
 									<span class="sokket-feed__body">
 										<code class="sokket-feed__tool"><?php echo esc_html( $sokket_row['tool_name'] ); ?></code>
 										<span class="sokket-feed__meta">
+											<?php if ( ! empty( $sokket_row['object_id'] ) ) : ?>
+												<?php echo esc_html( '#' . (int) $sokket_row['object_id'] ); ?>
+												&middot;
+											<?php endif; ?>
 											<?php echo esc_html( $sokket_row_user ? $sokket_row_user->user_login : '—' ); ?>
 											&middot;
 											<?php echo esc_html( $sokket_row['created_at'] ); ?> <?php esc_html_e( 'UTC', 'sokket-site-connector-for-mcp' ); ?>

@@ -137,6 +137,7 @@ final class Installer {
 			user_id bigint(20) unsigned NOT NULL DEFAULT 0,
 			tool_name varchar(190) NOT NULL,
 			outcome varchar(20) NOT NULL DEFAULT 'success',
+			object_id bigint(20) unsigned NOT NULL DEFAULT 0,
 			created_at datetime NOT NULL,
 			PRIMARY KEY  (id),
 			KEY token_id (token_id),

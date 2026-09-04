@@ -9,7 +9,26 @@
  * @var bool    $sokket_read_only     Whether the read-only box is checked.
  */
 
+use SOKKET\Tools\Registry;
+
 defined( 'ABSPATH' ) || exit;
+
+$sokket_group_labels = Registry::group_labels();
+$sokket_grouped      = array();
+
+foreach ( $tools as $sokket_tool ) {
+	$sokket_group = isset( $sokket_tool['group'], $sokket_group_labels[ $sokket_tool['group'] ] )
+		? $sokket_tool['group']
+		: Registry::DEFAULT_GROUP;
+
+	$sokket_grouped[ $sokket_group ][] = $sokket_tool;
+}
+
+// Render groups in the order the labels declare, not first-seen order.
+$sokket_grouped = array_intersect_key(
+	array_merge( array_fill_keys( array_keys( $sokket_group_labels ), null ), $sokket_grouped ),
+	$sokket_grouped
+);
 ?>
 <tr>
 	<th scope="row"><?php esc_html_e( 'Scope', 'sokket-site-connector-for-mcp' ); ?></th>
@@ -25,22 +44,25 @@ defined( 'ABSPATH' ) || exit;
 	<td>
 		<fieldset class="sokket-tools">
 			<legend class="screen-reader-text"><?php esc_html_e( 'Allowed tools', 'sokket-site-connector-for-mcp' ); ?></legend>
-			<?php foreach ( $tools as $sokket_tool ) : ?>
-				<label class="sokket-tool">
-					<input
-						type="checkbox"
-						name="sokket_tools[]"
-						value="<?php echo esc_attr( $sokket_tool['name'] ); ?>"
-						<?php checked( in_array( $sokket_tool['name'], $sokket_checked_tools, true ) ); ?>
-					/>
-					<code><?php echo esc_html( $sokket_tool['name'] ); ?></code>
-					<?php if ( ! empty( $sokket_tool['is_write'] ) ) : ?>
-						<span class="sokket-badge sokket-badge-write"><?php esc_html_e( 'write', 'sokket-site-connector-for-mcp' ); ?></span>
-					<?php else : ?>
-						<span class="sokket-badge sokket-badge-read"><?php esc_html_e( 'read', 'sokket-site-connector-for-mcp' ); ?></span>
-					<?php endif; ?>
-					<span class="description"><?php echo esc_html( $sokket_tool['description'] ); ?></span>
-				</label>
+			<?php foreach ( $sokket_grouped as $sokket_group => $sokket_group_tools ) : ?>
+				<p class="sokket-tools__group"><?php echo esc_html( $sokket_group_labels[ $sokket_group ] ); ?></p>
+				<?php foreach ( $sokket_group_tools as $sokket_tool ) : ?>
+					<label class="sokket-tool">
+						<input
+							type="checkbox"
+							name="sokket_tools[]"
+							value="<?php echo esc_attr( $sokket_tool['name'] ); ?>"
+							<?php checked( in_array( $sokket_tool['name'], $sokket_checked_tools, true ) ); ?>
+						/>
+						<code><?php echo esc_html( $sokket_tool['name'] ); ?></code>
+						<?php if ( ! empty( $sokket_tool['is_write'] ) ) : ?>
+							<span class="sokket-badge sokket-badge-write"><?php esc_html_e( 'write', 'sokket-site-connector-for-mcp' ); ?></span>
+						<?php else : ?>
+							<span class="sokket-badge sokket-badge-read"><?php esc_html_e( 'read', 'sokket-site-connector-for-mcp' ); ?></span>
+						<?php endif; ?>
+						<span class="description"><?php echo esc_html( $sokket_tool['description'] ); ?></span>
+					</label>
+				<?php endforeach; ?>
 			<?php endforeach; ?>
 		</fieldset>
 		<p class="description">

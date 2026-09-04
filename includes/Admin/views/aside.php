@@ -30,7 +30,7 @@ $sokket_plugins = array(
 		'desc'  => __( 'Newsletters, Automation & Email Marketing for WordPress', 'sokket-site-connector-for-mcp' ),
 		'url'   => 'https://wordpress.org/plugins/send-emails/',
 	),
-	// do it for image generation plugin
+	// Cross-promotion for the image generation plugin.
 	array(
 		'title' => __( 'Image Generator', 'sokket-site-connector-for-mcp' ),
 		'desc'  => __( 'Automatic Image Generator for WordPress', 'sokket-site-connector-for-mcp' ),

@@ -40,8 +40,12 @@ class ComposerStaticInit50a76b2f5cc51e7f2aa3d38f88e23168
         'SOKKET\\Rest\\Controller' => __DIR__ . '/../..' . '/includes/Rest/Controller.php',
         'SOKKET\\Rest\\JsonRpc' => __DIR__ . '/../..' . '/includes/Rest/JsonRpc.php',
         'SOKKET\\Settings' => __DIR__ . '/../..' . '/includes/Settings.php',
+        'SOKKET\\Tools\\CommentTools' => __DIR__ . '/../..' . '/includes/Tools/CommentTools.php',
         'SOKKET\\Tools\\CoreTools' => __DIR__ . '/../..' . '/includes/Tools/CoreTools.php',
+        'SOKKET\\Tools\\MediaTools' => __DIR__ . '/../..' . '/includes/Tools/MediaTools.php',
         'SOKKET\\Tools\\Registry' => __DIR__ . '/../..' . '/includes/Tools/Registry.php',
+        'SOKKET\\Tools\\SettingsTools' => __DIR__ . '/../..' . '/includes/Tools/SettingsTools.php',
+        'SOKKET\\Tools\\TaxonomyTools' => __DIR__ . '/../..' . '/includes/Tools/TaxonomyTools.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

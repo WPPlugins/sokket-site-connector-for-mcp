@@ -29,9 +29,12 @@ class AuditLog {
 	 * @param array  $context   Request context from the Authenticator.
 	 * @param string $tool_name Tool name.
 	 * @param string $outcome   One of success, denied, error.
+	 * @param int    $object_id Optional. Post, attachment, term, or comment id
+	 *                          the call acted on, so an upload or a moderation
+	 *                          action can be traced without logging arguments.
 	 * @return void
 	 */
-	public function record( array $context, $tool_name, $outcome ) {
+	public function record( array $context, $tool_name, $outcome, $object_id = 0 ) {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom audit table; no core API exists.
@@ -42,9 +45,10 @@ class AuditLog {
 				'user_id'    => isset( $context['user_id'] ) ? absint( $context['user_id'] ) : 0,
 				'tool_name'  => sanitize_key( $tool_name ),
 				'outcome'    => in_array( $outcome, array( 'success', 'denied', 'error' ), true ) ? $outcome : 'error',
+				'object_id'  => absint( $object_id ),
 				'created_at' => current_time( 'mysql', true ),
 			),
-			array( '%d', '%d', '%s', '%s', '%s' )
+			array( '%d', '%d', '%s', '%s', '%d', '%s' )
 		);
 
 		$this->prune();
@@ -62,7 +66,7 @@ class AuditLog {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom audit table; admin listing.
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT token_id, user_id, tool_name, outcome, created_at FROM %i ORDER BY id DESC LIMIT %d', Installer::audit_table(), absint( $limit ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT token_id, user_id, tool_name, outcome, object_id, created_at FROM %i ORDER BY id DESC LIMIT %d', Installer::audit_table(), absint( $limit ) ), ARRAY_A );
 
 		return is_array( $rows ) ? $rows : array();
 	}

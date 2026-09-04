@@ -25,6 +25,10 @@ return array(
     'SOKKET\\Rest\\Controller' => $baseDir . '/includes/Rest/Controller.php',
     'SOKKET\\Rest\\JsonRpc' => $baseDir . '/includes/Rest/JsonRpc.php',
     'SOKKET\\Settings' => $baseDir . '/includes/Settings.php',
+    'SOKKET\\Tools\\CommentTools' => $baseDir . '/includes/Tools/CommentTools.php',
     'SOKKET\\Tools\\CoreTools' => $baseDir . '/includes/Tools/CoreTools.php',
+    'SOKKET\\Tools\\MediaTools' => $baseDir . '/includes/Tools/MediaTools.php',
     'SOKKET\\Tools\\Registry' => $baseDir . '/includes/Tools/Registry.php',
+    'SOKKET\\Tools\\SettingsTools' => $baseDir . '/includes/Tools/SettingsTools.php',
+    'SOKKET\\Tools\\TaxonomyTools' => $baseDir . '/includes/Tools/TaxonomyTools.php',
 );

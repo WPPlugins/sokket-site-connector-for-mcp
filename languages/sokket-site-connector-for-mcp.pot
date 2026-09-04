@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sokket – Site Connector for MCP 1.0.0\n"
+"Project-Id-Version: Sokket – Site Connector for MCP 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-03T20:01:49+00:00\n"
+"POT-Creation-Date: 2026-09-04T16:04:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sokket-site-connector-for-mcp\n"
@@ -75,7 +75,7 @@ msgid "Access"
 msgstr ""
 
 #: includes/Admin/Admin.php:279
-#: includes/Admin/views/dashboard.php:199
+#: includes/Admin/views/dashboard.php:203
 msgid "OAuth"
 msgstr ""
 
@@ -230,7 +230,7 @@ msgid "No tokens yet. Create one above to connect an AI client."
 msgstr ""
 
 #: includes/Admin/views/access.php:139
-#: includes/Admin/views/dashboard.php:224
+#: includes/Admin/views/dashboard.php:228
 msgid "Token"
 msgstr ""
 
@@ -241,7 +241,7 @@ msgid "User"
 msgstr ""
 
 #: includes/Admin/views/access.php:141
-#: includes/Admin/views/partials/tool-checkboxes.php:15
+#: includes/Admin/views/partials/tool-checkboxes.php:34
 msgid "Scope"
 msgstr ""
 
@@ -262,14 +262,14 @@ msgid "revoked"
 msgstr ""
 
 #: includes/Admin/views/access.php:163
-#: includes/Admin/views/dashboard.php:203
-#: includes/Admin/views/dashboard.php:228
+#: includes/Admin/views/dashboard.php:207
+#: includes/Admin/views/dashboard.php:232
 msgid "read-write"
 msgstr ""
 
 #: includes/Admin/views/access.php:163
-#: includes/Admin/views/dashboard.php:203
-#: includes/Admin/views/dashboard.php:228
+#: includes/Admin/views/dashboard.php:207
+#: includes/Admin/views/dashboard.php:232
 msgid "read-only"
 msgstr ""
 
@@ -528,63 +528,63 @@ msgstr ""
 msgid "No tool calls recorded yet. Once a client connects and runs a tool, it will show up here."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:154
+#: includes/Admin/views/dashboard.php:158
 msgid "UTC"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:168
+#: includes/Admin/views/dashboard.php:172
 msgid "Active Connections"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:170
+#: includes/Admin/views/dashboard.php:174
 msgid "Manage"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:177
+#: includes/Admin/views/dashboard.php:181
 msgid "Nothing is connected yet."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:178
+#: includes/Admin/views/dashboard.php:182
 msgid "Create a token"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:179
+#: includes/Admin/views/dashboard.php:183
 msgid "or enable OAuth to let a client sign in."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:239
+#: includes/Admin/views/dashboard.php:243
 msgid "Join Our Community"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:240
+#: includes/Admin/views/dashboard.php:244
 msgid "Get the latest updates, tutorials and news. Have a question or want to say hi? Come join us!"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:246
+#: includes/Admin/views/dashboard.php:250
 msgid "Facebook"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:252
+#: includes/Admin/views/dashboard.php:256
 msgid "LinkedIn"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:258
+#: includes/Admin/views/dashboard.php:262
 msgid "YouTube"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:264
+#: includes/Admin/views/dashboard.php:268
 msgid "Enjoying the plugin?"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:266
+#: includes/Admin/views/dashboard.php:270
 msgid "5 out of 5 stars"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:272
+#: includes/Admin/views/dashboard.php:276
 msgid "Leave a Review"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:276
+#: includes/Admin/views/dashboard.php:280
 msgid "A 5-star review takes a minute and helps us grow and keep improving the plugin. Thank you!"
 msgstr ""
 
@@ -782,24 +782,24 @@ msgstr ""
 msgid "Create client"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:19
+#: includes/Admin/views/partials/tool-checkboxes.php:38
 msgid "Read-only — block every write tool for this token, even if checked below"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:24
-#: includes/Admin/views/partials/tool-checkboxes.php:27
+#: includes/Admin/views/partials/tool-checkboxes.php:43
+#: includes/Admin/views/partials/tool-checkboxes.php:46
 msgid "Allowed tools"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:38
+#: includes/Admin/views/partials/tool-checkboxes.php:59
 msgid "write"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:40
+#: includes/Admin/views/partials/tool-checkboxes.php:61
 msgid "read"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:47
+#: includes/Admin/views/partials/tool-checkboxes.php:69
 msgid "Write tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user."
 msgstr ""
 
@@ -1032,55 +1032,227 @@ msgstr ""
 msgid "Cross-origin requests are not allowed."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:326
+#: includes/Tools/CommentTools.php:143
+msgid "Status must be hold, approve, spam, trash, or all."
+msgstr ""
+
+#. translators: %s: comma separated list of valid moderation actions.
+#: includes/Tools/CommentTools.php:214
+#, php-format
+msgid "Action must be one of: %s."
+msgstr ""
+
+#: includes/Tools/CommentTools.php:229
+msgid "The comment status could not be changed."
+msgstr ""
+
+#: includes/Tools/CommentTools.php:257
+msgid "Reply content is required."
+msgstr ""
+
+#: includes/Tools/CommentTools.php:261
+msgid "Approve the comment before replying to it."
+msgstr ""
+
+#: includes/Tools/CommentTools.php:281
+msgid "The reply could not be posted."
+msgstr ""
+
+#: includes/Tools/CommentTools.php:306
+msgid "Comment not found."
+msgstr ""
+
+#: includes/Tools/CommentTools.php:310
+msgid "You are not allowed to moderate this comment."
+msgstr ""
+
+#: includes/Tools/CoreTools.php:335
 msgid "No readable PHP error log file is configured on this server."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:338
+#: includes/Tools/CoreTools.php:347
 msgid "The PHP error log could not be read."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:369
+#: includes/Tools/CoreTools.php:378
 msgid "Invalid post status filter."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:425
-#: includes/Tools/CoreTools.php:565
+#: includes/Tools/CoreTools.php:434
+#: includes/Tools/CoreTools.php:574
+#: includes/Tools/MediaTools.php:226
+#: includes/Tools/MediaTools.php:329
+#: includes/Tools/TaxonomyTools.php:331
 msgid "Post not found."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:429
+#: includes/Tools/CoreTools.php:438
 msgid "You are not allowed to access this post."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:460
+#: includes/Tools/CoreTools.php:469
 msgid "A search query is required."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:516
+#: includes/Tools/CoreTools.php:525
 msgid "A title is required."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:569
+#: includes/Tools/CoreTools.php:578
+#: includes/Tools/MediaTools.php:333
+#: includes/Tools/TaxonomyTools.php:335
 msgid "You are not allowed to edit this post."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:595
+#: includes/Tools/CoreTools.php:604
 msgid "Provide at least one field to update."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:623
+#: includes/Tools/CoreTools.php:632
+#: includes/Tools/TaxonomyTools.php:173
 msgid "Unknown post type."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:627
+#: includes/Tools/CoreTools.php:636
 msgid "You are not allowed to work with this post type."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:646
+#: includes/Tools/CoreTools.php:655
 msgid "Status must be draft, pending, private, or publish."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:652
+#: includes/Tools/CoreTools.php:661
 msgid "You are not allowed to publish this post type."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:184
+msgid "Unknown MIME type filter."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:220
+msgid "A file name is required."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:230
+msgid "You are not allowed to edit the post this upload would be attached to."
+msgstr ""
+
+#. translators: %s: human readable maximum file size.
+#: includes/Tools/MediaTools.php:247
+#, php-format
+msgid "The image is larger than the %s upload limit."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:275
+msgid "The upload could not be written."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:337
+msgid "This post type does not support featured images."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:356
+msgid "Attachment not found."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:360
+msgid "The attachment is not an image."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:364
+msgid "The featured image could not be set."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:386
+msgid "Base64-encoded image data is required."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:394
+msgid "The data URI is malformed."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:406
+msgid "The image data is not valid base64."
+msgstr ""
+
+#. translators: %s: comma separated list of accepted MIME types.
+#: includes/Tools/MediaTools.php:464
+#, php-format
+msgid "Only image uploads are accepted (%s)."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:472
+msgid "This site does not permit uploads of that image type."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:557
+msgid "The hourly upload limit for this user has been reached. Try again later."
+msgstr ""
+
+#: includes/Tools/MediaTools.php:561
+msgid "The hourly upload size limit for this user has been reached. Try again later."
+msgstr ""
+
+#: includes/Tools/Registry.php:145
+msgid "Site & diagnostics"
+msgstr ""
+
+#: includes/Tools/Registry.php:146
+msgid "Content"
+msgstr ""
+
+#: includes/Tools/Registry.php:147
+msgid "Media"
+msgstr ""
+
+#: includes/Tools/Registry.php:148
+msgid "Taxonomies & terms"
+msgstr ""
+
+#: includes/Tools/Registry.php:149
+msgid "Comments"
+msgstr ""
+
+#: includes/Tools/Registry.php:150
+msgid "Other"
+msgstr ""
+
+#. translators: %s: comma separated list of valid setting group names.
+#: includes/Tools/SettingsTools.php:144
+#, php-format
+msgid "Group must be one of: %s."
+msgstr ""
+
+#: includes/Tools/TaxonomyTools.php:279
+msgid "A term name is required."
+msgstr ""
+
+#: includes/Tools/TaxonomyTools.php:296
+msgid "This taxonomy does not support parent terms."
+msgstr ""
+
+#: includes/Tools/TaxonomyTools.php:302
+msgid "The parent term does not exist in this taxonomy."
+msgstr ""
+
+#: includes/Tools/TaxonomyTools.php:344
+msgid "This taxonomy does not apply to that post type."
+msgstr ""
+
+#: includes/Tools/TaxonomyTools.php:349
+msgid "At least one term is required."
+msgstr ""
+
+#. translators: %s: comma separated list of term names that could not be found.
+#: includes/Tools/TaxonomyTools.php:371
+#, php-format
+msgid "These terms do not exist in this taxonomy: %s. Create them with create_term first."
+msgstr ""
+
+#: includes/Tools/TaxonomyTools.php:406
+msgid "Unknown taxonomy."
+msgstr ""
+
+#: includes/Tools/TaxonomyTools.php:410
+msgid "You are not allowed to work with terms in this taxonomy."
 msgstr ""

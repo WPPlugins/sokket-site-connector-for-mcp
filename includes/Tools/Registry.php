@@ -19,11 +19,17 @@ defined( 'ABSPATH' ) || exit;
  *  - input_schema (array)    JSON Schema for the arguments object. Optional.
  *  - capability   (string)   WordPress capability checked via current_user_can().
  *  - is_write     (bool)     True when the tool changes site data.
+ *  - group        (string)   Admin grouping key. Optional; defaults to "other".
  *  - callback     (callable) function( array $args ): array|\WP_Error.
  *
  * @since 1.0.0
  */
 class Registry {
+
+	/**
+	 * Group key used for tools that do not declare one.
+	 */
+	const DEFAULT_GROUP = 'other';
 
 	/**
 	 * Validated tool definitions, keyed by name.
@@ -43,7 +49,13 @@ class Registry {
 			return $this->tools;
 		}
 
-		$definitions = CoreTools::definitions();
+		$definitions = array_merge(
+			CoreTools::definitions(),
+			MediaTools::definitions(),
+			TaxonomyTools::definitions(),
+			CommentTools::definitions(),
+			SettingsTools::definitions()
+		);
 
 		/**
 		 * Filters the registered MCP tools.
@@ -62,9 +74,15 @@ class Registry {
 
 		if ( is_array( $definitions ) ) {
 			foreach ( $definitions as $definition ) {
-				if ( $this->is_valid( $definition ) && ! isset( $this->tools[ $definition['name'] ] ) ) {
-					$this->tools[ $definition['name'] ] = $definition;
+				if ( ! $this->is_valid( $definition ) || isset( $this->tools[ $definition['name'] ] ) ) {
+					continue;
 				}
+
+				$definition['group'] = isset( $definition['group'] ) && is_string( $definition['group'] ) && '' !== $definition['group']
+					? sanitize_key( $definition['group'] )
+					: self::DEFAULT_GROUP;
+
+				$this->tools[ $definition['name'] ] = $definition;
 			}
 		}
 
@@ -83,6 +101,54 @@ class Registry {
 		$tools = $this->get_tools();
 
 		return isset( $tools[ $name ] ) ? $tools[ $name ] : null;
+	}
+
+	/**
+	 * Get all tools bucketed by group, in label order.
+	 *
+	 * Groups with no registered tools are omitted. Tools whose group has no
+	 * known label — anything added through sokket_register_tools — fall into
+	 * the trailing "Other" bucket.
+	 *
+	 * @since 1.1.0
+	 * @return array[] Group key => array( label, tools ).
+	 */
+	public function get_grouped() {
+		$labels  = self::group_labels();
+		$grouped = array();
+
+		foreach ( $this->get_tools() as $tool ) {
+			$group = isset( $labels[ $tool['group'] ] ) ? $tool['group'] : self::DEFAULT_GROUP;
+
+			if ( ! isset( $grouped[ $group ] ) ) {
+				$grouped[ $group ] = array(
+					'label' => $labels[ $group ],
+					'tools' => array(),
+				);
+			}
+
+			$grouped[ $group ]['tools'][] = $tool;
+		}
+
+		// Preserve the declared label order rather than first-seen order.
+		return array_intersect_key( array_merge( array_fill_keys( array_keys( $labels ), null ), $grouped ), $grouped );
+	}
+
+	/**
+	 * Human-readable labels for the built-in tool groups.
+	 *
+	 * @since 1.1.0
+	 * @return array<string,string>
+	 */
+	public static function group_labels() {
+		return array(
+			'site'              => __( 'Site & diagnostics', 'sokket-site-connector-for-mcp' ),
+			'content'           => __( 'Content', 'sokket-site-connector-for-mcp' ),
+			'media'             => __( 'Media', 'sokket-site-connector-for-mcp' ),
+			'taxonomy'          => __( 'Taxonomies & terms', 'sokket-site-connector-for-mcp' ),
+			'comments'          => __( 'Comments', 'sokket-site-connector-for-mcp' ),
+			self::DEFAULT_GROUP => __( 'Other', 'sokket-site-connector-for-mcp' ),
+		);
 	}
 
 	/**
