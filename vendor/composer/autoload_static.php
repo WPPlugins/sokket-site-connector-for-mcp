@@ -44,6 +44,7 @@ class ComposerStaticInit50a76b2f5cc51e7f2aa3d38f88e23168
         'SOKKET\\Tools\\CoreTools' => __DIR__ . '/../..' . '/includes/Tools/CoreTools.php',
         'SOKKET\\Tools\\MediaTools' => __DIR__ . '/../..' . '/includes/Tools/MediaTools.php',
         'SOKKET\\Tools\\Registry' => __DIR__ . '/../..' . '/includes/Tools/Registry.php',
+        'SOKKET\\Tools\\SeoTools' => __DIR__ . '/../..' . '/includes/Tools/SeoTools.php',
         'SOKKET\\Tools\\SettingsTools' => __DIR__ . '/../..' . '/includes/Tools/SettingsTools.php',
         'SOKKET\\Tools\\TaxonomyTools' => __DIR__ . '/../..' . '/includes/Tools/TaxonomyTools.php',
     );

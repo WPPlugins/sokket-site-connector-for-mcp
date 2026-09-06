@@ -4,9 +4,9 @@
  *
  * @package SOKKET
  *
- * @var array[] $tools                Registered tool definitions.
- * @var array   $sokket_checked_tools Tool names to pre-check.
- * @var bool    $sokket_read_only     Whether the read-only box is checked.
+ * @var array[] $tools                     Registered tool definitions.
+ * @var array   $sokket_checked_tools      Tool names to pre-check.
+ * @var bool    $sokket_read_only          Whether the read-only box is checked.
  */
 
 use SOKKET\Tools\Registry;
@@ -55,7 +55,9 @@ $sokket_grouped = array_intersect_key(
 							<?php checked( in_array( $sokket_tool['name'], $sokket_checked_tools, true ) ); ?>
 						/>
 						<code><?php echo esc_html( $sokket_tool['name'] ); ?></code>
-						<?php if ( ! empty( $sokket_tool['is_write'] ) ) : ?>
+						<?php if ( ! empty( $sokket_tool['is_destructive'] ) ) : ?>
+							<span class="sokket-badge sokket-badge-destructive"><?php esc_html_e( 'delete', 'sokket-site-connector-for-mcp' ); ?></span>
+						<?php elseif ( ! empty( $sokket_tool['is_write'] ) ) : ?>
 							<span class="sokket-badge sokket-badge-write"><?php esc_html_e( 'write', 'sokket-site-connector-for-mcp' ); ?></span>
 						<?php else : ?>
 							<span class="sokket-badge sokket-badge-read"><?php esc_html_e( 'read', 'sokket-site-connector-for-mcp' ); ?></span>

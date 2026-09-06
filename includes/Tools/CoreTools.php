@@ -180,6 +180,10 @@ final class CoreTools {
 							'type'        => 'string',
 							'description' => 'The post excerpt.',
 						),
+						'slug'      => array(
+							'type'        => 'string',
+							'description' => 'URL slug. Generated from the title when omitted.',
+						),
 						'status'    => array(
 							'type'        => 'string',
 							'description' => 'draft, pending, private, or publish. Default "draft".',
@@ -193,7 +197,7 @@ final class CoreTools {
 			),
 			array(
 				'name'         => 'update_post',
-				'description'  => 'Update the title, content, excerpt, or status of an existing post or page.',
+				'description'  => 'Update the title, content, excerpt, slug, or status of an existing post or page.',
 				'capability'   => 'edit_posts',
 				'is_write'     => true,
 				'group'        => 'content',
@@ -218,9 +222,54 @@ final class CoreTools {
 							'type'        => 'string',
 							'description' => 'New excerpt.',
 						),
+						'slug'    => array(
+							'type'        => 'string',
+							'description' => 'New URL slug. Changing this changes the post permalink.',
+						),
 						'status'  => array(
 							'type'        => 'string',
 							'description' => 'New status: draft, pending, private, or publish.',
+						),
+					),
+				),
+			),
+			array(
+				'name'           => 'delete_post',
+				'description'    => 'Move a post or page to the trash. Use restore_post to undo. Permanent deletion is refused unless the site has explicitly enabled it.',
+				'capability'     => 'delete_posts',
+				'is_write'       => true,
+				'is_destructive' => true,
+				'group'          => 'content',
+				'callback'       => array( __CLASS__, 'delete_post' ),
+				'input_schema'   => array(
+					'type'       => 'object',
+					'required'   => array( 'id' ),
+					'properties' => array(
+						'id'    => array(
+							'type'        => 'integer',
+							'description' => 'The post ID.',
+						),
+						'force' => array(
+							'type'        => 'boolean',
+							'description' => 'Delete permanently instead of trashing. Refused unless the site opts in. Default false.',
+						),
+					),
+				),
+			),
+			array(
+				'name'         => 'restore_post',
+				'description'  => 'Restore a trashed post or page to its previous status.',
+				'capability'   => 'delete_posts',
+				'is_write'     => true,
+				'group'        => 'content',
+				'callback'     => array( __CLASS__, 'restore_post' ),
+				'input_schema' => array(
+					'type'       => 'object',
+					'required'   => array( 'id' ),
+					'properties' => array(
+						'id' => array(
+							'type'        => 'integer',
+							'description' => 'The trashed post ID.',
 						),
 					),
 				),
@@ -535,17 +584,25 @@ final class CoreTools {
 			return $status;
 		}
 
-		$post_id = wp_insert_post(
-			array(
-				'post_title'   => $title,
-				'post_content' => isset( $args['content'] ) ? wp_kses_post( (string) $args['content'] ) : '',
-				'post_excerpt' => isset( $args['excerpt'] ) ? sanitize_textarea_field( (string) $args['excerpt'] ) : '',
-				'post_status'  => $status,
-				'post_type'    => $post_type,
-				'post_author'  => get_current_user_id(),
-			),
-			true
+		$insert = array(
+			'post_title'   => $title,
+			'post_content' => isset( $args['content'] ) ? wp_kses_post( (string) $args['content'] ) : '',
+			'post_excerpt' => isset( $args['excerpt'] ) ? sanitize_textarea_field( (string) $args['excerpt'] ) : '',
+			'post_status'  => $status,
+			'post_type'    => $post_type,
+			'post_author'  => get_current_user_id(),
 		);
+
+		// An empty slug is left out so WordPress derives one from the title.
+		if ( isset( $args['slug'] ) ) {
+			$slug = sanitize_title( (string) $args['slug'] );
+
+			if ( '' !== $slug ) {
+				$insert['post_name'] = $slug;
+			}
+		}
+
+		$post_id = wp_insert_post( $insert, true );
 
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
@@ -554,6 +611,7 @@ final class CoreTools {
 		return array(
 			'id'     => (int) $post_id,
 			'status' => get_post_status( $post_id ),
+			'slug'   => get_post_field( 'post_name', $post_id ),
 			'link'   => get_permalink( $post_id ),
 		);
 	}
@@ -592,6 +650,16 @@ final class CoreTools {
 			$update['post_excerpt'] = sanitize_textarea_field( (string) $args['excerpt'] );
 		}
 
+		if ( isset( $args['slug'] ) ) {
+			$slug = sanitize_title( (string) $args['slug'] );
+
+			if ( '' === $slug ) {
+				return new \WP_Error( 'sokket_invalid_slug', __( 'The slug is empty after sanitizing. Provide a slug with at least one alphanumeric character.', 'sokket-site-connector-for-mcp' ) );
+			}
+
+			$update['post_name'] = $slug;
+		}
+
 		if ( isset( $args['status'] ) && $args['status'] !== $post->post_status ) {
 			$status = self::validate_status( $args['status'], $post->post_type );
 			if ( is_wp_error( $status ) ) {
@@ -612,8 +680,143 @@ final class CoreTools {
 		return array(
 			'id'     => $post->ID,
 			'status' => get_post_status( $post->ID ),
+			'slug'   => get_post_field( 'post_name', $post->ID ),
 			'link'   => get_permalink( $post->ID ),
 		);
+	}
+
+	/**
+	 * Tool: delete_post.
+	 *
+	 * Trashes by default. Permanent deletion is the one action in this plugin
+	 * that no other tool can undo, so it needs both an explicit force argument
+	 * from the caller and an opt-in from the site.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array $args Tool arguments.
+	 * @return array|\WP_Error
+	 */
+	public static function delete_post( array $args ) {
+		$post_id = isset( $args['id'] ) ? absint( $args['id'] ) : 0;
+		$post    = $post_id ? get_post( $post_id ) : null;
+
+		if ( ! $post ) {
+			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		if ( ! current_user_can( 'delete_post', $post->ID ) ) {
+			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to delete this post.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$reserved = self::reserved_page_reason( $post->ID );
+		if ( $reserved ) {
+			return new \WP_Error( 'sokket_post_reserved', $reserved );
+		}
+
+		$force = ! empty( $args['force'] );
+
+		if ( $force ) {
+			/**
+			 * Filters whether delete_post may permanently delete a post.
+			 *
+			 * False by default: the tool trashes instead, so a mistaken call is
+			 * always recoverable from wp-admin.
+			 *
+			 * @since 1.2.0
+			 *
+			 * @param bool $allowed Whether permanent deletion is permitted.
+			 * @param int  $post_id The post being deleted.
+			 */
+			if ( ! apply_filters( 'sokket_allow_permanent_delete', false, $post->ID ) ) {
+				return new \WP_Error(
+					'sokket_permanent_delete_disabled',
+					__( 'Permanent deletion is disabled on this site. Omit "force" to move the post to the trash instead.', 'sokket-site-connector-for-mcp' )
+				);
+			}
+
+			if ( ! wp_delete_post( $post->ID, true ) ) {
+				return new \WP_Error( 'sokket_delete_failed', __( 'The post could not be deleted.', 'sokket-site-connector-for-mcp' ) );
+			}
+
+			return array(
+				'id'      => $post->ID,
+				'deleted' => 'permanent',
+				'status'  => null,
+			);
+		}
+
+		if ( 'trash' === $post->post_status ) {
+			return new \WP_Error( 'sokket_already_trashed', __( 'This post is already in the trash.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		if ( ! wp_trash_post( $post->ID ) ) {
+			return new \WP_Error( 'sokket_trash_failed', __( 'The post could not be moved to the trash. Trash may be disabled on this site.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		return array(
+			'id'      => $post->ID,
+			'deleted' => 'trashed',
+			'status'  => get_post_status( $post->ID ),
+		);
+	}
+
+	/**
+	 * Tool: restore_post.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array $args Tool arguments.
+	 * @return array|\WP_Error
+	 */
+	public static function restore_post( array $args ) {
+		$post_id = isset( $args['id'] ) ? absint( $args['id'] ) : 0;
+		$post    = $post_id ? get_post( $post_id ) : null;
+
+		if ( ! $post ) {
+			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		if ( 'trash' !== $post->post_status ) {
+			return new \WP_Error( 'sokket_post_not_trashed', __( 'This post is not in the trash.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		if ( ! current_user_can( 'delete_post', $post->ID ) ) {
+			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to restore this post.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		if ( ! wp_untrash_post( $post->ID ) ) {
+			return new \WP_Error( 'sokket_restore_failed', __( 'The post could not be restored.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		return array(
+			'id'     => $post->ID,
+			'status' => get_post_status( $post->ID ),
+			'link'   => get_permalink( $post->ID ),
+		);
+	}
+
+	/**
+	 * Reason a page is protected from deletion, or an empty string.
+	 *
+	 * Trashing the front page or the posts page breaks the site's navigation in
+	 * a way that is not obvious from the tool response, so both are refused.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param int $post_id Post id.
+	 * @return string
+	 */
+	private static function reserved_page_reason( $post_id ) {
+		if ( (int) get_option( 'page_on_front' ) === (int) $post_id ) {
+			return __( 'This page is set as the site front page. Change the front page in Settings > Reading first.', 'sokket-site-connector-for-mcp' );
+		}
+
+		if ( (int) get_option( 'page_for_posts' ) === (int) $post_id ) {
+			return __( 'This page is set as the posts page. Change the posts page in Settings > Reading first.', 'sokket-site-connector-for-mcp' );
+		}
+
+		return '';
 	}
 
 	/**

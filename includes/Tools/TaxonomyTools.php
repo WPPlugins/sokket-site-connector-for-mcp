@@ -10,12 +10,11 @@ namespace SOKKET\Tools;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Reading taxonomies, creating terms, and assigning them to posts.
+ * Reading taxonomies, creating and editing terms, and assigning them to posts.
  *
  * Every taxonomy carries its own capability set, so the static capability on
  * each definition is only the outer gate: the callbacks additionally check the
- * requested taxonomy's own edit_terms / assign_terms capability. Term deletion
- * is deliberately absent — it is destructive and cascades to every post.
+ * requested taxonomy's own edit_terms / assign_terms capability.
  *
  * @since 1.1.0
  */
@@ -117,6 +116,67 @@ final class TaxonomyTools {
 						'parent'      => array(
 							'type'        => 'integer',
 							'description' => 'Parent term id, for hierarchical taxonomies only.',
+						),
+					),
+				),
+			),
+			array(
+				'name'         => 'update_term',
+				'description'  => 'Rename an existing term or change its slug, description, or parent.',
+				'capability'   => 'manage_categories',
+				'is_write'     => true,
+				'group'        => 'taxonomy',
+				'callback'     => array( __CLASS__, 'update_term' ),
+				'input_schema' => array(
+					'type'       => 'object',
+					'required'   => array( 'taxonomy', 'term_id' ),
+					'properties' => array(
+						'taxonomy'    => array(
+							'type'        => 'string',
+							'description' => 'Taxonomy key, for example "category" or "post_tag".',
+						),
+						'term_id'     => array(
+							'type'        => 'integer',
+							'description' => 'The term id.',
+						),
+						'name'        => array(
+							'type'        => 'string',
+							'description' => 'New term name.',
+						),
+						'slug'        => array(
+							'type'        => 'string',
+							'description' => 'New slug. Changing this changes the term archive URL.',
+						),
+						'description' => array(
+							'type'        => 'string',
+							'description' => 'New term description.',
+						),
+						'parent'      => array(
+							'type'        => 'integer',
+							'description' => 'New parent term id, or 0 for no parent. Hierarchical taxonomies only.',
+						),
+					),
+				),
+			),
+			array(
+				'name'           => 'delete_term',
+				'description'    => 'Delete a term from a taxonomy. Posts using the term are not deleted, they simply lose the assignment.',
+				'capability'     => 'manage_categories',
+				'is_write'       => true,
+				'is_destructive' => true,
+				'group'          => 'taxonomy',
+				'callback'       => array( __CLASS__, 'delete_term' ),
+				'input_schema'   => array(
+					'type'       => 'object',
+					'required'   => array( 'taxonomy', 'term_id' ),
+					'properties' => array(
+						'taxonomy' => array(
+							'type'        => 'string',
+							'description' => 'Taxonomy key, for example "category" or "post_tag".',
+						),
+						'term_id'  => array(
+							'type'        => 'integer',
+							'description' => 'The term id.',
 						),
 					),
 				),
@@ -313,6 +373,169 @@ final class TaxonomyTools {
 		$term = get_term( $created['term_id'], $taxonomy );
 
 		return self::describe( $term );
+	}
+
+	/**
+	 * Tool: update_term.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array $args Tool arguments.
+	 * @return array|\WP_Error
+	 */
+	public static function update_term( array $args ) {
+		$taxonomy = self::validate_taxonomy( isset( $args['taxonomy'] ) ? $args['taxonomy'] : '', 'edit_terms' );
+		if ( is_wp_error( $taxonomy ) ) {
+			return $taxonomy;
+		}
+
+		$term = self::validate_term( isset( $args['term_id'] ) ? $args['term_id'] : 0, $taxonomy );
+		if ( is_wp_error( $term ) ) {
+			return $term;
+		}
+
+		// The taxonomy-wide gate above is the outer check; editing this
+		// particular term is a separate capability.
+		if ( ! current_user_can( 'edit_term', $term->term_id ) ) {
+			return new \WP_Error( 'sokket_term_forbidden', __( 'You are not allowed to edit this term.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$update = array();
+
+		if ( isset( $args['name'] ) ) {
+			$name = sanitize_text_field( (string) $args['name'] );
+
+			if ( '' === $name ) {
+				return new \WP_Error( 'sokket_missing_term_name', __( 'The term name cannot be empty.', 'sokket-site-connector-for-mcp' ) );
+			}
+
+			$update['name'] = $name;
+		}
+
+		if ( isset( $args['slug'] ) ) {
+			$slug = sanitize_title( (string) $args['slug'] );
+
+			if ( '' === $slug ) {
+				return new \WP_Error( 'sokket_invalid_slug', __( 'The slug is empty after sanitizing. Provide a slug with at least one alphanumeric character.', 'sokket-site-connector-for-mcp' ) );
+			}
+
+			$update['slug'] = $slug;
+		}
+
+		if ( isset( $args['description'] ) ) {
+			$update['description'] = sanitize_textarea_field( (string) $args['description'] );
+		}
+
+		if ( isset( $args['parent'] ) ) {
+			$parent_id = absint( $args['parent'] );
+
+			if ( $parent_id > 0 ) {
+				$taxonomy_object = get_taxonomy( $taxonomy );
+
+				if ( ! $taxonomy_object->hierarchical ) {
+					return new \WP_Error( 'sokket_taxonomy_not_hierarchical', __( 'This taxonomy does not support parent terms.', 'sokket-site-connector-for-mcp' ) );
+				}
+
+				if ( $parent_id === (int) $term->term_id ) {
+					return new \WP_Error( 'sokket_term_parent_self', __( 'A term cannot be its own parent.', 'sokket-site-connector-for-mcp' ) );
+				}
+
+				$parent = get_term( $parent_id, $taxonomy );
+
+				if ( ! $parent || is_wp_error( $parent ) ) {
+					return new \WP_Error( 'sokket_parent_not_found', __( 'The parent term does not exist in this taxonomy.', 'sokket-site-connector-for-mcp' ) );
+				}
+
+				// Reparenting a term under its own descendant orphans the branch.
+				if ( in_array( (int) $term->term_id, get_ancestors( $parent_id, $taxonomy, 'taxonomy' ), true ) ) {
+					return new \WP_Error( 'sokket_term_parent_descendant', __( 'The chosen parent is a descendant of this term.', 'sokket-site-connector-for-mcp' ) );
+				}
+
+				$update['parent'] = $parent_id;
+			} else {
+				$update['parent'] = 0;
+			}
+		}
+
+		if ( empty( $update ) ) {
+			return new \WP_Error( 'sokket_nothing_to_update', __( 'Provide at least one field to update.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$updated = wp_update_term( $term->term_id, $taxonomy, $update );
+		if ( is_wp_error( $updated ) ) {
+			return $updated;
+		}
+
+		return self::describe( get_term( $term->term_id, $taxonomy ) );
+	}
+
+	/**
+	 * Tool: delete_term.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array $args Tool arguments.
+	 * @return array|\WP_Error
+	 */
+	public static function delete_term( array $args ) {
+		$taxonomy = self::validate_taxonomy( isset( $args['taxonomy'] ) ? $args['taxonomy'] : '', 'delete_terms' );
+		if ( is_wp_error( $taxonomy ) ) {
+			return $taxonomy;
+		}
+
+		$term = self::validate_term( isset( $args['term_id'] ) ? $args['term_id'] : 0, $taxonomy );
+		if ( is_wp_error( $term ) ) {
+			return $term;
+		}
+
+		if ( ! current_user_can( 'delete_term', $term->term_id ) ) {
+			return new \WP_Error( 'sokket_term_forbidden', __( 'You are not allowed to delete this term.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		// Read the assignments before the row goes away so the response can tell
+		// the caller how much content just lost this term. $term->count only
+		// counts published posts, so it under-reports drafts and pending posts
+		// that are losing the term just the same.
+		$objects  = get_objects_in_term( $term->term_id, $taxonomy );
+		$affected = is_array( $objects ) ? count( $objects ) : 0;
+
+		$deleted = wp_delete_term( $term->term_id, $taxonomy );
+
+		if ( is_wp_error( $deleted ) ) {
+			return $deleted;
+		}
+
+		if ( ! $deleted ) {
+			return new \WP_Error( 'sokket_term_delete_failed', __( 'The term could not be deleted.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		return array(
+			'id'                 => (int) $term->term_id,
+			'name'               => $term->name,
+			'taxonomy'           => $taxonomy,
+			'deleted'            => true,
+			'objects_unassigned' => $affected,
+		);
+	}
+
+	/**
+	 * Resolve and validate a term id within a taxonomy.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param mixed  $term_id  Term id.
+	 * @param string $taxonomy Validated taxonomy key.
+	 * @return \WP_Term|\WP_Error
+	 */
+	private static function validate_term( $term_id, $taxonomy ) {
+		$term_id = absint( $term_id );
+		$term    = $term_id ? get_term( $term_id, $taxonomy ) : null;
+
+		if ( ! $term || is_wp_error( $term ) ) {
+			return new \WP_Error( 'sokket_term_not_found', __( 'The term does not exist in this taxonomy.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		return $term;
 	}
 
 	/**

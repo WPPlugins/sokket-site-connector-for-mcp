@@ -185,7 +185,8 @@ class Server {
 					)
 					: $tool['input_schema'],
 				'annotations' => array(
-					'readOnlyHint' => empty( $tool['is_write'] ),
+					'readOnlyHint'    => empty( $tool['is_write'] ),
+					'destructiveHint' => ! empty( $tool['is_destructive'] ),
 				),
 			);
 		}

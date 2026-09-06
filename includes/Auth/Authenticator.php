@@ -76,6 +76,9 @@ class Authenticator {
 				return $limited;
 			}
 
+			// An Application Password is the user's own full-account credential
+			// issued from their WordPress profile, so it carries the same
+			// ceiling their wp-admin session would: every tool, writes included.
 			return array(
 				'auth'          => 'application_password',
 				'user_id'       => $user_id,
@@ -144,6 +147,7 @@ class Authenticator {
 		$read_only = ! empty( $row['read_only'] )
 			|| false === strpos( (string) $row['scope'], \SOKKET\OAuth\Discovery::SCOPE_WRITE );
 
+		// Full access reaches every tool; capabilities remain the real limit.
 		return array(
 			'auth'          => 'oauth',
 			'user_id'       => $user->ID,
@@ -190,12 +194,14 @@ class Authenticator {
 		wp_set_current_user( $user->ID );
 		$this->tokens->touch( (int) $row['id'] );
 
+		$read_only = ! empty( $row['read_only'] );
+
 		return array(
 			'auth'          => 'token',
 			'user_id'       => $user->ID,
 			'token_id'      => (int) $row['id'],
 			'allowed_tools' => TokenManager::allowed_tools( $row ),
-			'read_only'     => ! empty( $row['read_only'] ),
+			'read_only'     => $read_only,
 		);
 	}
 

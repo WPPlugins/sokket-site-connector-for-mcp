@@ -19,6 +19,10 @@ defined( 'ABSPATH' ) || exit;
  *  - input_schema (array)    JSON Schema for the arguments object. Optional.
  *  - capability   (string)   WordPress capability checked via current_user_can().
  *  - is_write     (bool)     True when the tool changes site data.
+ *  - is_destructive (bool)   True when the tool removes content. Optional;
+ *                            defaults to false. Implies is_write, sends the MCP
+ *                            destructiveHint annotation, and shows a "delete"
+ *                            badge in the token allowlist.
  *  - group        (string)   Admin grouping key. Optional; defaults to "other".
  *  - callback     (callable) function( array $args ): array|\WP_Error.
  *
@@ -54,6 +58,7 @@ class Registry {
 			MediaTools::definitions(),
 			TaxonomyTools::definitions(),
 			CommentTools::definitions(),
+			SeoTools::definitions(),
 			SettingsTools::definitions()
 		);
 
@@ -81,6 +86,13 @@ class Registry {
 				$definition['group'] = isset( $definition['group'] ) && is_string( $definition['group'] ) && '' !== $definition['group']
 					? sanitize_key( $definition['group'] )
 					: self::DEFAULT_GROUP;
+
+				// Implies write, so read-only always blocks deletion.
+				$definition['is_destructive'] = ! empty( $definition['is_destructive'] );
+
+				if ( $definition['is_destructive'] ) {
+					$definition['is_write'] = true;
+				}
 
 				$this->tools[ $definition['name'] ] = $definition;
 			}
@@ -147,6 +159,7 @@ class Registry {
 			'media'             => __( 'Media', 'sokket-site-connector-for-mcp' ),
 			'taxonomy'          => __( 'Taxonomies & terms', 'sokket-site-connector-for-mcp' ),
 			'comments'          => __( 'Comments', 'sokket-site-connector-for-mcp' ),
+			'seo'               => __( 'SEO', 'sokket-site-connector-for-mcp' ),
 			self::DEFAULT_GROUP => __( 'Other', 'sokket-site-connector-for-mcp' ),
 		);
 	}

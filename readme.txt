@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 * Every credential is **bound to a WordPress user** — a request can never do anything that user could not do in wp-admin.
 * **Three independent gates** on every single tool call: the connection's tool allowlist, a **read-only ceiling**, and a real `current_user_can()` capability check. The token is never trusted on its own.
 * **Every write tool is off by default** and must be enabled explicitly, one at a time.
+* Tools that **remove content** are marked with a `delete` badge in the allowlist, and are announced to the client with the MCP `destructiveHint` annotation so it can ask you to confirm before calling one. They count as writes, so a read-only connection can never call them.
 * Rate limiting, origin validation (DNS-rebinding protection), timing-safe token comparison, and session handling per the MCP spec.
 * A capped **audit log** of every tool call: user, tool, outcome, and the object id it acted on. Tool arguments are never stored.
 * **Instant revocation** of any token or OAuth connection.
@@ -74,7 +75,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 
 = Included tools =
 
-20 tools, grouped by area, each individually switchable per connection.
+24 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
 
 **Site & diagnostics**
 
@@ -88,6 +89,8 @@ Sokket is built on the assumption that you should never have to simply trust the
 
 * `list_posts`, `get_post`, `search_content` — content inspection
 * `create_post`, `update_post` — content writes (off by default, per token)
+* `delete_post` — move a post or page to the trash (off by default, per token; permanent deletion is refused unless the site opts in, and the front page and posts page are always refused)
+* `restore_post` — bring a trashed post back to its previous status (off by default, per token)
 
 **Media**
 
@@ -98,13 +101,19 @@ Sokket is built on the assumption that you should never have to simply trust the
 **Taxonomies & terms**
 
 * `list_taxonomies`, `list_terms` — taxonomy inspection
-* `create_term`, `assign_terms` — term writes (off by default, per token)
+* `create_term`, `assign_terms`, `update_term` — term writes (off by default, per token)
+* `delete_term` — remove a term (off by default, per token; posts using it are never deleted, they simply lose the assignment)
 
 **Comments**
 
 * `list_comments` — review the moderation queue
 * `moderate_comment` — approve, unapprove, spam, unspam, trash, untrash (off by default, per token)
 * `reply_to_comment` — reply as the connected user (off by default, per token)
+
+**SEO** — registered only when Yoast SEO, Rank Math, or SEOPress is active
+
+* `get_seo_meta` — read the meta description and focus keyword for a post or page
+* `update_seo_meta` — write them back through the active SEO plugin's own post meta (off by default, per token)
 
 = Who it's for =
 
@@ -175,7 +184,7 @@ Claude Desktop's custom connectors have no field for a bearer token, so enable *
 
 = Is it free? =
 
-Yes. This plugin is the complete MCP server: all 20 tools, OAuth 2.1, bearer tokens, per-connection permissions, and the audit log. There is no usage limit and no account to create.
+Yes. This plugin is the complete MCP server: every tool, OAuth 2.1, bearer tokens, per-connection permissions, and the audit log. There is no usage limit and no account to create.
 
 = Is it safe to install on a production site? =
 
@@ -233,6 +242,14 @@ The plugin cleans up after itself: the token, audit log, and OAuth tables are dr
 
 == Changelog ==
 
+= 1.2.0 =
+* New `delete_post` and `restore_post` tools. Posts are moved to the trash, so a call can always be undone. The front page and the posts page are refused outright, and permanent deletion additionally requires the `sokket_allow_permanent_delete` filter.
+* New `update_term` and `delete_term` tools. Deleting a term never deletes the posts using it, and the response reports how many objects lost the assignment.
+* New SEO tools, `get_seo_meta` and `update_seo_meta`, for the meta description and focus keyword. Registered only when Yoast SEO, Rank Math, or SEOPress is active, and written through that plugin's own post meta.
+* `create_post` and `update_post` accept a `slug`, and both now return the resulting slug.
+* Tools that remove content now carry a `delete` badge in the token allowlist, and send the MCP `destructiveHint` annotation so your AI client can ask you to confirm before it calls one. They count as writes, so read-only connections can never reach them.
+* Add-ons registering tools through `sokket_register_tools` can mark them with `is_destructive` to get the same badge and annotation.
+
 = 1.1.0 =
 * New media tools: `list_media`, `upload_media` (base64 images only), and `set_featured_image`.
 * New taxonomy tools: `list_taxonomies`, `list_terms`, `create_term`, and `assign_terms`.
@@ -248,6 +265,9 @@ The plugin cleans up after itself: the token, audit log, and OAuth tables are dr
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds post deletion, term editing and deletion, and SEO meta tools. Every new tool is off by default on existing tokens, and the ones that remove content carry a `delete` badge in the allowlist plus the MCP `destructiveHint` annotation.
 
 = 1.1.0 =
 Adds media, taxonomy, comment moderation, and settings-read tools. All new write tools are off by default and existing tokens are unchanged; enable what you need per token.

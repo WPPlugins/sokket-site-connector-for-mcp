@@ -14,7 +14,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Three independent gates must all pass:
  *  1. The token's tool allowlist.
- *  2. The token's read-only ceiling (write tools blocked on read-only tokens).
+ *  2. The token's read-only ceiling (write tools blocked on read-only tokens,
+ *     deletion included).
  *  3. A real current_user_can() check against the tool's mapped capability.
  *
  * @since 1.0.0

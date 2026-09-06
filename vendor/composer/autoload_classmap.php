@@ -29,6 +29,7 @@ return array(
     'SOKKET\\Tools\\CoreTools' => $baseDir . '/includes/Tools/CoreTools.php',
     'SOKKET\\Tools\\MediaTools' => $baseDir . '/includes/Tools/MediaTools.php',
     'SOKKET\\Tools\\Registry' => $baseDir . '/includes/Tools/Registry.php',
+    'SOKKET\\Tools\\SeoTools' => $baseDir . '/includes/Tools/SeoTools.php',
     'SOKKET\\Tools\\SettingsTools' => $baseDir . '/includes/Tools/SettingsTools.php',
     'SOKKET\\Tools\\TaxonomyTools' => $baseDir . '/includes/Tools/TaxonomyTools.php',
 );
