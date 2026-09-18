@@ -274,7 +274,170 @@ final class CoreTools {
 					),
 				),
 			),
+			array(
+				'name'         => 'set_post_meta',
+				'description'  => 'Set one of a small, fixed set of post meta values. Use it to assign a page template: pass key "_wp_page_template" with the template slug, or "default" to clear it. Arbitrary meta keys cannot be written.',
+				'capability'   => 'edit_posts',
+				'is_write'     => true,
+				'group'        => 'content',
+				'callback'     => array( __CLASS__, 'set_post_meta' ),
+				'input_schema' => array(
+					'type'       => 'object',
+					'required'   => array( 'id', 'key' ),
+					'properties' => array(
+						'id'    => array(
+							'type'        => 'integer',
+							'description' => 'The post or page ID.',
+						),
+						'key'   => array(
+							'type'        => 'string',
+							'description' => 'Meta key. Only "_wp_page_template" is writable unless the site allows more.',
+						),
+						'value' => array(
+							'type'        => 'string',
+							'description' => 'The value to store. Omit or pass null to remove the meta entirely.',
+						),
+					),
+				),
+			),
 		);
+	}
+
+	/**
+	 * Meta keys this tool may write.
+	 *
+	 * A general purpose meta writer is an arbitrary write primitive: post meta
+	 * is where plugins keep everything from prices to access rules, and no
+	 * capability check distinguishes one key from another. So this is an
+	 * allowlist, and the one key on it exists because assigning a page
+	 * template has no other route.
+	 *
+	 * @since 1.4.0
+	 * @return string[]
+	 */
+	private static function allowed_meta_keys() {
+		/**
+		 * Filters the post meta keys the set_post_meta tool may write.
+		 *
+		 * Adding a key here lets any connection allowed to call the tool write
+		 * it on any post the bound user can edit.
+		 *
+		 * @since 1.4.0
+		 *
+		 * @param string[] $keys Meta keys.
+		 */
+		return (array) apply_filters( 'sokket_allowed_post_meta', array( '_wp_page_template' ) );
+	}
+
+	/**
+	 * Tool: set_post_meta.
+	 *
+	 * @since 1.4.0
+	 *
+	 * @param array $args Tool arguments.
+	 * @return array|\WP_Error
+	 */
+	public static function set_post_meta( array $args ) {
+		$post_id = isset( $args['id'] ) ? absint( $args['id'] ) : 0;
+		$post    = $post_id ? get_post( $post_id ) : null;
+
+		if ( ! $post ) {
+			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		// The tool capability is the outer gate; this post is the real one.
+		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to edit this post.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$key     = isset( $args['key'] ) ? (string) $args['key'] : '';
+		$allowed = self::allowed_meta_keys();
+
+		if ( ! in_array( $key, $allowed, true ) ) {
+			return new \WP_Error(
+				'sokket_meta_key_not_allowed',
+				sprintf(
+					/* translators: %s: comma separated list of writable meta keys. */
+					__( 'That meta key cannot be written. These can be: %s.', 'sokket-site-connector-for-mcp' ),
+					implode( ', ', $allowed )
+				)
+			);
+		}
+
+		$remove = ! isset( $args['value'] ) || null === $args['value'];
+		$value  = $remove ? '' : sanitize_text_field( (string) $args['value'] );
+
+		if ( '_wp_page_template' === $key && ! $remove ) {
+			$check = self::validate_page_template( $post, $value );
+
+			if ( is_wp_error( $check ) ) {
+				return $check;
+			}
+
+			$value = $check;
+
+			// "default" is stored as the absence of a template, not as a value.
+			$remove = ( 'default' === $value );
+		}
+
+		if ( $remove ) {
+			delete_post_meta( $post->ID, $key );
+		} else {
+			update_post_meta( $post->ID, $key, $value );
+		}
+
+		return array(
+			'id'      => (int) $post->ID,
+			'key'     => $key,
+			'value'   => $remove ? null : $value,
+			'removed' => $remove,
+		);
+	}
+
+	/**
+	 * Check a page template slug against the ones this theme offers.
+	 *
+	 * @since 1.4.0
+	 *
+	 * @param \WP_Post $post  Post the template is for.
+	 * @param string   $value Template slug, or "default".
+	 * @return string|\WP_Error
+	 */
+	private static function validate_page_template( \WP_Post $post, $value ) {
+		if ( 'default' === $value || '' === $value ) {
+			return 'default';
+		}
+
+		/*
+		 * get_page_templates() covers block themes too -- it reads the
+		 * customTemplates entries out of theme.json -- but it lives in an admin
+		 * include that a REST request never loads.
+		 */
+		if ( ! function_exists( 'get_page_templates' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/theme.php';
+		}
+
+		$templates = array_values( (array) get_page_templates( $post, $post->post_type ) );
+
+		if ( ! in_array( $value, $templates, true ) ) {
+			return new \WP_Error(
+				'sokket_invalid_page_template',
+				$templates
+					? sprintf(
+						/* translators: 1: the slug given, 2: comma separated list of available slugs. */
+						__( '"%1$s" is not a template this theme offers for that post type. Available: %2$s.', 'sokket-site-connector-for-mcp' ),
+						$value,
+						implode( ', ', $templates )
+					)
+					: sprintf(
+						/* translators: %s: the slug given. */
+						__( '"%s" is not available: this theme offers no custom templates for that post type.', 'sokket-site-connector-for-mcp' ),
+						$value
+					)
+			);
+		}
+
+		return $value;
 	}
 
 	/**

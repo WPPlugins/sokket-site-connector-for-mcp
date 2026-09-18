@@ -61,6 +61,8 @@ class Registry {
 			SeoTools::definitions(),
 			SettingsTools::definitions(),
 			StyleTools::definitions(),
+			DiscoveryTools::definitions(),
+			NavigationTools::definitions(),
 			TemplateTools::definitions()
 		);
 
@@ -161,6 +163,8 @@ class Registry {
 			'media'             => __( 'Media', 'sokket-site-connector-for-mcp' ),
 			'templates'         => __( 'Templates & parts', 'sokket-site-connector-for-mcp' ),
 			'styles'            => __( 'Global styles', 'sokket-site-connector-for-mcp' ),
+			'blocks'            => __( 'Blocks & validation', 'sokket-site-connector-for-mcp' ),
+			'navigation'        => __( 'Navigation menus', 'sokket-site-connector-for-mcp' ),
 			'taxonomy'          => __( 'Taxonomies & terms', 'sokket-site-connector-for-mcp' ),
 			'comments'          => __( 'Comments', 'sokket-site-connector-for-mcp' ),
 			'seo'               => __( 'SEO', 'sokket-site-connector-for-mcp' ),

@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,7 @@ Ask your AI agent to do the work directly:
 * *"Tidy up our categories and tag these twelve posts properly."* — it lists terms, creates what's missing, and assigns them.
 * *"Put a call-to-action above the footer on every page."* — it reads the theme's footer template part, edits the block markup, and saves it as a customisation you can revert.
 * *"Make the buttons use our brand colour."* — it reads the theme's palette, adds the colour, and points the button block at it.
+* *"Build a landing page and make it the home page."* — it writes the page, checks its own block markup against the block registry, sets it as the front page, and adds it to the menu.
 
 **This is not an AI content generator.** Sokket writes nothing by itself and calls no AI provider. It is the *connector* that lets the AI client you already pay for reach your site safely.
 
@@ -78,7 +79,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 
 = Included tools =
 
-31 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
+39 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
 
 **Site & diagnostics**
 
@@ -87,6 +88,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `list_themes` — installed themes
 * `get_php_error_log_tail` — last lines of the server-configured PHP error log (admins only)
 * `get_site_settings` — general, writing, reading, discussion, and permalink settings from a fixed allowlist
+* `update_site_settings` — change the site title, tagline, front page, posts per page, and date, time and timezone formats (off by default, per token; a fixed allowlist that can never reach the site address, the admin email, registration defaults, or the permalink structure)
 
 **Content**
 
@@ -94,6 +96,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `create_post`, `update_post` — content writes (off by default, per token)
 * `delete_post` — move a post or page to the trash (off by default, per token; permanent deletion is refused unless the site opts in, and the front page and posts page are always refused)
 * `restore_post` — bring a trashed post back to its previous status (off by default, per token)
+* `set_post_meta` — assign a page template to a page (off by default, per token; an allowlist of meta keys, not an arbitrary meta writer)
 
 **Media**
 
@@ -113,6 +116,18 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `get_theme_json` — the active theme's palette, gradients, spacing scale, font sizes and font families, with the exact reference strings for each, plus the layout widths and which blocks the theme styles
 * `update_global_styles` — change colours, typography, spacing, and per-block styling (off by default, per token; writes the same user layer the Site Editor saves to)
 * `reset_global_styles` — discard the style customisations and fall back to the theme (off by default, per token)
+
+**Blocks & validation** — block themes
+
+* `list_block_types` — every block registered on the site, including ones a theme or plugin adds, with their attribute schemas
+* `validate_block_markup` — check block markup against the registry before saving it: unregistered blocks, attributes that do not exist, values outside what an attribute accepts, blocks used outside the parent they need, unbalanced delimiters
+* `render_block_template` — render markup or a template to HTML, so the agent can see what its own output actually produces
+
+**Navigation menus** — block themes
+
+* `list_navigation_menus` — menus with their items as a nested list rather than raw block markup
+* `create_navigation_menu` — build a menu from a list of items and get back the id a template's navigation block needs (off by default, per token)
+* `update_navigation_menu` — replace a menu's items or rename it (off by default, per token)
 
 **Taxonomies & terms**
 
@@ -216,6 +231,8 @@ No. The plugin deliberately ships no filesystem write, database query, or comman
 
 This includes the design tools. `update_block_template` and `update_global_styles` write database rows — the same customisation records the Site Editor creates — and never touch a theme's `theme.json`, `templates/`, or any other file. If you deactivate the plugin, the theme still renders exactly as those customisations describe, because they belong to your site rather than to Sokket.
 
+Settings are the same story. `update_site_settings` writes a fixed list of options and nothing else. The site address, the admin email, whether anyone can register, what role they get, and the permalink structure are excluded outright, and that exclusion is enforced in code after any filter has run, so a site cannot open them up by accident. `set_post_meta` works from an allowlist of meta keys rather than accepting any key you name.
+
 = Can the AI redesign my site? Can I undo it? =
 
 On a block theme, yes — and yes. An agent with the template and style tools enabled can edit templates and template parts, change the palette, typography and spacing, and style individual blocks.
@@ -276,6 +293,15 @@ What it does not remove is your site's own content — including anything an age
 
 == Changelog ==
 
+= 1.4.0 =
+* New: block discovery tools — `list_block_types`, `validate_block_markup`, and `render_block_template`. An agent writing block markup previously had no way to check its own work: a misspelled block name or an attribute a block does not have saves without complaint and then renders as nothing. These three let it look up what exists, check markup against the block registry before saving, and render the result to see it.
+* New: navigation menu tools — `list_navigation_menus`, `create_navigation_menu`, and `update_navigation_menu`. Menus read back as a nested list of items instead of raw block markup, and a menu is built by naming what each item links to. Every link is resolved against the real page, post, or term, because a navigation link carries four values that must agree and WordPress does not complain when they do not — it saves the menu, renders it, and sends visitors to a 404.
+* New: `update_site_settings` — change the site title, tagline, front page, posts per page, and the date, time and timezone formats. This is what makes "use this page as the home page" possible. It writes a fixed allowlist; the site address, the admin email, the registration defaults, and the permalink structure can never be written, because a wrong value there locks you out of your own site, hands over account recovery, opens an administrator factory, or 404s every URL you have ever published.
+* New: `set_post_meta` — assign a page template to a page. An allowlist of meta keys rather than an arbitrary meta writer, since post meta is where plugins keep everything from prices to access rules and no capability check tells one key from another.
+* Reading a block template now reports the navigation menus its navigation blocks point at, so the menu behind a template is visible instead of being a bare id.
+* New filters: `sokket_block_support_attributes`, `sokket_settings_write_allowlist`, and `sokket_allowed_post_meta`.
+* The token allowlist gains two groups: "Blocks & validation" and "Navigation menus". Every new write tool is off by default; existing tokens keep exactly the tools they were granted.
+
 = 1.3.0 =
 * New: block template tools — `list_block_templates`, `get_block_template`, `update_block_template`, and `revert_block_template`. Templates a block theme ships as files were previously invisible, because WordPress only creates a database row once a template is customised; they are now listed and readable alongside customised ones. Editing a theme-provided template stores an override and leaves the theme file untouched, and `revert_block_template` discards the override so the file takes over again.
 * New: global styles tools — `get_theme_json`, `update_global_styles`, and `reset_global_styles`. `get_theme_json` returns the active theme's palette, gradients, spacing scale, font sizes and families, each with the exact strings to reference it from a block attribute and from CSS, so an agent uses the theme's real preset slugs instead of guessing them. Writes go to the same user layer the Site Editor saves to; the theme's own `theme.json` file is never modified.
@@ -309,8 +335,8 @@ What it does not remove is your site's own content — including anything an age
 
 == Upgrade Notice ==
 
+= 1.4.0 =
+Adds navigation menu tools, block discovery and markup validation, and a fixed-allowlist settings writer that can set a page as your home page. Every new write tool is off by default on existing tokens, and settings that could lock you out of your site still cannot be written at all.
+
 = 1.3.0 =
 Adds block template, template part, and global styles tools, so an AI agent can work on a block theme's design and not just its content. Also fixes two content bugs: block markup could be corrupted on save, and backslashes were being dropped. Every new tool is off by default on existing tokens.
-
-= 1.2.0 =
-Adds post deletion, term editing and deletion, and SEO meta tools. Every new tool is off by default on existing tokens, and the ones that remove content carry a `delete` badge in the allowlist plus the MCP `destructiveHint` annotation.

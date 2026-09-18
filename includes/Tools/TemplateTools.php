@@ -461,9 +461,59 @@ final class TemplateTools {
 
 		if ( $with_content ) {
 			$data['content'] = $template->content;
+
+			/*
+			 * A navigation block points at a menu by post id and nothing in the
+			 * markup says which menu that is. Resolving it here saves the
+			 * caller from having to recognise the ref attribute and look it up.
+			 */
+			$referenced = self::referenced_navigation( $template->content );
+
+			if ( $referenced ) {
+				$data['referenced_navigation'] = $referenced;
+			}
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Find the navigation menus a template's navigation blocks point at.
+	 *
+	 * @since 1.4.0
+	 *
+	 * @param string $content Block markup.
+	 * @return array[] Menus referenced, each with id and title.
+	 */
+	private static function referenced_navigation( $content ) {
+		if ( false === strpos( (string) $content, 'wp:navigation ' ) ) {
+			return array();
+		}
+
+		$found = array();
+
+		$walk = static function ( $blocks ) use ( &$walk, &$found ) {
+			foreach ( $blocks as $block ) {
+				if ( isset( $block['blockName'] ) && 'core/navigation' === $block['blockName'] && ! empty( $block['attrs']['ref'] ) ) {
+					$ref  = (int) $block['attrs']['ref'];
+					$menu = get_post( $ref );
+
+					$found[ $ref ] = array(
+						'id'     => $ref,
+						'title'  => ( $menu && 'wp_navigation' === $menu->post_type ) ? $menu->post_title : null,
+						'exists' => (bool) ( $menu && 'wp_navigation' === $menu->post_type ),
+					);
+				}
+
+				if ( ! empty( $block['innerBlocks'] ) ) {
+					$walk( $block['innerBlocks'] );
+				}
+			}
+		};
+
+		$walk( parse_blocks( $content ) );
+
+		return array_values( $found );
 	}
 
 	/**
