@@ -3,7 +3,7 @@
  * Plugin Name:       Sokket – Site Connector for MCP
  * Plugin URI:        https://beautifulplugins.com/sokket-site-connector-for-mcp/
  * Description:       Turn your site into a self-hosted MCP (Model Context Protocol) server so AI clients such as Claude, ChatGPT, and Cursor can connect with permissions you control.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Tested up to:      7.1
@@ -21,7 +21,7 @@ use SOKKET\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SOKKET_VERSION', '1.2.0' );
+define( 'SOKKET_VERSION', '1.3.0' );
 define( 'SOKKET_PLUGIN_FILE', __FILE__ );
 define( 'SOKKET_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOKKET_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

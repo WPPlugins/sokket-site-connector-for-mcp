@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,8 @@ Ask your AI agent to do the work directly:
 * *"Draft a post from these notes and set a featured image."* — it creates the draft, uploads the image, and attaches it.
 * *"Clear the comment moderation queue."* — it reads the pending queue, approves the real ones, and spams the rest.
 * *"Tidy up our categories and tag these twelve posts properly."* — it lists terms, creates what's missing, and assigns them.
+* *"Put a call-to-action above the footer on every page."* — it reads the theme's footer template part, edits the block markup, and saves it as a customisation you can revert.
+* *"Make the buttons use our brand colour."* — it reads the theme's palette, adds the colour, and points the button block at it.
 
 **This is not an AI content generator.** Sokket writes nothing by itself and calls no AI provider. It is the *connector* that lets the AI client you already pay for reach your site safely.
 
@@ -71,11 +73,12 @@ Sokket is built on the assumption that you should never have to simply trust the
 * Rate limiting, origin validation (DNS-rebinding protection), timing-safe token comparison, and session handling per the MCP spec.
 * A capped **audit log** of every tool call: user, tool, outcome, and the object id it acted on. Tool arguments are never stored.
 * **Instant revocation** of any token or OAuth connection.
-* Deliberately **no filesystem-write, database-query, or command-execution tools** — the free plugin's attack surface stays small on purpose.
+* Deliberately **no filesystem-write, database-query, or command-execution tools** — the free plugin's attack surface stays small on purpose. The template and global styles tools are no exception: they write database rows, exactly as the Site Editor does, and **never modify a theme's files**. Every design change they make is revertible from the plugin, from the Site Editor, or by switching theme.
+* Content written through the tools is **filtered the way WordPress filters it** — callers who can already post unfiltered HTML are not filtered, matching core's behaviour for those same users in the block editor, and everyone else is filtered block by block so the filtering cannot corrupt valid block markup.
 
 = Included tools =
 
-24 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
+31 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
 
 **Site & diagnostics**
 
@@ -97,6 +100,19 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `list_media` — browse the media library
 * `upload_media` — add an image from base64 data (off by default, per token)
 * `set_featured_image` — set or clear a post's featured image (off by default, per token)
+
+**Templates & parts** — block themes
+
+* `list_block_templates` — every template and template part available to the active theme, including the ones that exist only as theme files
+* `get_block_template` — a template's block markup, or the original theme file version of one that has been customised
+* `update_block_template` — create a template or override a theme-provided one (off by default, per token; the theme's files are never modified)
+* `revert_block_template` — discard a customisation so the theme file takes over again (off by default, per token)
+
+**Global styles** — block themes
+
+* `get_theme_json` — the active theme's palette, gradients, spacing scale, font sizes and font families, with the exact reference strings for each, plus the layout widths and which blocks the theme styles
+* `update_global_styles` — change colours, typography, spacing, and per-block styling (off by default, per token; writes the same user layer the Site Editor saves to)
+* `reset_global_styles` — discard the style customisations and fall back to the theme (off by default, per token)
 
 **Taxonomies & terms**
 
@@ -198,6 +214,22 @@ Yes — that is the core of the plugin. Each bearer token has its own tool allow
 
 No. The plugin deliberately ships no filesystem write, database query, or command execution tools. Every write tool is off by default and has to be enabled per connection. `get_php_error_log_tail` reads only the path the server itself configures in `error_log`, capped at the last 100 lines, and requires an administrator.
 
+This includes the design tools. `update_block_template` and `update_global_styles` write database rows — the same customisation records the Site Editor creates — and never touch a theme's `theme.json`, `templates/`, or any other file. If you deactivate the plugin, the theme still renders exactly as those customisations describe, because they belong to your site rather than to Sokket.
+
+= Can the AI redesign my site? Can I undo it? =
+
+On a block theme, yes — and yes. An agent with the template and style tools enabled can edit templates and template parts, change the palette, typography and spacing, and style individual blocks.
+
+Every one of those changes is reversible, and reversible in more than one way. `revert_block_template` discards a template customisation so the theme file takes over again, and `reset_global_styles` throws away the style changes. The Site Editor's own "Reset" and "Clear customizations" work on them too, because they are ordinary WordPress customisation records, not something the plugin invents. And since the theme's files are never modified, switching to another theme and back gives you the theme as it shipped.
+
+These tools are off by default like every other write tool. If you would rather an agent never touched the design, simply leave them unticked.
+
+= Does it work with block themes and the Site Editor? =
+
+Yes — that is what the template and global styles tools are for, and they are built on the same WordPress APIs the Site Editor uses, so nothing is special-cased to a particular theme.
+
+On a classic theme the design tools stay available but have far less to work with: `list_block_templates` returns only whatever block templates a plugin has registered, which on most sites is none, and `get_theme_json` falls back to the WordPress default palette and spacing scale. Nothing errors, and the content, media, taxonomy, comment, and SEO tools work exactly the same on either kind of theme. Classic menus, widgets, and the Customizer are not covered.
+
 = Can the AI upload images to my media library? =
 
 Only if you enable `upload_media` on a connection bound to a user who can already upload files, and even then the tool is deliberately narrow:
@@ -232,6 +264,8 @@ No. The MCP endpoint is a REST route (`/wp-json/sokket/v1/mcp`), so the REST API
 
 The plugin cleans up after itself: the token, audit log, and OAuth tables are dropped, the options are deleted, and the plugin's transients are cleared. Every credential stops working immediately.
 
+What it does not remove is your site's own content — including anything an agent created or changed through it. Posts, pages, media, terms, template customisations, and global styles all stay exactly as they are, because they are WordPress records that belong to your site, not to Sokket. Your site keeps looking and working the way it did the moment before you deleted the plugin.
+
 == Screenshots ==
 
 1. Dashboard — server status, endpoint URL, active connections, and recent AI tool calls at a glance.
@@ -242,10 +276,19 @@ The plugin cleans up after itself: the token, audit log, and OAuth tables are dr
 
 == Changelog ==
 
+= 1.3.0 =
+* New: block template tools — `list_block_templates`, `get_block_template`, `update_block_template`, and `revert_block_template`. Templates a block theme ships as files were previously invisible, because WordPress only creates a database row once a template is customised; they are now listed and readable alongside customised ones. Editing a theme-provided template stores an override and leaves the theme file untouched, and `revert_block_template` discards the override so the file takes over again.
+* New: global styles tools — `get_theme_json`, `update_global_styles`, and `reset_global_styles`. `get_theme_json` returns the active theme's palette, gradients, spacing scale, font sizes and families, each with the exact strings to reference it from a block attribute and from CSS, so an agent uses the theme's real preset slugs instead of guessing them. Writes go to the same user layer the Site Editor saves to; the theme's own `theme.json` file is never modified.
+* Fixed: block markup written through `create_post` and `update_post` could be corrupted. Running `wp_kses_post()` over a whole post treats block delimiters as ordinary HTML comments, which entity-encoded ampersands inside block attributes — turning a `Tips & Tricks` heading attribute into `Tips &amp; Tricks` and making the editor report "Block contains unexpected or invalid content" — and stripped `svg` and `iframe`, emptying a Custom HTML block holding an inline icon. Content is now parsed first and filtered block by block, so the delimiters and attributes are left intact.
+* Fixed: content is now slashed correctly on the way into `wp_insert_post()`, which expects slashed input and unslashes before writing. Every backslash in post content, titles and excerpts was previously being dropped.
+* Callers who can already post unfiltered HTML — administrators and editors on a single site — are no longer filtered at all, matching what WordPress core does for the same users in the block editor and the REST API. Everyone else is filtered block by block, with inline SVG and form controls allowed inside block markup and event-handler attributes still stripped.
+* New `sokket_allowed_block_html` filter for the HTML permitted inside block inner markup.
+* The token allowlist gains two groups, "Templates & parts" and "Global styles". Every new tool is off by default; existing tokens keep exactly the tools they were granted.
+
 = 1.2.0 =
-* New `delete_post` and `restore_post` tools. Posts are moved to the trash, so a call can always be undone. The front page and the posts page are refused outright, and permanent deletion additionally requires the `sokket_allow_permanent_delete` filter.
-* New `update_term` and `delete_term` tools. Deleting a term never deletes the posts using it, and the response reports how many objects lost the assignment.
-* New SEO tools, `get_seo_meta` and `update_seo_meta`, for the meta description and focus keyword. Registered only when Yoast SEO, Rank Math, or SEOPress is active, and written through that plugin's own post meta.
+* New: `delete_post` and `restore_post` tools. Posts are moved to the trash, so a call can always be undone. The front page and the posts page are refused outright, and permanent deletion additionally requires the `sokket_allow_permanent_delete` filter.
+* New: `update_term` and `delete_term` tools. Deleting a term never deletes the posts using it, and the response reports how many objects lost the assignment.
+* New: SEO tools, `get_seo_meta` and `update_seo_meta`, for the meta description and focus keyword. Registered only when Yoast SEO, Rank Math, or SEOPress is active, and written through that plugin's own post meta.
 * `create_post` and `update_post` accept a `slug`, and both now return the resulting slug.
 * Tools that remove content now carry a `delete` badge in the token allowlist, and send the MCP `destructiveHint` annotation so your AI client can ask you to confirm before it calls one. They count as writes, so read-only connections can never reach them.
 * Add-ons registering tools through `sokket_register_tools` can mark them with `is_destructive` to get the same badge and annotation.
@@ -266,11 +309,8 @@ The plugin cleans up after itself: the token, audit log, and OAuth tables are dr
 
 == Upgrade Notice ==
 
+= 1.3.0 =
+Adds block template, template part, and global styles tools, so an AI agent can work on a block theme's design and not just its content. Also fixes two content bugs: block markup could be corrupted on save, and backslashes were being dropped. Every new tool is off by default on existing tokens.
+
 = 1.2.0 =
 Adds post deletion, term editing and deletion, and SEO meta tools. Every new tool is off by default on existing tokens, and the ones that remove content carry a `delete` badge in the allowlist plus the MCP `destructiveHint` annotation.
-
-= 1.1.0 =
-Adds media, taxonomy, comment moderation, and settings-read tools. All new write tools are off by default and existing tokens are unchanged; enable what you need per token.
-
-= 1.0.0 =
-Initial release.

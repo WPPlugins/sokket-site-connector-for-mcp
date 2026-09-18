@@ -48,8 +48,8 @@ use SOKKET\Auth\TokenManager;
 
 			<table class="form-table" role="presentation">
 				<?php
-				$sokket_checked_tools     = TokenManager::allowed_tools( $edit_token );
-				$sokket_read_only         = ! empty( $edit_token['read_only'] );
+				$sokket_checked_tools = TokenManager::allowed_tools( $edit_token );
+				$sokket_read_only     = ! empty( $edit_token['read_only'] );
 				require SOKKET_PLUGIN_DIR . 'includes/Admin/views/partials/tool-checkboxes.php';
 				?>
 			</table>
@@ -116,7 +116,7 @@ use SOKKET\Auth\TokenManager;
 						$sokket_checked_tools[] = $sokket_tool_def['name'];
 					}
 				}
-				$sokket_read_only         = true;
+				$sokket_read_only = true;
 				require SOKKET_PLUGIN_DIR . 'includes/Admin/views/partials/tool-checkboxes.php';
 				?>
 			</table>

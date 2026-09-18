@@ -586,7 +586,7 @@ final class CoreTools {
 
 		$insert = array(
 			'post_title'   => $title,
-			'post_content' => isset( $args['content'] ) ? wp_kses_post( (string) $args['content'] ) : '',
+			'post_content' => isset( $args['content'] ) ? BlockContent::sanitize( (string) $args['content'] ) : '',
 			'post_excerpt' => isset( $args['excerpt'] ) ? sanitize_textarea_field( (string) $args['excerpt'] ) : '',
 			'post_status'  => $status,
 			'post_type'    => $post_type,
@@ -602,7 +602,7 @@ final class CoreTools {
 			}
 		}
 
-		$post_id = wp_insert_post( $insert, true );
+		$post_id = BlockContent::insert_post( $insert );
 
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
@@ -643,7 +643,7 @@ final class CoreTools {
 		}
 
 		if ( isset( $args['content'] ) ) {
-			$update['post_content'] = wp_kses_post( (string) $args['content'] );
+			$update['post_content'] = BlockContent::sanitize( (string) $args['content'] );
 		}
 
 		if ( isset( $args['excerpt'] ) ) {
@@ -672,7 +672,7 @@ final class CoreTools {
 			return new \WP_Error( 'sokket_nothing_to_update', __( 'Provide at least one field to update.', 'sokket-site-connector-for-mcp' ) );
 		}
 
-		$result = wp_update_post( $update, true );
+		$result = BlockContent::update_post( $update );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
