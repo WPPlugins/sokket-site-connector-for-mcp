@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -293,6 +293,10 @@ What it does not remove is your site's own content — including anything an age
 
 == Changelog ==
 
+= 1.4.1 =
+* New: Settings link on the Plugins screen.
+* Tweak: Default rate limit raised from 60 to 120 requests per minute per credential.
+
 = 1.4.0 =
 * New: block discovery tools — `list_block_types`, `validate_block_markup`, and `render_block_template`. An agent writing block markup previously had no way to check its own work: a misspelled block name or an attribute a block does not have saves without complaint and then renders as nothing. These three let it look up what exists, check markup against the block registry before saving, and render the result to see it.
 * New: navigation menu tools — `list_navigation_menus`, `create_navigation_menu`, and `update_navigation_menu`. Menus read back as a nested list of items instead of raw block markup, and a menu is built by naming what each item links to. Every link is resolved against the real page, post, or term, because a navigation link carries four values that must agree and WordPress does not complain when they do not — it saves the menu, renders it, and sends visitors to a 404.
@@ -337,6 +341,3 @@ What it does not remove is your site's own content — including anything an age
 
 = 1.4.0 =
 Adds navigation menu tools, block discovery and markup validation, and a fixed-allowlist settings writer that can set a page as your home page. Every new write tool is off by default on existing tokens, and settings that could lock you out of your site still cannot be written at all.
-
-= 1.3.0 =
-Adds block template, template part, and global styles tools, so an AI agent can work on a block theme's design and not just its content. Also fixes two content bugs: block markup could be corrupted on save, and backslashes were being dropped. Every new tool is off by default on existing tokens.

@@ -110,8 +110,7 @@ class Admin {
 	public function init() {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-
-		// Shared shell: the header sits above the notice area, the sidebar beside the content.
+		add_filter( 'plugin_action_links_' . plugin_basename( SOKKET_PLUGIN_FILE ), array( $this, 'action_links' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		add_action( 'sokket_admin_page_after_content', array( $this, 'render_aside' ) );
 
@@ -194,6 +193,29 @@ class Admin {
 		}
 
 		$this->redirect( 'oauth', 'oauth_grant_revoked' );
+	}
+
+	/**
+	 * Prepend a Settings link to the plugin's row on the Plugins screen.
+	 *
+	 * @since 1.4.1
+	 * @param string[] $links Existing action links.
+	 * @return string[]
+	 */
+	public function action_links( $links ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $links;
+		}
+
+		$settings_link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'admin.php?page=' . self::SETTINGS_SLUG ) ),
+			esc_html__( 'Settings', 'sokket-site-connector-for-mcp' )
+		);
+
+		array_unshift( $links, $settings_link );
+
+		return $links;
 	}
 
 	/**

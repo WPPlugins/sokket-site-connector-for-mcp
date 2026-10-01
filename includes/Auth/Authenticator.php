@@ -260,9 +260,9 @@ class Authenticator {
 		 *
 		 * @since 1.0.0
 		 *
-		 * @param int $max_requests Maximum requests per minute. Default 60.
+		 * @param int $max_requests Maximum requests per minute. Default 120.
 		 */
-		$max = (int) apply_filters( 'sokket_rate_limit_per_minute', 60 );
+		$max = (int) apply_filters( 'sokket_rate_limit_per_minute', 120 );
 
 		if ( $max < 1 ) {
 			return true;
