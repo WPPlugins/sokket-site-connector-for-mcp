@@ -140,7 +140,7 @@ class Authenticator {
 		}
 
 		wp_set_current_user( $user->ID );
-		$this->oauth_tokens->touch( (int) $row['id'] );
+		$this->oauth_tokens->touch( (int) $row['id'], isset( $row['code_id'] ) ? (int) $row['code_id'] : 0 );
 
 		// A grant without the write scope is read-only regardless of the
 		// stored flag; the two are set together but the scope is canonical.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sokket – Site Connector for MCP 1.4.1\n"
+"Project-Id-Version: Sokket – Site Connector for MCP 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-01T16:11:14+00:00\n"
+"POT-Creation-Date: 2026-11-08T17:34:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sokket-site-connector-for-mcp\n"
@@ -1131,6 +1131,7 @@ msgstr ""
 
 #: includes/Tools/CoreTools.php:737
 #: includes/Tools/NavigationTools.php:223
+#: includes/Tools/PatternTools.php:362
 msgid "A title is required."
 msgstr ""
 
@@ -1140,6 +1141,7 @@ msgid "The slug is empty after sanitizing. Provide a slug with at least one alph
 msgstr ""
 
 #: includes/Tools/CoreTools.php:835
+#: includes/Tools/PatternTools.php:463
 #: includes/Tools/TaxonomyTools.php:461
 msgid "Provide at least one field to update."
 msgstr ""
@@ -1199,6 +1201,52 @@ msgstr ""
 
 #: includes/Tools/CoreTools.php:1027
 msgid "You are not allowed to publish this post type."
+msgstr ""
+
+#: includes/Tools/CustomCssTools.php:140
+msgid "The css argument is required and must be a string."
+msgstr ""
+
+#: includes/Tools/CustomCssTools.php:145
+msgid "Mode must be replace or append."
+msgstr ""
+
+#: includes/Tools/CustomCssTools.php:150
+msgid "Target must be auto, global_styles, or customizer."
+msgstr ""
+
+#: includes/Tools/CustomCssTools.php:162
+msgid "There is nothing to append."
+msgstr ""
+
+#. translators: %d: maximum size in kilobytes.
+#: includes/Tools/CustomCssTools.php:175
+#, php-format
+msgid "The resulting CSS would be larger than %d KB."
+msgstr ""
+
+#: includes/Tools/CustomCssTools.php:220
+msgid "Saved to the Customizer's Additional CSS. It renders, but this block theme's Site Editor will not show it."
+msgstr ""
+
+#: includes/Tools/CustomCssTools.php:221
+msgid "Saved to the global styles Additional CSS. This classic theme's Customizer will not show it."
+msgstr ""
+
+#: includes/Tools/CustomCssTools.php:244
+msgid "CSS must be a string."
+msgstr ""
+
+#. translators: %s: the offending end of the CSS.
+#: includes/Tools/CustomCssTools.php:261
+#, php-format
+msgid "The CSS must not end in \"%s\"."
+msgstr ""
+
+#. translators: %s: the offending fragment of the CSS.
+#: includes/Tools/CustomCssTools.php:272
+#, php-format
+msgid "The CSS must not contain \"%s\"."
 msgstr ""
 
 #: includes/Tools/DiscoveryTools.php:225
@@ -1360,6 +1408,7 @@ msgid "You are not allowed to edit this navigation menu."
 msgstr ""
 
 #: includes/Tools/NavigationTools.php:278
+#: includes/Tools/PatternTools.php:426
 msgid "The title cannot be empty."
 msgstr ""
 
@@ -1421,47 +1470,131 @@ msgstr ""
 msgid "Menu item %1$d has type \"%2$s\", which is neither a post type nor a taxonomy on this site."
 msgstr ""
 
-#: includes/Tools/Registry.php:161
-msgid "Site & diagnostics"
+#: includes/Tools/PatternTools.php:237
+msgid "Source must be registered, user, or all."
 msgstr ""
 
-#: includes/Tools/Registry.php:162
-msgid "Content"
+#: includes/Tools/PatternTools.php:329
+msgid "Pass either a pattern name or a user pattern id."
 msgstr ""
 
-#: includes/Tools/Registry.php:163
-msgid "Media"
+#: includes/Tools/PatternTools.php:337
+msgid "No pattern is registered with that name. Call list_patterns to see what is available."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:357
+msgid "You are not allowed to create patterns."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:367
+msgid "Pattern content is required."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:436
+msgid "Pattern content cannot be empty."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:482
+msgid "Now synced. Places that already copied this pattern's markup keep their copy; only new insertions use the shared reference."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:484
+msgid "Now unsynced. Existing wp:block references to it still render it, but the inserter now copies the markup instead of adding a reference."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:534
+msgid "No user pattern exists with that id."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:538
+msgid "That pattern is in the trash. Restore it with restore_post first."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:542
+msgid "You are not allowed to access this pattern."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:561
+msgid "Categories must be a list of names or slugs."
+msgstr ""
+
+#. translators: %d: maximum number of categories.
+#: includes/Tools/PatternTools.php:569
+#, php-format
+msgid "A pattern can be given at most %d categories at once."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:582
+msgid "Category names cannot be empty."
+msgstr ""
+
+#. translators: %s: comma separated list of category names.
+#: includes/Tools/PatternTools.php:606
+#, php-format
+msgid "These pattern categories do not exist and you are not allowed to create them: %s."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:638
+msgid "Status must be publish or draft."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:645
+msgid "You are not allowed to publish patterns."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:748
+msgid "Insert the reference block; the pattern renders from this one shared copy."
+msgstr ""
+
+#: includes/Tools/PatternTools.php:749
+msgid "Unsynced: copy the markup from get_pattern into the page or template."
 msgstr ""
 
 #: includes/Tools/Registry.php:164
-msgid "Templates & parts"
+msgid "Site & diagnostics"
 msgstr ""
 
 #: includes/Tools/Registry.php:165
-msgid "Global styles"
+msgid "Content"
 msgstr ""
 
 #: includes/Tools/Registry.php:166
-msgid "Blocks & validation"
+msgid "Media"
 msgstr ""
 
 #: includes/Tools/Registry.php:167
-msgid "Navigation menus"
+msgid "Templates & parts"
 msgstr ""
 
 #: includes/Tools/Registry.php:168
-msgid "Taxonomies & terms"
+msgid "Patterns"
 msgstr ""
 
 #: includes/Tools/Registry.php:169
-msgid "Comments"
+msgid "Global styles & CSS"
 msgstr ""
 
 #: includes/Tools/Registry.php:170
-msgid "SEO"
+msgid "Blocks & validation"
 msgstr ""
 
 #: includes/Tools/Registry.php:171
+msgid "Navigation menus"
+msgstr ""
+
+#: includes/Tools/Registry.php:172
+msgid "Taxonomies & terms"
+msgstr ""
+
+#: includes/Tools/Registry.php:173
+msgid "Comments"
+msgstr ""
+
+#: includes/Tools/Registry.php:174
+msgid "SEO"
+msgstr ""
+
+#: includes/Tools/Registry.php:206
 msgid "Other"
 msgstr ""
 
@@ -1575,24 +1708,24 @@ msgstr ""
 msgid "The %s argument must be an object."
 msgstr ""
 
-#: includes/Tools/StyleTools.php:229
+#: includes/Tools/StyleTools.php:237
 msgid "This theme has no global styles record and one could not be created."
 msgstr ""
 
-#: includes/Tools/StyleTools.php:233
-#: includes/Tools/StyleTools.php:294
+#: includes/Tools/StyleTools.php:241
+#: includes/Tools/StyleTools.php:302
 msgid "You are not allowed to edit this site's global styles."
 msgstr ""
 
-#: includes/Tools/StyleTools.php:284
+#: includes/Tools/StyleTools.php:292
 msgid "Section must be settings, styles, or all."
 msgstr ""
 
-#: includes/Tools/StyleTools.php:290
+#: includes/Tools/StyleTools.php:298
 msgid "This theme has no global styles record."
 msgstr ""
 
-#: includes/Tools/StyleTools.php:369
+#: includes/Tools/StyleTools.php:411
 msgid "That configuration could not be encoded as JSON."
 msgstr ""
 

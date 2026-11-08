@@ -63,7 +63,9 @@ class Registry {
 			StyleTools::definitions(),
 			DiscoveryTools::definitions(),
 			NavigationTools::definitions(),
-			TemplateTools::definitions()
+			TemplateTools::definitions(),
+			PatternTools::definitions(),
+			CustomCssTools::definitions()
 		);
 
 		/**
@@ -123,8 +125,8 @@ class Registry {
 	 * Get all tools bucketed by group, in label order.
 	 *
 	 * Groups with no registered tools are omitted. Tools whose group has no
-	 * known label — anything added through sokket_register_tools — fall into
-	 * the trailing "Other" bucket.
+	 * label — an add-on group not added through sokket_tool_group_labels —
+	 * fall into the trailing "Other" bucket.
 	 *
 	 * @since 1.1.0
 	 * @return array[] Group key => array( label, tools ).
@@ -151,25 +153,59 @@ class Registry {
 	}
 
 	/**
-	 * Human-readable labels for the built-in tool groups.
+	 * Human-readable labels for the tool groups, in display order.
 	 *
 	 * @since 1.1.0
+	 * @since 1.5.0 Filterable through sokket_tool_group_labels.
 	 * @return array<string,string>
 	 */
 	public static function group_labels() {
-		return array(
-			'site'              => __( 'Site & diagnostics', 'sokket-site-connector-for-mcp' ),
-			'content'           => __( 'Content', 'sokket-site-connector-for-mcp' ),
-			'media'             => __( 'Media', 'sokket-site-connector-for-mcp' ),
-			'templates'         => __( 'Templates & parts', 'sokket-site-connector-for-mcp' ),
-			'styles'            => __( 'Global styles', 'sokket-site-connector-for-mcp' ),
-			'blocks'            => __( 'Blocks & validation', 'sokket-site-connector-for-mcp' ),
-			'navigation'        => __( 'Navigation menus', 'sokket-site-connector-for-mcp' ),
-			'taxonomy'          => __( 'Taxonomies & terms', 'sokket-site-connector-for-mcp' ),
-			'comments'          => __( 'Comments', 'sokket-site-connector-for-mcp' ),
-			'seo'               => __( 'SEO', 'sokket-site-connector-for-mcp' ),
-			self::DEFAULT_GROUP => __( 'Other', 'sokket-site-connector-for-mcp' ),
+		$core = array(
+			'site'       => __( 'Site & diagnostics', 'sokket-site-connector-for-mcp' ),
+			'content'    => __( 'Content', 'sokket-site-connector-for-mcp' ),
+			'media'      => __( 'Media', 'sokket-site-connector-for-mcp' ),
+			'templates'  => __( 'Templates & parts', 'sokket-site-connector-for-mcp' ),
+			'patterns'   => __( 'Patterns', 'sokket-site-connector-for-mcp' ),
+			'styles'     => __( 'Global styles & CSS', 'sokket-site-connector-for-mcp' ),
+			'blocks'     => __( 'Blocks & validation', 'sokket-site-connector-for-mcp' ),
+			'navigation' => __( 'Navigation menus', 'sokket-site-connector-for-mcp' ),
+			'taxonomy'   => __( 'Taxonomies & terms', 'sokket-site-connector-for-mcp' ),
+			'comments'   => __( 'Comments', 'sokket-site-connector-for-mcp' ),
+			'seo'        => __( 'SEO', 'sokket-site-connector-for-mcp' ),
 		);
+
+		/**
+		 * Filters the tool group labels shown in the token allowlist.
+		 *
+		 * Add-ons registering tools with their own `group` key add a label
+		 * here so their tools get a heading of their own instead of landing
+		 * in "Other". Order is display order. Built-in groups can be
+		 * relabelled but not removed, and "Other" is always last.
+		 *
+		 * @since 1.5.0
+		 *
+		 * @param array<string,string> $labels Group key => label.
+		 */
+		$filtered = apply_filters( 'sokket_tool_group_labels', $core );
+
+		$labels = array();
+
+		if ( is_array( $filtered ) ) {
+			foreach ( $filtered as $key => $label ) {
+				$key = sanitize_key( (string) $key );
+
+				if ( '' !== $key && self::DEFAULT_GROUP !== $key && is_string( $label ) && '' !== $label ) {
+					$labels[ $key ] = $label;
+				}
+			}
+		}
+
+		// A filter that drops a built-in group must not orphan its tools.
+		$labels += $core;
+
+		$labels[ self::DEFAULT_GROUP ] = __( 'Other', 'sokket-site-connector-for-mcp' );
+
+		return $labels;
 	}
 
 	/**

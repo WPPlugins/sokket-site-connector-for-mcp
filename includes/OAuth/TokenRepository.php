@@ -478,20 +478,33 @@ class TokenRepository {
 	/**
 	 * Record that an access token was used.
 	 *
-	 * @since 1.1.0
+	 * The admin screen lists grants from their refresh rows, because those
+	 * outlive the hour-long access tokens, so stamping only the access row left
+	 * "Last used" blank forever. Both rows of a grant share a code_id (rotation
+	 * carries it over), so one throttled UPDATE stamps the access row and the
+	 * grant's live refresh row together.
 	 *
-	 * @param int $id Row id.
+	 * @since 1.1.0
+	 * @since 1.5.0 Also stamps the grant's live refresh token.
+	 *
+	 * @param int $id      Access token row id.
+	 * @param int $code_id Authorization code id the grant came from. 0 stamps
+	 *                     only the access row.
 	 * @return void
 	 */
-	public function touch( $id ) {
+	public function touch( $id, $code_id = 0 ) {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom OAuth table; throttled write.
 		$wpdb->query(
 			$wpdb->prepare(
-				'UPDATE %i SET last_used_at = UTC_TIMESTAMP() WHERE id = %d AND (last_used_at IS NULL OR last_used_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 MINUTE))',
+				"UPDATE %i SET last_used_at = UTC_TIMESTAMP()
+				 WHERE ( id = %d OR ( %d > 0 AND code_id = %d AND token_type = 'refresh' AND is_revoked = 0 ) )
+				 AND ( last_used_at IS NULL OR last_used_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 MINUTE) )",
 				self::tokens_table(),
-				absint( $id )
+				absint( $id ),
+				absint( $code_id ),
+				absint( $code_id )
 			)
 		);
 	}

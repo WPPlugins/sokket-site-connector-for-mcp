@@ -223,6 +223,14 @@ final class StyleTools {
 			}
 		}
 
+		if ( $has_styles ) {
+			$css_valid = self::validate_fragment_css( $args['styles'] );
+
+			if ( is_wp_error( $css_valid ) ) {
+				return $css_valid;
+			}
+		}
+
 		$post_id = \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 
 		if ( ! $post_id ) {
@@ -324,9 +332,10 @@ final class StyleTools {
 	 * Read the user layer config, without the wrapper keys.
 	 *
 	 * @since 1.3.0
+	 * @since 1.5.0 Public, so CustomCssTools can read the stored Additional CSS.
 	 * @return array
 	 */
-	private static function user_config() {
+	public static function user_config() {
 		$post_id = \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 
 		if ( ! $post_id ) {
@@ -342,6 +351,39 @@ final class StyleTools {
 		unset( $decoded['isGlobalStylesUserThemeJSON'], $decoded['version'] );
 
 		return $decoded;
+	}
+
+	/**
+	 * Check every `css` string in a styles fragment.
+	 *
+	 * Core's global styles REST endpoint refuses a `styles.css` that could close
+	 * the STYLE element it is printed into. This applies the same check, and to
+	 * per-block and per-element `css` too, since those land in the same
+	 * stylesheet. A null value is a removal and always passes.
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param array $styles Styles fragment from the caller.
+	 * @return true|\WP_Error
+	 */
+	private static function validate_fragment_css( array $styles ) {
+		foreach ( $styles as $key => $value ) {
+			if ( 'css' === $key && null !== $value ) {
+				$valid = CustomCssTools::validate_css( $value );
+
+				if ( is_wp_error( $valid ) ) {
+					return $valid;
+				}
+			} elseif ( is_array( $value ) ) {
+				$valid = self::validate_fragment_css( $value );
+
+				if ( is_wp_error( $valid ) ) {
+					return $valid;
+				}
+			}
+		}
+
+		return true;
 	}
 
 	/**

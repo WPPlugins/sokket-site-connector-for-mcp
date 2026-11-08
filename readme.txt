@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,7 +79,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 
 = Included tools =
 
-39 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
+45 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
 
 **Site & diagnostics**
 
@@ -111,11 +111,20 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `update_block_template` — create a template or override a theme-provided one (off by default, per token; the theme's files are never modified)
 * `revert_block_template` — discard a customisation so the theme file takes over again (off by default, per token)
 
-**Global styles** — block themes
+**Patterns**
+
+* `list_patterns` — the patterns the theme, core and plugins register, plus the patterns saved on this site, each with the exact block that inserts it
+* `get_pattern` — a pattern's full block markup
+* `create_pattern` — save block markup as a pattern, synced or unsynced, with categories (off by default, per token)
+* `update_pattern` — change a saved pattern's markup, name, categories, or sync mode (off by default, per token)
+
+**Global styles & CSS** — block themes, with the CSS tools on any theme
 
 * `get_theme_json` — the active theme's palette, gradients, spacing scale, font sizes and font families, with the exact reference strings for each, plus the layout widths and which blocks the theme styles
 * `update_global_styles` — change colours, typography, spacing, and per-block styling (off by default, per token; writes the same user layer the Site Editor saves to)
 * `reset_global_styles` — discard the style customisations and fall back to the theme (off by default, per token)
+* `get_custom_css` — the site's Additional CSS, from both places WordPress keeps it
+* `update_custom_css` — replace or append to the Additional CSS, wherever the active theme's own screen edits it (off by default, per token; needs the `edit_css` capability)
 
 **Blocks & validation** — block themes
 
@@ -155,7 +164,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 
 = Built for developers =
 
-Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the whole permission model, the audit log, and the transport for free, and shows up in the admin allowlist automatically. Filters are also provided for rate limits, upload restrictions, audit retention, the settings-read allowlist, and OAuth authorization rights.
+Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the whole permission model, the audit log, and the transport for free, and shows up in the admin allowlist automatically. Filters are also provided for rate limits, upload restrictions, audit retention, the settings-read allowlist, OAuth authorization rights, and the tool group headings in the allowlist.
 
 Full documentation: [beautifulplugins.com/docs/sokket-site-connector-for-mcp/](https://beautifulplugins.com/docs/sokket-site-connector-for-mcp/)
 
@@ -229,7 +238,7 @@ Yes — that is the core of the plugin. Each bearer token has its own tool allow
 
 No. The plugin deliberately ships no filesystem write, database query, or command execution tools. Every write tool is off by default and has to be enabled per connection. `get_php_error_log_tail` reads only the path the server itself configures in `error_log`, capped at the last 100 lines, and requires an administrator.
 
-This includes the design tools. `update_block_template` and `update_global_styles` write database rows — the same customisation records the Site Editor creates — and never touch a theme's `theme.json`, `templates/`, or any other file. If you deactivate the plugin, the theme still renders exactly as those customisations describe, because they belong to your site rather than to Sokket.
+This includes the design tools. `update_block_template`, `update_global_styles`, `create_pattern` and `update_custom_css` write database rows — the same customisation records the Site Editor and the Customizer create — and never touch a theme's `theme.json`, `templates/`, `patterns/`, or any other file. If you deactivate the plugin, the theme still renders exactly as those customisations describe, because they belong to your site rather than to Sokket.
 
 Settings are the same story. `update_site_settings` writes a fixed list of options and nothing else. The site address, the admin email, whether anyone can register, what role they get, and the permalink structure are excluded outright, and that exclusion is enforced in code after any filter has run, so a site cannot open them up by accident. `set_post_meta` works from an allowlist of meta keys rather than accepting any key you name.
 
@@ -245,7 +254,7 @@ These tools are off by default like every other write tool. If you would rather 
 
 Yes — that is what the template and global styles tools are for, and they are built on the same WordPress APIs the Site Editor uses, so nothing is special-cased to a particular theme.
 
-On a classic theme the design tools stay available but have far less to work with: `list_block_templates` returns only whatever block templates a plugin has registered, which on most sites is none, and `get_theme_json` falls back to the WordPress default palette and spacing scale. Nothing errors, and the content, media, taxonomy, comment, and SEO tools work exactly the same on either kind of theme. Classic menus, widgets, and the Customizer are not covered.
+On a classic theme the design tools stay available but have far less to work with: `list_block_templates` returns only whatever block templates a plugin has registered, which on most sites is none, and `get_theme_json` falls back to the WordPress default palette and spacing scale. Nothing errors, and the content, media, taxonomy, comment, and SEO tools work exactly the same on either kind of theme. The Additional CSS tools work on both kinds of theme. Classic menus, widgets, and the rest of the Customizer are not covered.
 
 = Can the AI upload images to my media library? =
 
@@ -293,6 +302,14 @@ What it does not remove is your site's own content — including anything an age
 
 == Changelog ==
 
+= 1.5.0 =
+* New: pattern tools — `list_patterns`, `get_pattern`, `create_pattern`, and `update_pattern`. An agent can now find and reuse the layouts a theme already ships instead of rebuilding them from scratch, and save its own work as a pattern. Every listed pattern comes with the exact block that inserts it. A synced pattern (one shared copy, edited in one place) and an unsynced one (a starting layout that is copied in) look identical in the database and differ only by a meta value WordPress does not validate, so the tools take a plain `synced` switch and set that value themselves. Only patterns already on your site are listed: the WordPress.org pattern directory is never contacted.
+* New: `get_custom_css` and `update_custom_css` — read, replace, or append to the site's Additional CSS, for the cases theme.json cannot express. WordPress keeps Additional CSS in the Site Editor on block themes and in the Customizer on classic themes, and CSS written to the wrong one still renders but cannot be found in that theme's own screens, so the tool writes wherever your theme edits it. Requires the `edit_css` capability, the same one WordPress requires.
+* Fixed: on Connections → OAuth, the "Last used" column stayed empty for every connection, even one in active use. The time was being recorded on the short-lived access token rather than on the connection the screen lists. It is now recorded on both.
+* Hardening: `update_global_styles` now refuses CSS that could close the style element it is printed into, matching the check WordPress itself applies to the Site Editor's Additional CSS.
+* New filter: `sokket_tool_group_labels`, so add-ons registering their own tools can give them a heading of their own in the token allowlist instead of "Other".
+* The token allowlist gains a "Patterns" group, and "Global styles" becomes "Global styles & CSS". Every new write tool is off by default; existing tokens keep exactly the tools they were granted.
+
 = 1.4.1 =
 * New: Settings link on the Plugins screen.
 * Tweak: Default rate limit raised from 60 to 120 requests per minute per credential.
@@ -338,6 +355,9 @@ What it does not remove is your site's own content — including anything an age
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds pattern tools and Additional CSS tools, and fixes the OAuth "Last used" column. Every new write tool is off by default on existing tokens.
 
 = 1.4.0 =
 Adds navigation menu tools, block discovery and markup validation, and a fixed-allowlist settings writer that can set a page as your home page. Every new write tool is off by default on existing tokens, and settings that could lock you out of your site still cannot be written at all.
