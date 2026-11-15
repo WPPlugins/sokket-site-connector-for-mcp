@@ -7,6 +7,8 @@
 
 namespace SOKKET\Tools;
 
+use SOKKET\Integrations\Manager;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -24,9 +26,21 @@ defined( 'ABSPATH' ) || exit;
  *                            destructiveHint annotation, and shows a "delete"
  *                            badge in the token allowlist.
  *  - group        (string)   Admin grouping key. Optional; defaults to "other".
+ *  - sensitive    (bool)     True when the tool returns personal data (orders,
+ *                            customers). Optional; defaults to false. Never
+ *                            pre-checked in the allowlist and not reached through
+ *                            a full-access grant unless Settings allows it.
  *  - callback     (callable) function( array $args ): array|\WP_Error.
  *
+ * Every definition also gets an `origin`, set here and never taken from the
+ * definition itself: `core` for this plugin's own tools, `integration` for
+ * tools of an enabled integration, and `addon` for tools added through the
+ * sokket_register_tools filter. The `*` wildcard held by Application Passwords
+ * and full OAuth grants matches core and integration tools only, so an add-on
+ * never becomes remotely callable without an admin ticking its tools.
+ *
  * @since 1.0.0
+ * @since 1.6.0 Added `sensitive` and `origin`.
  */
 class Registry {
 
@@ -53,12 +67,12 @@ class Registry {
 			return $this->tools;
 		}
 
-		$definitions = array_merge(
+		$core = array_merge(
 			CoreTools::definitions(),
 			MediaTools::definitions(),
+			ContentImages::definitions(),
 			TaxonomyTools::definitions(),
 			CommentTools::definitions(),
-			SeoTools::definitions(),
 			SettingsTools::definitions(),
 			StyleTools::definitions(),
 			DiscoveryTools::definitions(),
@@ -67,6 +81,14 @@ class Registry {
 			PatternTools::definitions(),
 			CustomCssTools::definitions()
 		);
+
+		$integration = Manager::definitions();
+		$origins     = array_merge(
+			array_fill_keys( wp_list_pluck( $integration, 'name' ), 'integration' ),
+			array_fill_keys( wp_list_pluck( $core, 'name' ), 'core' )
+		);
+
+		$definitions = array_merge( $core, $integration );
 
 		/**
 		 * Filters the registered MCP tools.
@@ -93,6 +115,9 @@ class Registry {
 					? sanitize_key( $definition['group'] )
 					: self::DEFAULT_GROUP;
 
+				$definition['origin']    = isset( $origins[ $definition['name'] ] ) ? $origins[ $definition['name'] ] : 'addon';
+				$definition['sensitive'] = ! empty( $definition['sensitive'] );
+
 				// Implies write, so read-only always blocks deletion.
 				$definition['is_destructive'] = ! empty( $definition['is_destructive'] );
 
@@ -105,6 +130,16 @@ class Registry {
 		}
 
 		return $this->tools;
+	}
+
+	/**
+	 * Forget the built tool list, e.g. after integration settings change.
+	 *
+	 * @since 1.6.0
+	 * @return void
+	 */
+	public function reset() {
+		$this->tools = null;
 	}
 
 	/**
@@ -173,6 +208,9 @@ class Registry {
 			'comments'   => __( 'Comments', 'sokket-site-connector-for-mcp' ),
 			'seo'        => __( 'SEO', 'sokket-site-connector-for-mcp' ),
 		);
+
+		// Integration groups sit between the built-in ones and add-on groups.
+		$core += Manager::group_labels();
 
 		/**
 		 * Filters the tool group labels shown in the token allowlist.

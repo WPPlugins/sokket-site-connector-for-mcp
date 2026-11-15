@@ -28,6 +28,7 @@ $sokket_user = wp_get_current_user();
 
 $sokket_settings_url    = admin_url( 'admin.php?page=' . Admin::SETTINGS_SLUG );
 $sokket_connections_url = admin_url( 'admin.php?page=' . Admin::CONNECTIONS_SLUG );
+$sokket_logs_url        = admin_url( 'admin.php?page=' . Admin::LOGS_SLUG );
 $sokket_access_url      = add_query_arg( 'tab', 'access', $sokket_settings_url );
 $sokket_oauth_url       = add_query_arg( 'tab', 'oauth', $sokket_connections_url );
 
@@ -121,16 +122,61 @@ $sokket_hero_stats = array(
 					</div>
 					<div class="sokket-status-item sokket-status-item--wide">
 						<span class="sokket-status-item__label"><?php esc_html_e( 'Endpoint URL', 'sokket-site-connector-for-mcp' ); ?></span>
-						<code class="sokket-code"><?php echo esc_html( $endpoint_url ); ?></code>
+						<span class="sokket-copy-row">
+							<code id="sokket-dashboard-endpoint" class="sokket-code"><?php echo esc_html( $endpoint_url ); ?></code>
+							<button type="button" class="button sokket-copy" data-copy-target="sokket-dashboard-endpoint">
+								<?php esc_html_e( 'Copy', 'sokket-site-connector-for-mcp' ); ?>
+							</button>
+						</span>
 					</div>
 				</div>
 			</section>
+
+			<section class="sokket-section">
+				<div class="sokket-section__head">
+					<div>
+						<h2 class="sokket-section__title"><?php esc_html_e( 'Integrations', 'sokket-site-connector-for-mcp' ); ?></h2>
+						<p class="sokket-section__desc"><?php esc_html_e( 'Tools for the plugins active on this site, on by default.', 'sokket-site-connector-for-mcp' ); ?></p>
+					</div>
+					<a class="sokket-link" href="<?php echo esc_url( $sokket_settings_url . '#sokket-integrations' ); ?>">
+						<?php esc_html_e( 'Manage', 'sokket-site-connector-for-mcp' ); ?>
+						<?php echo wp_kses( Icons::get( 'arrow-right' ), $sokket_svg ); ?>
+					</a>
+				</div>
+
+				<div class="sokket-panel sokket-status-grid">
+					<?php $sokket_present = \SOKKET\Integrations\Manager::present(); ?>
+					<?php if ( empty( $sokket_present ) ) : ?>
+						<div class="sokket-status-item sokket-status-item--wide">
+							<span class="sokket-status-item__label"><?php esc_html_e( 'No supported plugin is active. Image Generator, WooCommerce, SEO plugins and plugins that publish WordPress abilities add tools here when active.', 'sokket-site-connector-for-mcp' ); ?></span>
+						</div>
+					<?php endif; ?>
+					<?php foreach ( $sokket_present as $sokket_integration ) : ?>
+						<?php $sokket_on = $sokket_integration->is_enabled(); ?>
+						<div class="sokket-status-item">
+							<span class="sokket-status-item__label"><?php echo esc_html( $sokket_integration->label() ); ?></span>
+							<span class="sokket-status <?php echo $sokket_on ? 'sokket-status-on' : 'sokket-status-off'; ?>" title="<?php echo esc_attr( $sokket_integration->state_message() ); ?>">
+								<?php
+								if ( $sokket_on ) {
+									esc_html_e( 'Active', 'sokket-site-connector-for-mcp' );
+								} elseif ( $sokket_integration->is_available() ) {
+									esc_html_e( 'Off', 'sokket-site-connector-for-mcp' );
+								} else {
+									esc_html_e( 'Needs update', 'sokket-site-connector-for-mcp' );
+								}
+								?>
+							</span>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</section>
+
 
 			<div class="sokket-grid-2">
 				<section class="sokket-panel">
 					<div class="sokket-section__head">
 						<h2 class="sokket-section__title"><?php esc_html_e( 'Recent Activity', 'sokket-site-connector-for-mcp' ); ?></h2>
-						<a class="sokket-link" href="<?php echo esc_url( $sokket_settings_url ); ?>">
+						<a class="sokket-link" href="<?php echo esc_url( $sokket_logs_url ); ?>">
 							<?php esc_html_e( 'View all', 'sokket-site-connector-for-mcp' ); ?>
 							<?php echo wp_kses( Icons::get( 'arrow-right' ), $sokket_svg ); ?>
 						</a>

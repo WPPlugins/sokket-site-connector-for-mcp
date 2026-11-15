@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,11 +12,13 @@ Self-hosted MCP server for WordPress. Connect Claude, ChatGPT, Cursor & any AI a
 
 == Description ==
 
-**Sokket turns your WordPress site into its own MCP server.**
+**[Sokket](https://beautifulplugins.com/sokket-site-connector-for-mcp/) turns your WordPress site into its own MCP server.**
 
 MCP — the Model Context Protocol — is the standard AI clients use to work with outside systems. Install Sokket and your site becomes one: a single endpoint that **Claude, ChatGPT, Cursor, VS Code, Windsurf** and any other MCP-compatible AI agent can connect to and actually *use*.
 
 Instead of copying error logs and post content into a chat window, the agent reads them itself. Instead of describing your site to an AI, you connect it — and every tool call runs through a permission model you control.
+
+[**🚀 See Details About Sokket**](https://beautifulplugins.com/sokket-site-connector-for-mcp/) | [**💻 Live Demo Site**](https://demo.beautifulplugins.com/sokket/) | [**📄 Plugin Documentation**](https://beautifulplugins.com/docs/sokket-site-connector-for-mcp/) | [**🎧 Support**](https://beautifulplugins.com/support/)
 
 = Stop pasting your site into a chat window =
 
@@ -31,6 +33,8 @@ Ask your AI agent to do the work directly:
 * *"Put a call-to-action above the footer on every page."* — it reads the theme's footer template part, edits the block markup, and saves it as a customisation you can revert.
 * *"Make the buttons use our brand colour."* — it reads the theme's palette, adds the colour, and points the button block at it.
 * *"Build a landing page and make it the home page."* — it writes the page, checks its own block markup against the block registry, sets it as the front page, and adds it to the menu.
+* *"Add a hoodie in three colours, with our product photos and 20 in stock each."* — with WooCommerce it creates the variable product, its variations, gallery and stock in one go.
+* *"Write a how-to post and illustrate every step."* — with Image Generator it renders an on-brand image per step from your own templates and places each one in the article.
 
 **This is not an AI content generator.** Sokket writes nothing by itself and calls no AI provider. It is the *connector* that lets the AI client you already pay for reach your site safely.
 
@@ -72,14 +76,16 @@ Sokket is built on the assumption that you should never have to simply trust the
 * **Every write tool is off by default** and must be enabled explicitly, one at a time.
 * Tools that **remove content** are marked with a `delete` badge in the allowlist, and are announced to the client with the MCP `destructiveHint` annotation so it can ask you to confirm before calling one. They count as writes, so a read-only connection can never call them.
 * Rate limiting, origin validation (DNS-rebinding protection), timing-safe token comparison, and session handling per the MCP spec.
-* A capped **audit log** of every tool call: user, tool, outcome, and the object id it acted on. Tool arguments are never stored.
+* Tools that return **personal data** — WooCommerce orders today, customers and form entries as they arrive — carry a *personal data* badge, are never pre-ticked, and are unavailable to OAuth connections and Application Passwords unless you allow it.
+* The general content tools **cannot reach private data stores** such as WooCommerce orders, coupons and webhooks. Products are written only through the WooCommerce tools, so prices, stock and shop filters stay correct.
+* A capped **audit log** of every tool call on its own **Logs** page: user, connection, tool, outcome, and the object it acted on. Tool arguments are never stored.
 * **Instant revocation** of any token or OAuth connection.
-* Deliberately **no filesystem-write, database-query, or command-execution tools** — the free plugin's attack surface stays small on purpose. The template and global styles tools are no exception: they write database rows, exactly as the Site Editor does, and **never modify a theme's files**. Every design change they make is revertible from the plugin, from the Site Editor, or by switching theme.
+* Deliberately **no filesystem-write, database-query, or command-execution tools — and none are planned, in the free plugin or any add-on.** More tools is not the goal; tools you can trust are. The template and global styles tools are no exception: they write database rows, exactly as the Site Editor does, and **never modify a theme's files**. Every design change they make is revertible from the plugin, from the Site Editor, or by switching theme.
 * Content written through the tools is **filtered the way WordPress filters it** — callers who can already post unfiltered HTML are not filtered, matching core's behaviour for those same users in the block editor, and everyone else is filtered block by block so the filtering cannot corrupt valid block markup.
 
 = Included tools =
 
-45 tools, grouped by area, each individually switchable per connection — plus 2 more when a supported SEO plugin is active.
+46 tools, grouped by area, each individually switchable per connection — plus integration tools for Image Generator, WooCommerce and SEO plugins when they are active (see Integrations below).
 
 **Site & diagnostics**
 
@@ -103,6 +109,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `list_media` — browse the media library
 * `upload_media` — add an image from base64 data (off by default, per token)
 * `set_featured_image` — set or clear a post's featured image (off by default, per token)
+* `insert_image_block` — place a Media Library image inside an existing post: at the start or end, after a block, after a heading, or in place of an `[[image:key]]` marker the agent wrote earlier (off by default, per token)
 
 **Templates & parts** — block themes
 
@@ -155,16 +162,50 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `get_seo_meta` — read the meta description and focus keyword for a post or page
 * `update_seo_meta` — write them back through the active SEO plugin's own post meta (off by default, per token)
 
+= Integrations =
+
+Extra tools that appear automatically while their plugin is active — on by default, each switchable in Settings → General → Integrations. During every integration call, any outbound request is blocked, so the no-external-calls promise holds for code Sokket runs in other plugins too.
+
+**Image templates** — with Image Generator 1.9.0 or later
+
+* `list_image_templates`, `get_image_template` — the templates designed in Image Generator's Template Studio, with their sizes, text layers and merge tags, and an optional preview the agent can look at
+* `render_image_template` — render a template with the agent's own text into the Media Library, optionally as the featured image, and get back ready-to-paste image block markup (off by default, per token). Only the local template renderer is used: Image Generator's AI and stock-photo features are never called, and templates that need them are refused.
+
+**WooCommerce** — WooCommerce 8.0 or later
+
+* `get_store_profile` — currency and price format, units, tax display, store pages, attributes
+* `list_product_attributes`, `list_product_variations` — catalog inspection
+* `create_product_attribute`, `set_product_attributes`, `save_product_variation` — build variable products (off by default, per token)
+* `set_product_gallery` — main image and ordered gallery (off by default, per token)
+* `update_stock` — set or adjust stock for up to 100 products at once, all-or-nothing (off by default, per token)
+
+**Plugin abilities** — WordPress 6.9 or later
+
+Plugins can publish their own agent tools through the WordPress Abilities API. WooCommerce 10.9+ publishes product create, update, delete and query plus order query, notes and status; Yoast SEO publishes its SEO data. Sokket lists each plugin under Integrations and runs each ability with that plugin's own permission checks. As with every tool, a bearer token gets an ability only when you tick it. Order tools are marked **personal data**: they are never pre-ticked on a token, and OAuth connections and Application Passwords cannot use them unless you allow it.
+
+= Roadmap =
+
+Shaped by what site owners say they need before they hand a site to an agent — trust first, then breadth. Planned, not yet released:
+
+* **Change history and one-click rollback** — every change an agent makes is recorded with what the content looked like before. See the difference on the Logs page and revert it, one change at a time or everything a connection did in the last hour.
+* **Approval workflows** — mark any write tool as "needs approval" on a connection. The agent's request waits on a new Approvals screen with a readable preview, and runs only when a person approves it.
+* **WooCommerce customers and reports** — customer lists, sales and stock reports, each its own permission-controlled tool, with customer data treated as personal data.
+* **More integrations** — Advanced Custom Fields, Elementor, form builders (Contact Form 7, WPForms, Gravity Forms, Fluent Forms and our own BeautyForms and Forming), and more SEO plugins.
+* **Easier connecting** — a step-by-step connect wizard that confirms your client is really connected, and a guide for every major AI client.
+
+What we will **not** add: arbitrary database queries, filesystem access, or shell commands. They would make the plugin look bigger and your site less safe.
+
 = Who it's for =
 
 * **Developers and agencies** debugging and maintaining sites with an AI coding assistant instead of a support ticket queue.
 * **Site owners** who want an AI assistant that can actually see the site it's advising them about.
 * **Content teams** letting an agent draft, update, illustrate, and categorise posts under editorial control.
+* **Store owners** letting an agent maintain the WooCommerce catalog — products, variations, galleries and stock — without opening the product screen.
 * **Anyone** who wants AI help with WordPress without shipping their content to another SaaS platform.
 
 = Built for developers =
 
-Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the whole permission model, the audit log, and the transport for free, and shows up in the admin allowlist automatically. Filters are also provided for rate limits, upload restrictions, audit retention, the settings-read allowlist, OAuth authorization rights, and the tool group headings in the allowlist.
+Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the whole permission model, the audit log, and the transport for free, and shows up in the admin allowlist automatically. Filters are also provided for rate limits, upload restrictions, audit retention, the settings read and write allowlists, private post types, bridged abilities, OAuth authorization rights, and the tool group headings in the allowlist. Plugins that publish WordPress abilities for MCP are picked up automatically, with no Sokket-specific code.
 
 Full documentation: [beautifulplugins.com/docs/sokket-site-connector-for-mcp/](https://beautifulplugins.com/docs/sokket-site-connector-for-mcp/)
 
@@ -209,6 +250,10 @@ The Model Context Protocol is the standard way for an AI client to work with an 
 = Does this plugin send my content to an AI company? =
 
 No. The plugin makes no outbound requests to AI providers or any other external service. AI clients that *you* configure connect *to your site*, authenticate with a credential you created, and can only use the tools that credential allows.
+
+= Does Sokket work with WooCommerce and Image Generator? =
+
+Yes. With either plugin active, extra tools appear automatically, listed under Settings → General → Integrations. The agent can then build products and variations, set galleries and stock, and render images from your Image Generator templates into posts. WooCommerce orders contain customer data, so those tools are marked personal data and need your explicit permission. Sokket only uses Image Generator's local template renderer, never its AI or stock-photo features, and blocks any outbound request during an integration call.
 
 = Do I need an OpenAI or Anthropic API key? =
 
@@ -302,6 +347,22 @@ What it does not remove is your site's own content — including anything an age
 
 == Changelog ==
 
+= 1.6.0 =
+* New: integrations. Tools for other plugins appear automatically while that plugin is active, and each can be switched off in Settings → General → Integrations, which lists only the supported plugins active on the site. A new Dashboard card shows them.
+* New: Logs page, last in the Sokket menu. The activity log moves there from Settings → General and gains the connection each call came through and a link to the object it acted on.
+* New: Copy button for the endpoint URL on the Dashboard.
+* New: Image Generator integration — `list_image_templates`, `get_image_template`, and `render_image_template`. An agent can render on-brand images from your own templates with its own text, set them as featured images, and place them in posts. Requires Image Generator 1.9.0. Only its local renderer is used.
+* New: `insert_image_block` — put any Media Library image inside an existing post, including in place of an `[[image:key]]` marker, so an agent can write an article first and illustrate it afterwards. The block is built from the attachment itself, so it opens in the editor without a warning.
+* New: WooCommerce integration — `get_store_profile`, `set_product_gallery`, `update_stock`, `list_product_attributes`, `create_product_attribute`, `set_product_attributes`, `list_product_variations`, and `save_product_variation`, all through WooCommerce's own data classes so prices, stock and shop filters stay correct.
+* New: WordPress Abilities API bridge (WordPress 6.9+). Abilities other plugins publish for agents, such as WooCommerce products and orders and Yoast SEO data, become tools.
+* New: tools can return images, so an agent can look at a template preview or the image it just rendered.
+* Security: tools that return personal data (such as WooCommerce orders) are marked as such. They are never pre-ticked on a new token, and OAuth connections and Application Passwords reach them only if you allow it in Settings.
+* Security: tools added by other plugins through `sokket_register_tools` are no longer available to OAuth connections and Application Passwords automatically; tick them on a bearer token instead.
+* Security: the general content tools no longer read or write WooCommerce orders, refunds, coupons and webhooks, Image Generator templates, or other internal post types. Products stay readable but are written only through the product tools, because a product saved as a plain post has no price or stock and never shows up in the shop.
+* Security: integration calls run with outbound requests blocked; a call that tries to contact an external service fails instead.
+* New filters: `sokket_private_post_types`, `sokket_ability_capability`, `sokket_ability_is_sensitive`.
+* Every new write tool is off by default; existing tokens keep exactly the tools they were granted.
+
 = 1.5.0 =
 * New: pattern tools — `list_patterns`, `get_pattern`, `create_pattern`, and `update_pattern`. An agent can now find and reuse the layouts a theme already ships instead of rebuilding them from scratch, and save its own work as a pattern. Every listed pattern comes with the exact block that inserts it. A synced pattern (one shared copy, edited in one place) and an unsynced one (a starting layout that is copied in) look identical in the database and differ only by a meta value WordPress does not validate, so the tools take a plain `synced` switch and set that value themselves. Only patterns already on your site are listed: the WordPress.org pattern directory is never contacted.
 * New: `get_custom_css` and `update_custom_css` — read, replace, or append to the site's Additional CSS, for the cases theme.json cannot express. WordPress keeps Additional CSS in the Site Editor on block themes and in the Customizer on classic themes, and CSS written to the wrong one still renders but cannot be found in that theme's own screens, so the tool writes wherever your theme edits it. Requires the `edit_css` capability, the same one WordPress requires.
@@ -355,6 +416,9 @@ What it does not remove is your site's own content — including anything an age
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Adds Image Generator and WooCommerce integrations, image placement inside posts, and a bridge to plugin abilities. Personal-data tools need explicit permission, and add-on tools no longer reach OAuth connections and Application Passwords automatically.
 
 = 1.5.0 =
 Adds pattern tools and Additional CSS tools, and fixes the OAuth "Last used" column. Every new write tool is off by default on existing tokens.

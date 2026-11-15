@@ -250,17 +250,66 @@ class Server {
 
 		$this->audit->record( $context, $name, 'success', $object_id );
 
+		// A tool may attach images (a template preview, a rendered image) so the
+		// agent can see what it made. They travel beside the JSON, not inside it.
+		$media = array();
+
+		if ( is_array( $result ) && array_key_exists( '_content', $result ) ) {
+			$media = self::media_blocks( $result['_content'] );
+			unset( $result['_content'] );
+		}
+
 		return JsonRpc::success(
 			$id,
 			array(
-				'content' => array(
+				'content' => array_merge(
 					array(
-						'type' => 'text',
-						'text' => (string) wp_json_encode( $result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
+						array(
+							'type' => 'text',
+							'text' => (string) wp_json_encode( $result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
+						),
 					),
+					$media
 				),
 				'isError' => false,
 			)
 		);
+	}
+	/**
+	 * Image content blocks a tool returned under `_content`.
+	 *
+	 * Only well-formed raster image blocks pass, at most four per result and
+	 * about 1 MB of base64 in total, so a tool cannot turn a result into a
+	 * file transfer.
+	 *
+	 * @since 1.6.0
+	 *
+	 * @param mixed $blocks Blocks returned by the tool.
+	 * @return array[]
+	 */
+	private static function media_blocks( $blocks ) {
+		$clean  = array();
+		$budget = 1400000;
+
+		foreach ( is_array( $blocks ) ? $blocks : array() as $block ) {
+			if ( count( $clean ) >= 4 || ! is_array( $block ) || ! isset( $block['type'], $block['data'], $block['mimeType'] ) || 'image' !== $block['type'] ) {
+				continue;
+			}
+
+			$data = (string) $block['data'];
+
+			if ( ! in_array( $block['mimeType'], array( 'image/png', 'image/jpeg', 'image/webp', 'image/gif' ), true ) || strlen( $data ) > $budget || ! preg_match( '#^[A-Za-z0-9+/]+={0,2}$#', $data ) ) {
+				continue;
+			}
+
+			$budget -= strlen( $data );
+			$clean[] = array(
+				'type'     => 'image',
+				'data'     => $data,
+				'mimeType' => $block['mimeType'],
+			);
+		}
+
+		return $clean;
 	}
 }

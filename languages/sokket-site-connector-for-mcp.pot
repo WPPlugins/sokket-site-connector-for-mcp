@@ -2,21 +2,21 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sokket – Site Connector for MCP 1.5.0\n"
+"Project-Id-Version: Sokket – Site Connector for MCP 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-08T17:34:56+00:00\n"
+"POT-Creation-Date: 2026-11-15T15:38:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sokket-site-connector-for-mcp\n"
 
 #. Plugin Name of the plugin
 #: sokket-site-connector-for-mcp.php
-#: includes/Admin/Admin.php:231
+#: includes/Admin/Admin.php:239
 msgid "Sokket – Site Connector for MCP"
 msgstr ""
 
@@ -40,136 +40,148 @@ msgstr ""
 msgid "https://beautifulplugins.com"
 msgstr ""
 
-#: includes/Admin/Admin.php:213
-#: includes/Admin/Admin.php:251
-#: includes/Admin/Admin.php:252
-#: includes/Admin/views/dashboard.php:83
+#: includes/Admin/Admin.php:221
+#: includes/Admin/Admin.php:259
+#: includes/Admin/Admin.php:260
+#: includes/Admin/views/dashboard.php:84
 #: includes/Admin/views/header.php:21
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:232
-#: includes/Admin/views/header.php:44
+#: includes/Admin/Admin.php:240
+#: includes/Admin/views/header.php:45
 msgid "Sokket"
 msgstr ""
 
-#: includes/Admin/Admin.php:242
-#: includes/Admin/Admin.php:243
+#: includes/Admin/Admin.php:250
+#: includes/Admin/Admin.php:251
 #: includes/Admin/views/header.php:20
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/Admin.php:260
-#: includes/Admin/Admin.php:261
+#: includes/Admin/Admin.php:268
+#: includes/Admin/Admin.php:269
 #: includes/Admin/views/header.php:22
 msgid "Connections"
 msgstr ""
 
-#: includes/Admin/Admin.php:297
+#: includes/Admin/Admin.php:278
+#: includes/Admin/Admin.php:279
+#: includes/Admin/Admin.php:323
+#: includes/Admin/views/header.php:23
+#: includes/Admin/views/logs.php:23
+msgid "Logs"
+msgstr ""
+
+#: includes/Admin/Admin.php:315
 #: includes/Admin/views/oauth.php:41
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Admin.php:298
+#: includes/Admin/Admin.php:316
 #: includes/Admin/views/oauth.php:104
 msgid "Access"
 msgstr ""
 
-#: includes/Admin/Admin.php:301
-#: includes/Admin/views/dashboard.php:203
+#: includes/Admin/Admin.php:319
+#: includes/Admin/views/dashboard.php:249
 msgid "OAuth"
 msgstr ""
 
-#: includes/Admin/Admin.php:302
+#: includes/Admin/Admin.php:320
 #: includes/Admin/views/clients.php:62
 msgid "Connect your AI client"
 msgstr ""
 
-#: includes/Admin/Admin.php:391
+#: includes/Admin/Admin.php:412
 msgid "Copied!"
 msgstr ""
 
-#: includes/Admin/Admin.php:392
+#: includes/Admin/Admin.php:413
 msgid "Copy failed — select and copy manually."
 msgstr ""
 
-#: includes/Admin/Admin.php:393
+#: includes/Admin/Admin.php:414
 msgid "Testing…"
 msgstr ""
 
-#: includes/Admin/Admin.php:394
+#: includes/Admin/Admin.php:415
 msgid "Endpoint reachable. Authentication is enforced as expected."
 msgstr ""
 
-#: includes/Admin/Admin.php:395
+#: includes/Admin/Admin.php:416
 msgid "Endpoint reachable and responding to MCP requests."
 msgstr ""
 
-#: includes/Admin/Admin.php:396
+#: includes/Admin/Admin.php:417
 msgid "Endpoint did not return a JSON response. A security plugin, firewall, or permalink issue may be blocking the REST API."
 msgstr ""
 
-#: includes/Admin/Admin.php:397
+#: includes/Admin/Admin.php:418
 msgid "Could not reach the endpoint from your browser."
 msgstr ""
 
-#: includes/Admin/Admin.php:398
+#: includes/Admin/Admin.php:419
 msgid "The server is disabled. Enable it and save first."
 msgstr ""
 
-#: includes/Admin/Admin.php:634
+#: includes/Admin/Admin.php:696
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:635
+#: includes/Admin/Admin.php:697
+msgid "Integrations saved. Existing bearer tokens get new tools only when you tick them on Settings → Access."
+msgstr ""
+
+#: includes/Admin/Admin.php:698
 msgid "Token created. Copy it now — it will not be shown again."
 msgstr ""
 
-#: includes/Admin/Admin.php:636
+#: includes/Admin/Admin.php:699
 msgid "Token permissions updated."
 msgstr ""
 
-#: includes/Admin/Admin.php:637
+#: includes/Admin/Admin.php:700
 msgid "Token revoked."
 msgstr ""
 
-#: includes/Admin/Admin.php:638
+#: includes/Admin/Admin.php:701
 msgid "Token deleted."
 msgstr ""
 
-#: includes/Admin/Admin.php:639
+#: includes/Admin/Admin.php:702
 msgid "A label and a user are required to create a token."
 msgstr ""
 
-#: includes/Admin/Admin.php:640
+#: includes/Admin/Admin.php:703
 msgid "The token could not be created."
 msgstr ""
 
-#: includes/Admin/Admin.php:641
+#: includes/Admin/Admin.php:704
 msgid "That token no longer exists."
 msgstr ""
 
-#: includes/Admin/Admin.php:642
-msgid "Activity log cleared."
+#: includes/Admin/Admin.php:705
+msgid "Logs cleared."
 msgstr ""
 
-#: includes/Admin/Admin.php:644
+#: includes/Admin/Admin.php:707
 msgid "OAuth client created."
 msgstr ""
 
-#: includes/Admin/Admin.php:645
+#: includes/Admin/Admin.php:708
 msgid "OAuth client deleted, along with every connection it held."
 msgstr ""
 
-#: includes/Admin/Admin.php:646
+#: includes/Admin/Admin.php:709
 msgid "A name and at least one valid redirect URI are required. Plaintext HTTP is only allowed on localhost."
 msgstr ""
 
-#: includes/Admin/Admin.php:647
+#: includes/Admin/Admin.php:710
 msgid "Connection revoked. The client must be authorized again."
 msgstr ""
 
-#: includes/Admin/Admin.php:665
+#: includes/Admin/Admin.php:728
 msgid "You are not allowed to do that."
 msgstr ""
 
@@ -231,12 +243,12 @@ msgid "No tokens yet. Create one above to connect an AI client."
 msgstr ""
 
 #: includes/Admin/views/access.php:139
-#: includes/Admin/views/dashboard.php:228
+#: includes/Admin/views/dashboard.php:274
 msgid "Token"
 msgstr ""
 
 #: includes/Admin/views/access.php:140
-#: includes/Admin/views/general.php:94
+#: includes/Admin/views/logs.php:41
 #: includes/Admin/views/oauth.php:103
 msgid "User"
 msgstr ""
@@ -263,14 +275,14 @@ msgid "revoked"
 msgstr ""
 
 #: includes/Admin/views/access.php:163
-#: includes/Admin/views/dashboard.php:207
-#: includes/Admin/views/dashboard.php:232
+#: includes/Admin/views/dashboard.php:253
+#: includes/Admin/views/dashboard.php:278
 msgid "read-write"
 msgstr ""
 
 #: includes/Admin/views/access.php:163
-#: includes/Admin/views/dashboard.php:207
-#: includes/Admin/views/dashboard.php:232
+#: includes/Admin/views/dashboard.php:253
+#: includes/Admin/views/dashboard.php:278
 msgid "read-only"
 msgstr ""
 
@@ -433,7 +445,8 @@ msgid "Your client:"
 msgstr ""
 
 #: includes/Admin/views/clients.php:83
-#: includes/Admin/views/general.php:62
+#: includes/Admin/views/dashboard.php:128
+#: includes/Admin/views/general.php:61
 #: includes/Admin/views/oauth.php:52
 #: includes/Admin/views/oauth.php:58
 #: includes/Admin/views/oauth.php:64
@@ -446,220 +459,298 @@ msgstr ""
 msgid "This plugin never connects to any AI provider. Your AI client connects to your site, authenticated with your token, and can only use the tools that token allows."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:44
+#: includes/Admin/views/dashboard.php:45
 msgid "Active tokens"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:48
+#: includes/Admin/views/dashboard.php:49
 msgid "OAuth connections"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:52
+#: includes/Admin/views/dashboard.php:53
 msgid "Tools available"
 msgstr ""
 
 #. translators: %s: user display name.
-#: includes/Admin/views/dashboard.php:68
+#: includes/Admin/views/dashboard.php:69
 #, php-format
 msgid "👋 Hello %s"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:74
+#: includes/Admin/views/dashboard.php:75
 msgid "Welcome to Sokket"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:75
+#: includes/Admin/views/dashboard.php:76
 msgid "Your site is its own MCP server. Connect Claude, ChatGPT, Cursor or any MCP client straight to WordPress — with the tools and permissions you decide, and no data ever sent to an AI vendor by this plugin."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:79
+#: includes/Admin/views/dashboard.php:80
 msgid "Connect a client"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:100
+#: includes/Admin/views/dashboard.php:101
 msgid "Server Status"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:101
+#: includes/Admin/views/dashboard.php:102
 msgid "Where MCP clients reach this site, and how they are allowed to authenticate."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:104
+#: includes/Admin/views/dashboard.php:105
 msgid "Configure"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:111
+#: includes/Admin/views/dashboard.php:112
 msgid "MCP server"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:113
-#: includes/Admin/views/dashboard.php:119
-#: includes/Admin/views/general.php:20
+#: includes/Admin/views/dashboard.php:114
+#: includes/Admin/views/dashboard.php:120
+#: includes/Admin/views/general.php:19
 #: includes/Admin/views/oauth.php:23
 msgid "Enabled"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:113
-#: includes/Admin/views/dashboard.php:119
-#: includes/Admin/views/general.php:20
+#: includes/Admin/views/dashboard.php:114
+#: includes/Admin/views/dashboard.php:120
+#: includes/Admin/views/general.php:19
 #: includes/Admin/views/oauth.php:23
 msgid "Disabled"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:117
+#: includes/Admin/views/dashboard.php:118
 #: includes/Admin/views/oauth.php:19
 msgid "OAuth 2.1"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:123
-#: includes/Admin/views/general.php:58
+#: includes/Admin/views/dashboard.php:124
+#: includes/Admin/views/general.php:57
 #: includes/Admin/views/oauth.php:50
 msgid "Endpoint URL"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:132
-msgid "Recent Activity"
+#: includes/Admin/views/dashboard.php:138
+#: includes/Admin/views/general.php:84
+msgid "Integrations"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:134
-msgid "View all"
+#: includes/Admin/views/dashboard.php:139
+msgid "Tools for the plugins active on this site, on by default."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:140
-msgid "No tool calls recorded yet. Once a client connects and runs a tool, it will show up here."
-msgstr ""
-
-#: includes/Admin/views/dashboard.php:158
-msgid "UTC"
-msgstr ""
-
-#: includes/Admin/views/dashboard.php:172
-msgid "Active Connections"
-msgstr ""
-
-#: includes/Admin/views/dashboard.php:174
+#: includes/Admin/views/dashboard.php:142
+#: includes/Admin/views/dashboard.php:220
 msgid "Manage"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:181
+#: includes/Admin/views/dashboard.php:151
+msgid "No supported plugin is active. Image Generator, WooCommerce, SEO plugins and plugins that publish WordPress abilities add tools here when active."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:161
+msgid "Active"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:163
+msgid "Off"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:165
+msgid "Needs update"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:178
+msgid "Recent Activity"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:180
+msgid "View all"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:186
+msgid "No tool calls recorded yet. Once a client connects and runs a tool, it will show up here."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:204
+msgid "UTC"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:218
+msgid "Active Connections"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:227
 msgid "Nothing is connected yet."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:182
+#: includes/Admin/views/dashboard.php:228
 msgid "Create a token"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:183
+#: includes/Admin/views/dashboard.php:229
 msgid "or enable OAuth to let a client sign in."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:243
+#: includes/Admin/views/dashboard.php:289
 msgid "Join Our Community"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:244
+#: includes/Admin/views/dashboard.php:290
 msgid "Get the latest updates, tutorials and news. Have a question or want to say hi? Come join us!"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:250
+#: includes/Admin/views/dashboard.php:296
 msgid "Facebook"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:256
+#: includes/Admin/views/dashboard.php:302
 msgid "LinkedIn"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:262
+#: includes/Admin/views/dashboard.php:308
 msgid "YouTube"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:268
+#: includes/Admin/views/dashboard.php:314
 msgid "Enjoying the plugin?"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:270
+#: includes/Admin/views/dashboard.php:316
 msgid "5 out of 5 stars"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:276
+#: includes/Admin/views/dashboard.php:322
 msgid "Leave a Review"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:280
+#: includes/Admin/views/dashboard.php:326
 msgid "A 5-star review takes a minute and helps us grow and keep improving the plugin. Thank you!"
 msgstr ""
 
-#: includes/Admin/views/general.php:16
+#: includes/Admin/views/general.php:15
 msgid "Server status"
 msgstr ""
 
-#: includes/Admin/views/general.php:31
+#: includes/Admin/views/general.php:30
 msgid "Enable MCP server"
 msgstr ""
 
-#: includes/Admin/views/general.php:36
+#: includes/Admin/views/general.php:35
 msgid "Accept authenticated MCP connections on this site"
 msgstr ""
 
-#: includes/Admin/views/general.php:39
+#: includes/Admin/views/general.php:38
 msgid "While disabled, every request to the endpoint is rejected before it is parsed."
 msgstr ""
 
-#: includes/Admin/views/general.php:45
+#: includes/Admin/views/general.php:44
 msgid "Enable OAuth 2.1"
 msgstr ""
 
-#: includes/Admin/views/general.php:50
+#: includes/Admin/views/general.php:49
 msgid "Let clients connect with the endpoint URL alone, approved by sign-in"
 msgstr ""
 
-#: includes/Admin/views/general.php:53
+#: includes/Admin/views/general.php:52
 msgid "Required by connector interfaces that have no field for a bearer token, such as Claude Desktop. Manually issued tokens keep working either way."
 msgstr ""
 
-#: includes/Admin/views/general.php:67
-#: includes/Admin/views/general.php:70
+#: includes/Admin/views/general.php:66
+#: includes/Admin/views/general.php:69
 msgid "Test connection"
 msgstr ""
 
-#: includes/Admin/views/general.php:74
+#: includes/Admin/views/general.php:73
 msgid "Sends an MCP handshake to your own endpoint from this browser and reports the result."
 msgstr ""
 
-#: includes/Admin/views/general.php:80
+#: includes/Admin/views/general.php:79
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/views/general.php:85
-msgid "Recent activity"
+#: includes/Admin/views/general.php:86
+msgid "Extra tools for the plugins active on this site, on by default. Activate a supported plugin (Image Generator, WooCommerce, an SEO plugin, or any plugin that publishes WordPress abilities) and it appears here. Integrations never contact external services: any outbound request made during a tool call is blocked."
 msgstr ""
 
-#: includes/Admin/views/general.php:88
-msgid "No tool calls recorded yet."
+#: includes/Admin/views/general.php:91
+msgid "No supported plugin is active on this site."
 msgstr ""
 
-#: includes/Admin/views/general.php:93
-msgid "Time (UTC)"
+#. translators: %d: number of tools.
+#: includes/Admin/views/general.php:115
+#, php-format
+msgid "Adds %d tool"
+msgid_plural "Adds %d tools"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/views/general.php:128
+msgid "Personal data"
 msgstr ""
 
-#: includes/Admin/views/general.php:95
-msgid "Tool"
+#: includes/Admin/views/general.php:132
+msgid "Let OAuth connections and Application Passwords use tools marked “personal data” (such as WooCommerce orders)"
 msgstr ""
 
-#: includes/Admin/views/general.php:96
-msgid "Outcome"
+#: includes/Admin/views/general.php:135
+msgid "Off: those tools are only reachable with a bearer token that has them ticked by name on the Access tab."
 msgstr ""
 
-#: includes/Admin/views/general.php:119
-msgid "Clear activity log"
+#: includes/Admin/views/general.php:141
+msgid "Save integrations"
 msgstr ""
 
-#: includes/Admin/views/header.php:49
+#: includes/Admin/views/header.php:50
 msgid "Primary"
 msgstr ""
 
-#: includes/Admin/views/header.php:63
+#: includes/Admin/views/header.php:64
 msgid "Support"
+msgstr ""
+
+#. translators: %d: number of entries kept.
+#: includes/Admin/views/logs.php:28
+#, php-format
+msgid "Every tool call made over MCP: who made it, which tool, the outcome, and the object it acted on. Tool arguments are never stored. The newest %d entries are kept."
+msgstr ""
+
+#: includes/Admin/views/logs.php:35
+msgid "No tool calls recorded yet."
+msgstr ""
+
+#: includes/Admin/views/logs.php:40
+msgid "Time (UTC)"
+msgstr ""
+
+#: includes/Admin/views/logs.php:42
+msgid "Connection"
+msgstr ""
+
+#: includes/Admin/views/logs.php:43
+msgid "Tool"
+msgstr ""
+
+#: includes/Admin/views/logs.php:44
+msgid "Outcome"
+msgstr ""
+
+#: includes/Admin/views/logs.php:45
+msgid "Object"
+msgstr ""
+
+#. translators: %d: token id.
+#: includes/Admin/views/logs.php:65
+#, php-format
+msgid "Deleted token #%d"
+msgstr ""
+
+#: includes/Admin/views/logs.php:67
+msgid "OAuth or Application Password"
+msgstr ""
+
+#: includes/Admin/views/logs.php:94
+msgid "Clear logs"
 msgstr ""
 
 #. translators: %s: link to the General tab.
@@ -804,8 +895,12 @@ msgstr ""
 msgid "read"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:71
-msgid "Write tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user."
+#: includes/Admin/views/partials/tool-checkboxes.php:66
+msgid "personal data"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:74
+msgid "Write tools and personal-data tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user."
 msgstr ""
 
 #: includes/Auth/Authenticator.php:93
@@ -850,6 +945,220 @@ msgstr ""
 
 #: includes/Auth/TokenManager.php:69
 msgid "Failed to create the token."
+msgstr ""
+
+#. translators: %s: plugin name, for example "WooCommerce".
+#: includes/Integrations/AbilityProvider.php:136
+#, php-format
+msgid "%s abilities"
+msgstr ""
+
+#. translators: %d: number of tools.
+#: includes/Integrations/AbilityProvider.php:145
+#, php-format
+msgid "%d tool the plugin publishes through the WordPress Abilities API. It runs the plugin’s own code and permission checks."
+msgid_plural "%d tools the plugin publishes through the WordPress Abilities API. They run the plugin’s own code and permission checks."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: ability name, for example "woocommerce/products-query".
+#: includes/Integrations/AbilityProvider.php:212
+#, php-format
+msgid "(Provided by the %s ability.)"
+msgstr ""
+
+#: includes/Integrations/AbilityProvider.php:295
+msgid "The ability behind this tool is no longer registered."
+msgstr ""
+
+#: includes/Integrations/ImageGenerator.php:58
+msgid "Render on-brand images from your image templates, for featured images and images inside posts. Templates are drawn on this server; no online service is used."
+msgstr ""
+
+#: includes/Integrations/ImageGenerator.php:73
+msgid "This version of Image Generator has no integration API (added in Image Generator 1.9.0). Update Image Generator."
+msgstr ""
+
+#: includes/Integrations/ImageGenerator.php:83
+msgid "Image templates"
+msgstr ""
+
+#: includes/Integrations/ImageGenerator.php:251
+#: includes/Tools/ContentImages.php:113
+#: includes/Tools/CoreTools.php:345
+#: includes/Tools/CoreTools.php:651
+#: includes/Tools/CoreTools.php:810
+#: includes/Tools/CoreTools.php:888
+#: includes/Tools/CoreTools.php:965
+#: includes/Tools/DiscoveryTools.php:362
+#: includes/Tools/MediaTools.php:226
+#: includes/Tools/MediaTools.php:334
+#: includes/Tools/SeoTools.php:300
+#: includes/Tools/TaxonomyTools.php:554
+msgid "Post not found."
+msgstr ""
+
+#: includes/Integrations/ImageGenerator.php:260
+msgid "You are not allowed to edit the post this image is for."
+msgstr ""
+
+#: includes/Integrations/ImageGenerator.php:263
+msgid "set_featured needs post_id."
+msgstr ""
+
+#: includes/Integrations/ImageGenerator.php:267
+msgid "tags must be an object of name => text."
+msgstr ""
+
+#: includes/Integrations/Integration.php:153
+msgid "Plugin not active."
+msgstr ""
+
+#. translators: 1: required version, 2: installed version.
+#: includes/Integrations/Integration.php:158
+#, php-format
+msgid "Needs version %1$s or later (installed: %2$s)."
+msgstr ""
+
+#: includes/Integrations/Integration.php:168
+msgid "Active."
+msgstr ""
+
+#: includes/Integrations/Integration.php:169
+msgid "Available, switched off."
+msgstr ""
+
+#. translators: %s: comma separated host names.
+#: includes/Integrations/NoOutbound.php:70
+#, php-format
+msgid "The call was stopped because it tried to contact an external service (%s). This plugin never makes outbound requests."
+msgstr ""
+
+#: includes/Integrations/NoOutbound.php:103
+msgid "Outbound requests are blocked while an MCP tool runs."
+msgstr ""
+
+#: includes/Integrations/Seo.php:37
+msgid "SEO plugin (Yoast SEO, Rank Math or SEOPress)"
+msgstr ""
+
+#: includes/Integrations/Seo.php:44
+msgid "Read and write the meta description and focus keyword of posts and pages."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:52
+msgid "Store profile, product images and galleries, bulk stock, attributes and variations. Product create/update and orders come from the WooCommerce abilities below."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:351
+msgid "Product not found."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:357
+msgid "You are not allowed to edit this product."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:389
+msgid "Give image_id, gallery_ids, or both."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:396
+#: includes/Integrations/WooCommerce.php:934
+msgid "image_id is not an image in the Media Library."
+msgstr ""
+
+#. translators: %d: attachment id.
+#: includes/Integrations/WooCommerce.php:408
+#, php-format
+msgid "Gallery item %d is not an image in the Media Library."
+msgstr ""
+
+#. translators: %d: maximum items.
+#: includes/Integrations/WooCommerce.php:437
+#, php-format
+msgid "Give between 1 and %d items."
+msgstr ""
+
+#. translators: 1: item number, 2: error message.
+#: includes/Integrations/WooCommerce.php:455
+#, php-format
+msgid "Item %1$d: %2$s"
+msgstr ""
+
+#. translators: %d: item number.
+#: includes/Integrations/WooCommerce.php:460
+#, php-format
+msgid "Item %d: give quantity or adjust, not both."
+msgstr ""
+
+#. translators: %d: item number.
+#: includes/Integrations/WooCommerce.php:465
+#, php-format
+msgid "Item %d: nothing to change."
+msgstr ""
+
+#. translators: %d: item number.
+#: includes/Integrations/WooCommerce.php:470
+#, php-format
+msgid "Item %d: stock_status must be instock, outofstock or onbackorder."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:586
+msgid "An attribute name is required."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:654
+msgid "Set attributes on the parent product, not a variation."
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: includes/Integrations/WooCommerce.php:669
+#, php-format
+msgid "Unknown global attribute %s. See list_product_attributes."
+msgstr ""
+
+#. translators: 1: term name, 2: taxonomy.
+#: includes/Integrations/WooCommerce.php:680
+#, php-format
+msgid "\"%1$s\" is not a term of %2$s. Add it with create_product_attribute."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:693
+msgid "Each attribute needs taxonomy (global) or name (custom)."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:702
+msgid "Each attribute needs at least one option."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:764
+msgid "This is not a variable product. Convert it with set_product_attributes type: \"variable\"."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:845
+msgid "That variation does not belong to this product."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:854
+msgid "attributes must be an object of attribute => value."
+msgstr ""
+
+#. translators: %s: attribute name.
+#: includes/Integrations/WooCommerce.php:872
+#, php-format
+msgid "%s is not a variation attribute of this product. Set it with set_product_attributes variation: true."
+msgstr ""
+
+#. translators: 1: value, 2: attribute.
+#: includes/Integrations/WooCommerce.php:884
+#, php-format
+msgid "\"%1$s\" is not an option of %2$s on this product."
+msgstr ""
+
+#. translators: %s: field name.
+#: includes/Integrations/WooCommerce.php:902
+#, php-format
+msgid "%s must be a decimal number like \"19.99\"."
 msgstr ""
 
 #: includes/Mcp/Server.php:226
@@ -1042,164 +1351,194 @@ msgid "Status must be hold, approve, spam, trash, or all."
 msgstr ""
 
 #. translators: %s: comma separated list of valid moderation actions.
-#: includes/Tools/CommentTools.php:214
+#: includes/Tools/CommentTools.php:217
 #, php-format
 msgid "Action must be one of: %s."
 msgstr ""
 
-#: includes/Tools/CommentTools.php:229
+#: includes/Tools/CommentTools.php:232
 msgid "The comment status could not be changed."
 msgstr ""
 
-#: includes/Tools/CommentTools.php:257
+#: includes/Tools/CommentTools.php:260
 msgid "Reply content is required."
 msgstr ""
 
-#: includes/Tools/CommentTools.php:261
+#: includes/Tools/CommentTools.php:264
 msgid "Approve the comment before replying to it."
 msgstr ""
 
-#: includes/Tools/CommentTools.php:281
+#: includes/Tools/CommentTools.php:284
 msgid "The reply could not be posted."
 msgstr ""
 
-#: includes/Tools/CommentTools.php:306
+#: includes/Tools/CommentTools.php:309
 msgid "Comment not found."
 msgstr ""
 
-#: includes/Tools/CommentTools.php:310
+#: includes/Tools/CommentTools.php:318
 msgid "You are not allowed to moderate this comment."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:345
-#: includes/Tools/CoreTools.php:646
-#: includes/Tools/CoreTools.php:795
-#: includes/Tools/CoreTools.php:868
-#: includes/Tools/CoreTools.php:940
-#: includes/Tools/DiscoveryTools.php:362
-#: includes/Tools/MediaTools.php:226
-#: includes/Tools/MediaTools.php:329
-#: includes/Tools/SeoTools.php:300
-#: includes/Tools/TaxonomyTools.php:554
-msgid "Post not found."
-msgstr ""
-
-#: includes/Tools/CoreTools.php:350
-#: includes/Tools/CoreTools.php:799
-#: includes/Tools/MediaTools.php:333
-#: includes/Tools/TaxonomyTools.php:558
+#: includes/Tools/ContentImages.php:122
+#: includes/Tools/CoreTools.php:355
+#: includes/Tools/CoreTools.php:819
+#: includes/Tools/MediaTools.php:343
+#: includes/Tools/TaxonomyTools.php:563
 msgid "You are not allowed to edit this post."
 msgstr ""
 
+#: includes/Tools/ContentImages.php:181
+msgid "The attachment does not exist or is not an image."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:185
+msgid "You are not allowed to use this attachment."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:198
+msgid "The image file could not be found."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:251
+msgid "This post has classic (non-block) content, so only the \"start\" and \"end\" positions work."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:269
+msgid "There is no top-level block at that index."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:275
+msgid "Give the heading text to insert after."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:284
+msgid "No heading contains that text."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:290
+msgid "Give the marker key, the part after \"image:\" in [[image:key]]."
+msgstr ""
+
+#. translators: %s: marker text.
+#: includes/Tools/ContentImages.php:304
+#, php-format
+msgid "No paragraph contains only %s."
+msgstr ""
+
+#: includes/Tools/ContentImages.php:308
+msgid "Position must be start, end, after_block, after_heading or replace_marker."
+msgstr ""
+
 #. translators: %s: comma separated list of writable meta keys.
-#: includes/Tools/CoreTools.php:361
+#: includes/Tools/CoreTools.php:366
 #, php-format
 msgid "That meta key cannot be written. These can be: %s."
 msgstr ""
 
 #. translators: 1: the slug given, 2: comma separated list of available slugs.
-#: includes/Tools/CoreTools.php:428
+#: includes/Tools/CoreTools.php:433
 #, php-format
 msgid "\"%1$s\" is not a template this theme offers for that post type. Available: %2$s."
 msgstr ""
 
 #. translators: %s: the slug given.
-#: includes/Tools/CoreTools.php:434
+#: includes/Tools/CoreTools.php:439
 #, php-format
 msgid "\"%s\" is not available: this theme offers no custom templates for that post type."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:547
+#: includes/Tools/CoreTools.php:552
 msgid "No readable PHP error log file is configured on this server."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:559
+#: includes/Tools/CoreTools.php:564
 msgid "The PHP error log could not be read."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:590
+#: includes/Tools/CoreTools.php:595
 msgid "Invalid post status filter."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:650
+#: includes/Tools/CoreTools.php:660
 msgid "You are not allowed to access this post."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:681
+#: includes/Tools/CoreTools.php:691
 msgid "A search query is required."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:737
+#: includes/Tools/CoreTools.php:747
 #: includes/Tools/NavigationTools.php:223
 #: includes/Tools/PatternTools.php:362
 msgid "A title is required."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:820
+#: includes/Tools/CoreTools.php:840
 #: includes/Tools/TaxonomyTools.php:419
 msgid "The slug is empty after sanitizing. Provide a slug with at least one alphanumeric character."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:835
+#: includes/Tools/CoreTools.php:855
 #: includes/Tools/PatternTools.php:463
 #: includes/Tools/TaxonomyTools.php:461
 msgid "Provide at least one field to update."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:872
+#: includes/Tools/CoreTools.php:897
 msgid "You are not allowed to delete this post."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:897
+#: includes/Tools/CoreTools.php:922
 msgid "Permanent deletion is disabled on this site. Omit \"force\" to move the post to the trash instead."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:902
+#: includes/Tools/CoreTools.php:927
 msgid "The post could not be deleted."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:913
+#: includes/Tools/CoreTools.php:938
 msgid "This post is already in the trash."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:917
+#: includes/Tools/CoreTools.php:942
 msgid "The post could not be moved to the trash. Trash may be disabled on this site."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:944
+#: includes/Tools/CoreTools.php:974
 msgid "This post is not in the trash."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:948
+#: includes/Tools/CoreTools.php:978
 msgid "You are not allowed to restore this post."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:952
+#: includes/Tools/CoreTools.php:982
 msgid "The post could not be restored."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:975
+#: includes/Tools/CoreTools.php:1005
 msgid "This page is set as the site front page. Change the front page in Settings > Reading first."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:979
+#: includes/Tools/CoreTools.php:1009
 msgid "This page is set as the posts page. Change the posts page in Settings > Reading first."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:998
+#: includes/Tools/CoreTools.php:1028
 #: includes/Tools/TaxonomyTools.php:233
 msgid "Unknown post type."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:1002
+#: includes/Tools/CoreTools.php:1037
 msgid "You are not allowed to work with this post type."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:1021
+#: includes/Tools/CoreTools.php:1056
 msgid "Status must be draft, pending, private, or publish."
 msgstr ""
 
-#: includes/Tools/CoreTools.php:1027
+#: includes/Tools/CoreTools.php:1062
 msgid "You are not allowed to publish this post type."
 msgstr ""
 
@@ -1333,63 +1672,63 @@ msgstr ""
 msgid "A file name is required."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:230
+#: includes/Tools/MediaTools.php:235
 msgid "You are not allowed to edit the post this upload would be attached to."
 msgstr ""
 
 #. translators: %s: human readable maximum file size.
-#: includes/Tools/MediaTools.php:247
+#: includes/Tools/MediaTools.php:252
 #, php-format
 msgid "The image is larger than the %s upload limit."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:275
+#: includes/Tools/MediaTools.php:280
 msgid "The upload could not be written."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:337
+#: includes/Tools/MediaTools.php:347
 msgid "This post type does not support featured images."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:356
+#: includes/Tools/MediaTools.php:366
 msgid "Attachment not found."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:360
+#: includes/Tools/MediaTools.php:370
 msgid "The attachment is not an image."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:364
+#: includes/Tools/MediaTools.php:374
 msgid "The featured image could not be set."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:386
+#: includes/Tools/MediaTools.php:396
 msgid "Base64-encoded image data is required."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:394
+#: includes/Tools/MediaTools.php:404
 msgid "The data URI is malformed."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:406
+#: includes/Tools/MediaTools.php:416
 msgid "The image data is not valid base64."
 msgstr ""
 
 #. translators: %s: comma separated list of accepted MIME types.
-#: includes/Tools/MediaTools.php:464
+#: includes/Tools/MediaTools.php:474
 #, php-format
 msgid "Only image uploads are accepted (%s)."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:472
+#: includes/Tools/MediaTools.php:482
 msgid "This site does not permit uploads of that image type."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:557
+#: includes/Tools/MediaTools.php:567
 msgid "The hourly upload limit for this user has been reached. Try again later."
 msgstr ""
 
-#: includes/Tools/MediaTools.php:561
+#: includes/Tools/MediaTools.php:571
 msgid "The hourly upload size limit for this user has been reached. Try again later."
 msgstr ""
 
@@ -1550,51 +1889,59 @@ msgstr ""
 msgid "Unsynced: copy the markup from get_pattern into the page or template."
 msgstr ""
 
-#: includes/Tools/Registry.php:164
+#: includes/Tools/PostTypePolicy.php:81
+msgid "Products are written through the WooCommerce tools (woocommerce_product_create, woocommerce_product_update, save_product_variation, set_product_gallery, update_stock), which keep prices, stock and the shop filters correct."
+msgstr ""
+
+#: includes/Tools/PostTypePolicy.php:102
+msgid "This kind of content is not available through the general content tools."
+msgstr ""
+
+#: includes/Tools/Registry.php:199
 msgid "Site & diagnostics"
 msgstr ""
 
-#: includes/Tools/Registry.php:165
+#: includes/Tools/Registry.php:200
 msgid "Content"
 msgstr ""
 
-#: includes/Tools/Registry.php:166
+#: includes/Tools/Registry.php:201
 msgid "Media"
 msgstr ""
 
-#: includes/Tools/Registry.php:167
+#: includes/Tools/Registry.php:202
 msgid "Templates & parts"
 msgstr ""
 
-#: includes/Tools/Registry.php:168
+#: includes/Tools/Registry.php:203
 msgid "Patterns"
 msgstr ""
 
-#: includes/Tools/Registry.php:169
+#: includes/Tools/Registry.php:204
 msgid "Global styles & CSS"
 msgstr ""
 
-#: includes/Tools/Registry.php:170
+#: includes/Tools/Registry.php:205
 msgid "Blocks & validation"
 msgstr ""
 
-#: includes/Tools/Registry.php:171
+#: includes/Tools/Registry.php:206
 msgid "Navigation menus"
 msgstr ""
 
-#: includes/Tools/Registry.php:172
+#: includes/Tools/Registry.php:207
 msgid "Taxonomies & terms"
 msgstr ""
 
-#: includes/Tools/Registry.php:173
+#: includes/Tools/Registry.php:208
 msgid "Comments"
 msgstr ""
 
-#: includes/Tools/Registry.php:174
+#: includes/Tools/Registry.php:209
 msgid "SEO"
 msgstr ""
 
-#: includes/Tools/Registry.php:206
+#: includes/Tools/Registry.php:244
 msgid "Other"
 msgstr ""
 
@@ -1614,11 +1961,11 @@ msgstr ""
 msgid "Provide a meta description, a focus keyword, or both."
 msgstr ""
 
-#: includes/Tools/SeoTools.php:304
+#: includes/Tools/SeoTools.php:309
 msgid "You are not allowed to work with this post."
 msgstr ""
 
-#: includes/Tools/SeoTools.php:319
+#: includes/Tools/SeoTools.php:324
 msgid "No supported SEO plugin is active on this site."
 msgstr ""
 
@@ -1771,25 +2118,25 @@ msgstr ""
 msgid "The term does not exist in this taxonomy."
 msgstr ""
 
-#: includes/Tools/TaxonomyTools.php:567
+#: includes/Tools/TaxonomyTools.php:572
 msgid "This taxonomy does not apply to that post type."
 msgstr ""
 
-#: includes/Tools/TaxonomyTools.php:572
+#: includes/Tools/TaxonomyTools.php:577
 msgid "At least one term is required."
 msgstr ""
 
 #. translators: %s: comma separated list of term names that could not be found.
-#: includes/Tools/TaxonomyTools.php:594
+#: includes/Tools/TaxonomyTools.php:599
 #, php-format
 msgid "These terms do not exist in this taxonomy: %s. Create them with create_term first."
 msgstr ""
 
-#: includes/Tools/TaxonomyTools.php:629
+#: includes/Tools/TaxonomyTools.php:634
 msgid "Unknown taxonomy."
 msgstr ""
 
-#: includes/Tools/TaxonomyTools.php:633
+#: includes/Tools/TaxonomyTools.php:638
 msgid "You are not allowed to work with terms in this taxonomy."
 msgstr ""
 

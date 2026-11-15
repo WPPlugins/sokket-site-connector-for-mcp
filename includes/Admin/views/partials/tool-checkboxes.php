@@ -62,13 +62,16 @@ $sokket_grouped = array_intersect_key(
 						<?php else : ?>
 							<span class="sokket-badge sokket-badge-read"><?php esc_html_e( 'read', 'sokket-site-connector-for-mcp' ); ?></span>
 						<?php endif; ?>
+						<?php if ( ! empty( $sokket_tool['sensitive'] ) ) : ?>
+							<span class="sokket-badge sokket-badge-sensitive"><?php esc_html_e( 'personal data', 'sokket-site-connector-for-mcp' ); ?></span>
+						<?php endif; ?>
 						<span class="description"><?php echo esc_html( $sokket_tool['description'] ); ?></span>
 					</label>
 				<?php endforeach; ?>
 			<?php endforeach; ?>
 		</fieldset>
 		<p class="description">
-			<?php esc_html_e( 'Write tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user.', 'sokket-site-connector-for-mcp' ); ?>
+			<?php esc_html_e( 'Write tools and personal-data tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user.', 'sokket-site-connector-for-mcp' ); ?>
 		</p>
 	</td>
 </tr>

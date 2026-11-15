@@ -1,13 +1,12 @@
 <?php
 /**
- * General tab: server status, endpoint, activity log.
+ * General tab: server status, endpoint, integrations.
  *
  * @package SOKKET
  *
  * @var string  $endpoint_url  MCP endpoint URL.
  * @var bool    $is_enabled    Whether the server is enabled.
  * @var bool    $oauth_enabled Whether OAuth authorization is offered.
- * @var array[] $audit_rows    Recent audit entries.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -81,42 +80,64 @@ defined( 'ABSPATH' ) || exit;
 	</form>
 </div>
 
-<div class="sokket-section">
-	<h2><?php esc_html_e( 'Recent activity', 'sokket-site-connector-for-mcp' ); ?></h2>
+<div class="sokket-section" id="sokket-integrations">
+	<h2><?php esc_html_e( 'Integrations', 'sokket-site-connector-for-mcp' ); ?></h2>
+	<p class="description">
+		<?php esc_html_e( 'Extra tools for the plugins active on this site, on by default. Activate a supported plugin (Image Generator, WooCommerce, an SEO plugin, or any plugin that publishes WordPress abilities) and it appears here. Integrations never contact external services: any outbound request made during a tool call is blocked.', 'sokket-site-connector-for-mcp' ); ?>
+	</p>
 
-	<?php if ( empty( $audit_rows ) ) : ?>
-		<p><?php esc_html_e( 'No tool calls recorded yet.', 'sokket-site-connector-for-mcp' ); ?></p>
-	<?php else : ?>
-		<table class="widefat striped sokket-table">
-			<thead>
+	<?php $sokket_present = \SOKKET\Integrations\Manager::present(); ?>
+	<?php if ( empty( $sokket_present ) ) : ?>
+		<p><em><?php esc_html_e( 'No supported plugin is active on this site.', 'sokket-site-connector-for-mcp' ); ?></em></p>
+	<?php endif; ?>
+
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php wp_nonce_field( 'sokket_save_integrations' ); ?>
+		<input type="hidden" name="action" value="sokket_save_integrations" />
+
+		<table class="sokket-integrations" role="presentation">
+			<?php foreach ( $sokket_present as $sokket_integration ) : ?>
+				<?php
+				$sokket_available = $sokket_integration->is_available();
+				$sokket_count     = $sokket_available ? count( (array) $sokket_integration->definitions() ) : 0;
+				$sokket_field     = 'sokket_integration_' . $sokket_integration->id();
+				?>
 				<tr>
-					<th><?php esc_html_e( 'Time (UTC)', 'sokket-site-connector-for-mcp' ); ?></th>
-					<th><?php esc_html_e( 'User', 'sokket-site-connector-for-mcp' ); ?></th>
-					<th><?php esc_html_e( 'Tool', 'sokket-site-connector-for-mcp' ); ?></th>
-					<th><?php esc_html_e( 'Outcome', 'sokket-site-connector-for-mcp' ); ?></th>
-				</tr>
-			</thead>
-			<tbody>
-				<?php foreach ( $audit_rows as $sokket_row ) : ?>
-					<?php $sokket_user = get_userdata( (int) $sokket_row['user_id'] ); ?>
-					<tr>
-						<td><?php echo esc_html( $sokket_row['created_at'] ); ?></td>
-						<td><?php echo esc_html( $sokket_user ? $sokket_user->user_login : '—' ); ?></td>
-						<td><code><?php echo esc_html( $sokket_row['tool_name'] ); ?></code></td>
-						<td>
-							<span class="sokket-outcome sokket-outcome-<?php echo esc_attr( $sokket_row['outcome'] ); ?>">
-								<?php echo esc_html( $sokket_row['outcome'] ); ?>
+					<td style="width: 2em;">
+						<input type="checkbox" id="<?php echo esc_attr( $sokket_field ); ?>" name="<?php echo esc_attr( $sokket_field ); ?>" value="1" <?php checked( $sokket_integration->is_enabled() ); ?> <?php disabled( ! $sokket_available ); ?> />
+					</td>
+					<td>
+						<label for="<?php echo esc_attr( $sokket_field ); ?>"><strong><?php echo esc_html( $sokket_integration->label() ); ?></strong></label>
+						<?php if ( $sokket_count ) : ?>
+							<span class="sokket-badge sokket-badge-read">
+								<?php
+								/* translators: %d: number of tools. */
+								echo esc_html( sprintf( _n( 'Adds %d tool', 'Adds %d tools', $sokket_count, 'sokket-site-connector-for-mcp' ), $sokket_count ) );
+								?>
 							</span>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-			</tbody>
+						<?php endif; ?>
+						<span class="description"><?php echo esc_html( $sokket_integration->description() ); ?></span>
+						<span class="description"><em><?php echo esc_html( $sokket_integration->state_message() ); ?></em></span>
+					</td>
+				</tr>
+			<?php endforeach; ?>
 		</table>
 
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="sokket-inline-form">
-			<?php wp_nonce_field( 'sokket_clear_audit' ); ?>
-			<input type="hidden" name="action" value="sokket_clear_audit" />
-			<?php submit_button( __( 'Clear activity log', 'sokket-site-connector-for-mcp' ), 'delete', 'submit', false ); ?>
-		</form>
-	<?php endif; ?>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Personal data', 'sokket-site-connector-for-mcp' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="sokket_sensitive_wildcard" value="1" <?php checked( \SOKKET\Settings::sensitive_wildcard() ); ?> />
+						<?php esc_html_e( 'Let OAuth connections and Application Passwords use tools marked “personal data” (such as WooCommerce orders)', 'sokket-site-connector-for-mcp' ); ?>
+					</label>
+					<p class="description">
+						<?php esc_html_e( 'Off: those tools are only reachable with a bearer token that has them ticked by name on the Access tab.', 'sokket-site-connector-for-mcp' ); ?>
+					</p>
+				</td>
+			</tr>
+		</table>
+
+		<?php submit_button( __( 'Save integrations', 'sokket-site-connector-for-mcp' ) ); ?>
+	</form>
 </div>

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * Decides whether a request context may call a given tool.
  *
  * Three independent gates must all pass:
- *  1. The token's tool allowlist.
+ *  1. The token's tool allowlist (the `*` wildcard is scoped, see wildcard_covers()).
  *  2. The token's read-only ceiling (write tools blocked on read-only tokens,
  *     deletion included).
  *  3. A real current_user_can() check against the tool's mapped capability.
@@ -63,7 +63,7 @@ class PermissionGuard {
 	public function tool_allowed( array $context, array $tool ) {
 		$allowed = isset( $context['allowed_tools'] ) && is_array( $context['allowed_tools'] ) ? $context['allowed_tools'] : array();
 
-		if ( ! in_array( '*', $allowed, true ) && ! in_array( $tool['name'], $allowed, true ) ) {
+		if ( ! in_array( $tool['name'], $allowed, true ) && ! ( in_array( '*', $allowed, true ) && self::wildcard_covers( $tool ) ) ) {
 			return false;
 		}
 
@@ -72,5 +72,28 @@ class PermissionGuard {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Whether the `*` wildcard reaches a tool.
+	 *
+	 * Application Passwords and full OAuth grants hold `*`. It covers this
+	 * plugin's own tools and those of integrations the admin switched on, but
+	 * never add-on tools (they need a token with the tool ticked by name), and
+	 * personal-data tools only when Settings allows it.
+	 *
+	 * @since 1.6.0
+	 *
+	 * @param array $tool Tool definition.
+	 * @return bool
+	 */
+	public static function wildcard_covers( array $tool ) {
+		$origin = isset( $tool['origin'] ) ? $tool['origin'] : 'addon';
+
+		if ( 'core' !== $origin && 'integration' !== $origin ) {
+			return false;
+		}
+
+		return empty( $tool['sensitive'] ) || \SOKKET\Settings::sensitive_wildcard();
 	}
 }

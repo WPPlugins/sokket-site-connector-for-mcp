@@ -109,10 +109,10 @@ use SOKKET\Auth\TokenManager;
 					</td>
 				</tr>
 				<?php
-				// New tokens start with the read-only inspection tools checked.
+				// New tokens start with the read-only inspection tools checked, minus personal data.
 				$sokket_checked_tools = array();
 				foreach ( $tools as $sokket_tool_def ) {
-					if ( empty( $sokket_tool_def['is_write'] ) ) {
+					if ( empty( $sokket_tool_def['is_write'] ) && empty( $sokket_tool_def['sensitive'] ) ) {
 						$sokket_checked_tools[] = $sokket_tool_def['name'];
 					}
 				}

@@ -554,6 +554,11 @@ final class TaxonomyTools {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
 		}
 
+		$policy = PostTypePolicy::check_read( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
+		}
+
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
 			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to edit this post.', 'sokket-site-connector-for-mcp' ) );
 		}

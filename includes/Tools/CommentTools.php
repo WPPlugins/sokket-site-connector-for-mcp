@@ -147,11 +147,14 @@ final class CommentTools {
 		$page     = isset( $args['page'] ) ? max( 1, absint( $args['page'] ) ) : 1;
 
 		$query_args = array(
-			'status'  => $status,
-			'number'  => $per_page,
-			'paged'   => $page,
-			'orderby' => 'comment_date_gmt',
-			'order'   => 'DESC',
+			'status'       => $status,
+			'number'       => $per_page,
+			'paged'        => $page,
+			'orderby'      => 'comment_date_gmt',
+			'order'        => 'DESC',
+			// Order notes and comments on private post types (orders, coupons) stay out.
+			'type__not_in' => array( 'order_note', 'webhook_delivery', 'action_log' ),
+			'post_type'    => array_values( array_diff( get_post_types(), PostTypePolicy::private_types() ) ),
 		);
 
 		if ( ! empty( $args['post_id'] ) ) {
@@ -304,6 +307,11 @@ final class CommentTools {
 
 		if ( ! $comment ) {
 			return new \WP_Error( 'sokket_comment_not_found', __( 'Comment not found.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$policy = PostTypePolicy::check_read( get_post_type( (int) $comment->comment_post_ID ) );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
 		}
 
 		if ( ! current_user_can( 'edit_comment', $comment->comment_ID ) ) {

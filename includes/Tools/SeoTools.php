@@ -300,6 +300,11 @@ final class SeoTools {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
 		}
 
+		$policy = PostTypePolicy::check_read( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
+		}
+
 		if ( ! current_user_can( $cap, $post->ID ) ) {
 			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to work with this post.', 'sokket-site-connector-for-mcp' ) );
 		}

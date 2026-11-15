@@ -345,6 +345,11 @@ final class CoreTools {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
 		}
 
+		$policy = PostTypePolicy::check_write( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
+		}
+
 		// The tool capability is the outer gate; this post is the real one.
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
 			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to edit this post.', 'sokket-site-connector-for-mcp' ) );
@@ -646,6 +651,11 @@ final class CoreTools {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
 		}
 
+		$policy = PostTypePolicy::check_read( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
+		}
+
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
 			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to access this post.', 'sokket-site-connector-for-mcp' ) );
 		}
@@ -742,6 +752,11 @@ final class CoreTools {
 			return $post_type;
 		}
 
+		$policy = PostTypePolicy::check_write( $post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
+		}
+
 		$status = self::validate_status( isset( $args['status'] ) ? $args['status'] : 'draft', $post_type );
 		if ( is_wp_error( $status ) ) {
 			return $status;
@@ -793,6 +808,11 @@ final class CoreTools {
 
 		if ( ! $post ) {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$policy = PostTypePolicy::check_write( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
 		}
 
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -868,6 +888,11 @@ final class CoreTools {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
 		}
 
+		$policy = PostTypePolicy::check_read( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
+		}
+
 		if ( ! current_user_can( 'delete_post', $post->ID ) ) {
 			return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to delete this post.', 'sokket-site-connector-for-mcp' ) );
 		}
@@ -940,6 +965,11 @@ final class CoreTools {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
 		}
 
+		$policy = PostTypePolicy::check_read( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
+		}
+
 		if ( 'trash' !== $post->post_status ) {
 			return new \WP_Error( 'sokket_post_not_trashed', __( 'This post is not in the trash.', 'sokket-site-connector-for-mcp' ) );
 		}
@@ -996,6 +1026,11 @@ final class CoreTools {
 
 		if ( ! $object ) {
 			return new \WP_Error( 'sokket_invalid_post_type', __( 'Unknown post type.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$policy = PostTypePolicy::check_read( $post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
 		}
 
 		if ( ! current_user_can( $object->cap->edit_posts ) ) {

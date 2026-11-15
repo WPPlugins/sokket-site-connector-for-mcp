@@ -226,6 +226,11 @@ final class MediaTools {
 				return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
 			}
 
+			$policy = PostTypePolicy::check_read( get_post_type( $parent ) );
+			if ( is_wp_error( $policy ) ) {
+				return $policy;
+			}
+
 			if ( ! current_user_can( 'edit_post', $parent ) ) {
 				return new \WP_Error( 'sokket_post_forbidden', __( 'You are not allowed to edit the post this upload would be attached to.', 'sokket-site-connector-for-mcp' ) );
 			}
@@ -327,6 +332,11 @@ final class MediaTools {
 
 		if ( ! $post ) {
 			return new \WP_Error( 'sokket_post_not_found', __( 'Post not found.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$policy = PostTypePolicy::check_read( $post->post_type );
+		if ( is_wp_error( $policy ) ) {
+			return $policy;
 		}
 
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -528,7 +538,7 @@ final class MediaTools {
 	 * @param int $size Size of the pending upload in bytes.
 	 * @return true|\WP_Error
 	 */
-	private static function check_budget( $size ) {
+	public static function check_budget( $size ) {
 		/**
 		 * Filters how many images one user may upload through MCP per hour.
 		 *
@@ -594,7 +604,7 @@ final class MediaTools {
 	 * @param int $size Uploaded bytes.
 	 * @return void
 	 */
-	private static function record_upload( $size ) {
+	public static function record_upload( $size ) {
 		$used = self::budget_used();
 
 		set_transient(
@@ -625,7 +635,7 @@ final class MediaTools {
 	 * @param int $attachment_id Attachment id.
 	 * @return array
 	 */
-	private static function describe( $attachment_id ) {
+	public static function describe( $attachment_id ) {
 		$attachment = get_post( $attachment_id );
 		$metadata   = wp_get_attachment_metadata( $attachment_id );
 

@@ -38,12 +38,15 @@ final class Settings {
 	 * Default settings.
 	 *
 	 * @since 1.0.0
+	 * @since 1.6.0 Added `integrations` and `sensitive_wildcard`.
 	 * @return array
 	 */
 	public static function defaults() {
 		return array(
-			'enabled'       => false,
-			'oauth_enabled' => false,
+			'enabled'            => false,
+			'oauth_enabled'      => false,
+			'integrations'       => array(),
+			'sensitive_wildcard' => false,
 		);
 	}
 
@@ -74,19 +77,71 @@ final class Settings {
 	}
 
 	/**
+	 * The admin's choice for one integration, or null when never saved.
+	 *
+	 * @since 1.6.0
+	 *
+	 * @param string $id Integration id.
+	 * @return bool|null
+	 */
+	public static function integration_choice( $id ) {
+		$settings = self::all();
+		$choices  = is_array( $settings['integrations'] ) ? $settings['integrations'] : array();
+
+		return isset( $choices[ $id ] ) ? (bool) $choices[ $id ] : null;
+	}
+
+	/**
+	 * Whether connections holding every tool (Application Passwords and full
+	 * OAuth grants) may also use tools that return personal data.
+	 *
+	 * Off by default: those tools otherwise need a bearer token with the tool
+	 * ticked by name.
+	 *
+	 * @since 1.6.0
+	 * @return bool
+	 */
+	public static function sensitive_wildcard() {
+		$settings = self::all();
+
+		return ! empty( $settings['sensitive_wildcard'] );
+	}
+
+	/**
 	 * Persist settings.
 	 *
+	 * Keys left out keep their stored value, so the integration toggles and
+	 * the connection toggles can be saved from separate forms.
+	 *
 	 * @since 1.0.0
+	 * @since 1.6.0 Partial saves keep the keys they leave out.
 	 *
 	 * @param array $settings Settings to save.
 	 * @return void
 	 */
 	public static function save( array $settings ) {
-		$clean = array(
-			'enabled'       => ! empty( $settings['enabled'] ),
-			'oauth_enabled' => ! empty( $settings['oauth_enabled'] ),
-		);
+		$clean = self::all();
 
-		update_option( self::OPTION, $clean );
+		foreach ( array( 'enabled', 'oauth_enabled', 'sensitive_wildcard' ) as $flag ) {
+			if ( array_key_exists( $flag, $settings ) ) {
+				$clean[ $flag ] = ! empty( $settings[ $flag ] );
+			}
+		}
+
+		if ( isset( $settings['integrations'] ) && is_array( $settings['integrations'] ) ) {
+			$integrations = array();
+
+			foreach ( $settings['integrations'] as $id => $on ) {
+				$id = sanitize_key( (string) $id );
+
+				if ( '' !== $id ) {
+					$integrations[ $id ] = (bool) $on;
+				}
+			}
+
+			$clean['integrations'] = $integrations;
+		}
+
+		update_option( self::OPTION, array_intersect_key( $clean, self::defaults() ) );
 	}
 }

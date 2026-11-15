@@ -38,6 +38,13 @@ class Admin {
 	const CONNECTIONS_SLUG = 'sokket-connections';
 
 	/**
+	 * Logs page slug.
+	 *
+	 * @since 1.6.0
+	 */
+	const LOGS_SLUG = 'sokket-logs';
+
+	/**
 	 * Hook suffixes of the plugin's admin screens, filled in at registration.
 	 *
 	 * Captured from add_menu_page()/add_submenu_page() rather than built by
@@ -115,6 +122,7 @@ class Admin {
 		add_action( 'sokket_admin_page_after_content', array( $this, 'render_aside' ) );
 
 		add_action( 'admin_post_sokket_save_settings', array( $this, 'handle_save_settings' ) );
+		add_action( 'admin_post_sokket_save_integrations', array( $this, 'handle_save_integrations' ) );
 		add_action( 'admin_post_sokket_create_token', array( $this, 'handle_create_token' ) );
 		add_action( 'admin_post_sokket_update_token', array( $this, 'handle_update_token' ) );
 		add_action( 'admin_post_sokket_revoke_token', array( $this, 'handle_revoke_token' ) );
@@ -264,6 +272,16 @@ class Admin {
 			array( $this, 'render_connections_page' )
 		);
 
+		// Last on purpose: a record to look back at, not a place to configure.
+		$hooks[] = add_submenu_page(
+			self::PAGE_SLUG,
+			__( 'Logs', 'sokket-site-connector-for-mcp' ),
+			__( 'Logs', 'sokket-site-connector-for-mcp' ),
+			'manage_options',
+			self::LOGS_SLUG,
+			array( $this, 'render_logs_page' )
+		);
+
 		// add_submenu_page() returns false when the capability check fails.
 		self::$screen_ids = array_values( array_unique( array_filter( $hooks ) ) );
 	}
@@ -300,6 +318,9 @@ class Admin {
 			self::CONNECTIONS_SLUG => array(
 				'oauth'   => __( 'OAuth', 'sokket-site-connector-for-mcp' ),
 				'clients' => __( 'Connect your AI client', 'sokket-site-connector-for-mcp' ),
+			),
+			self::LOGS_SLUG        => array(
+				'logs' => __( 'Logs', 'sokket-site-connector-for-mcp' ),
 			),
 		);
 	}
@@ -450,6 +471,16 @@ class Admin {
 	}
 
 	/**
+	 * Render the Logs page.
+	 *
+	 * @since 1.6.0
+	 * @return void
+	 */
+	public function render_logs_page() {
+		$this->render_tabbed_page( self::LOGS_SLUG );
+	}
+
+	/**
 	 * Render a tabbed admin page.
 	 *
 	 * @since 1.0.0
@@ -478,7 +509,7 @@ class Admin {
 		$is_enabled   = Settings::is_enabled();
 		$tools        = $this->registry->get_tools();
 		$token_rows   = $this->tokens->get_all();
-		$audit_rows   = $this->audit->get_recent( 20 );
+		$audit_rows   = $this->audit->get_recent( self::LOGS_SLUG === $page_slug ? 200 : 20 );
 		$new_token    = $this->pull_new_token();
 		$edit_token   = null;
 
@@ -520,6 +551,37 @@ class Admin {
 		);
 
 		$this->redirect( 'general', 'settings_saved' );
+	}
+
+	/**
+	 * Save the integration switches.
+	 *
+	 * @since 1.6.0
+	 * @return void
+	 */
+	public function handle_save_integrations() {
+		$this->verify_request( 'sokket_save_integrations' );
+
+		$choices = array();
+
+		foreach ( Manager::all() as $integration ) {
+			if ( $integration->is_available() ) {
+				$choices[ $integration->id() ] = $this->post_flag( 'sokket_integration_' . $integration->id() );
+			}
+		}
+
+		// Keep the choices of integrations whose plugin is inactive right now.
+		$stored = Settings::all();
+		$stored = is_array( $stored['integrations'] ) ? $stored['integrations'] : array();
+
+		Settings::save(
+			array(
+				'integrations'       => array_merge( $stored, $choices ),
+				'sensitive_wildcard' => $this->post_flag( 'sokket_sensitive_wildcard' ),
+			)
+		);
+
+		$this->redirect( 'general', 'integrations_saved' );
 	}
 
 	/**
@@ -618,7 +680,7 @@ class Admin {
 
 		$this->audit->clear();
 
-		$this->redirect( 'general', 'audit_cleared' );
+		$this->redirect( 'logs', 'audit_cleared' );
 	}
 
 	/**
@@ -632,6 +694,7 @@ class Admin {
 	public static function notice_message( $notice ) {
 		$notices = array(
 			'settings_saved'       => array( __( 'Settings saved.', 'sokket-site-connector-for-mcp' ), 'success' ),
+			'integrations_saved'   => array( __( 'Integrations saved. Existing bearer tokens get new tools only when you tick them on Settings → Access.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'token_created'        => array( __( 'Token created. Copy it now — it will not be shown again.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'token_updated'        => array( __( 'Token permissions updated.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'token_revoked'        => array( __( 'Token revoked.', 'sokket-site-connector-for-mcp' ), 'success' ),
@@ -639,7 +702,7 @@ class Admin {
 			'token_invalid'        => array( __( 'A label and a user are required to create a token.', 'sokket-site-connector-for-mcp' ), 'error' ),
 			'token_failed'         => array( __( 'The token could not be created.', 'sokket-site-connector-for-mcp' ), 'error' ),
 			'token_missing'        => array( __( 'That token no longer exists.', 'sokket-site-connector-for-mcp' ), 'error' ),
-			'audit_cleared'        => array( __( 'Activity log cleared.', 'sokket-site-connector-for-mcp' ), 'success' ),
+			'audit_cleared'        => array( __( 'Logs cleared.', 'sokket-site-connector-for-mcp' ), 'success' ),
 
 			'oauth_client_created' => array( __( 'OAuth client created.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'oauth_client_deleted' => array( __( 'OAuth client deleted, along with every connection it held.', 'sokket-site-connector-for-mcp' ), 'success' ),
