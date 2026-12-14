@@ -1,6 +1,6 @@
 {
   "name": "beautifulplugins/sokket-site-connector-for-mcp",
-  "description": "A lightweight, self-hosted MCP (Model Context Protocol) server for WordPress.",
+  "description": "Turn your site into a self-hosted MCP (Model Context Protocol) server so AI clients such as Claude, ChatGPT, Grok, Gemini, Cursor or Any AI Agent can connect with permissions you control.",
   "homepage": "https://beautifulplugins.com/sokket-site-connector-for-mcp/",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",

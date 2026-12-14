@@ -1,14 +1,14 @@
-=== Sokket – MCP Server: Connect Claude, ChatGPT, Cursor & Any AI Agent to WordPress ===
+=== Sokket MCP Server – Connect Claude, ChatGPT, Gemini, Grok, Cursor or Any AI Agent ===
 Contributors: beautifulplugins
 Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Self-hosted MCP server for WordPress. Connect Claude, ChatGPT, Cursor & any AI agent to your site — with the tools and permissions you control.
+Self-hosted MCP server: Connect Claude, ChatGPT, Gemini, Grok, Cursor or any AI agent to your site — with the tools and permissions you control.
 
 == Description ==
 
@@ -45,6 +45,8 @@ The endpoint speaks Streamable HTTP with JSON-RPC 2.0, so any MCP-compatible cli
 * **Claude Code** — one `claude mcp add` command
 * **Claude Desktop** — a custom connector via OAuth, or a bearer token through `mcp-remote`
 * **ChatGPT** — a developer-mode connector with bearer authentication
+* **Grok** — a custom connector via OAuth
+* **Gemini** — a custom connector via OAuth
 * **Cursor** — a ready-made `.cursor/mcp.json` block
 * **VS Code** — a ready-made `.vscode/mcp.json` block
 * **Windsurf** — a ready-made `mcp_config.json` block
@@ -166,34 +168,12 @@ Sokket is built on the assumption that you should never have to simply trust the
 
 Extra tools that appear automatically while their plugin is active — on by default, each switchable in Settings → General → Integrations. During every integration call, any outbound request is blocked, so the no-external-calls promise holds for code Sokket runs in other plugins too.
 
-**Image templates** — with Image Generator 1.9.0 or later
-
-* `list_image_templates`, `get_image_template` — the templates designed in Image Generator's Template Studio, with their sizes, text layers and merge tags, and an optional preview the agent can look at
-* `render_image_template` — render a template with the agent's own text into the Media Library, optionally as the featured image, and get back ready-to-paste image block markup (off by default, per token). Only the local template renderer is used: Image Generator's AI and stock-photo features are never called, and templates that need them are refused.
-
-**WooCommerce** — WooCommerce 8.0 or later
-
-* `get_store_profile` — currency and price format, units, tax display, store pages, attributes
-* `list_product_attributes`, `list_product_variations` — catalog inspection
-* `create_product_attribute`, `set_product_attributes`, `save_product_variation` — build variable products (off by default, per token)
-* `set_product_gallery` — main image and ordered gallery (off by default, per token)
-* `update_stock` — set or adjust stock for up to 100 products at once, all-or-nothing (off by default, per token)
+* **Image templates** — with [Image Generator](https://wordpress.org/plugins/artificial-image-generator/) 1.9.0 or later
+* **WooCommerce** — WooCommerce 8.0 or later
 
 **Plugin abilities** — WordPress 6.9 or later
 
 Plugins can publish their own agent tools through the WordPress Abilities API. WooCommerce 10.9+ publishes product create, update, delete and query plus order query, notes and status; Yoast SEO publishes its SEO data. Sokket lists each plugin under Integrations and runs each ability with that plugin's own permission checks. As with every tool, a bearer token gets an ability only when you tick it. Order tools are marked **personal data**: they are never pre-ticked on a token, and OAuth connections and Application Passwords cannot use them unless you allow it.
-
-= Roadmap =
-
-Shaped by what site owners say they need before they hand a site to an agent — trust first, then breadth. Planned, not yet released:
-
-* **Change history and one-click rollback** — every change an agent makes is recorded with what the content looked like before. See the difference on the Logs page and revert it, one change at a time or everything a connection did in the last hour.
-* **Approval workflows** — mark any write tool as "needs approval" on a connection. The agent's request waits on a new Approvals screen with a readable preview, and runs only when a person approves it.
-* **WooCommerce customers and reports** — customer lists, sales and stock reports, each its own permission-controlled tool, with customer data treated as personal data.
-* **More integrations** — Advanced Custom Fields, Elementor, form builders (Contact Form 7, WPForms, Gravity Forms, Fluent Forms and our own BeautyForms and Forming), and more SEO plugins.
-* **Easier connecting** — a step-by-step connect wizard that confirms your client is really connected, and a guide for every major AI client.
-
-What we will **not** add: arbitrary database queries, filesystem access, or shell commands. They would make the plugin look bigger and your site less safe.
 
 = Who it's for =
 
@@ -347,6 +327,9 @@ What it does not remove is your site's own content — including anything an age
 
 == Changelog ==
 
+= 1.6.1 =
+* Compat: Check compatibility with WordPress 7.2 and WooCommerce 11.3
+
 = 1.6.0 =
 * New: integrations. Tools for other plugins appear automatically while that plugin is active, and each can be switched off in Settings → General → Integrations, which lists only the supported plugins active on the site. A new Dashboard card shows them.
 * New: Logs page, last in the Sokket menu. The activity log moves there from Settings → General and gains the connection each call came through and a link to the object it acted on.
@@ -417,11 +400,5 @@ What it does not remove is your site's own content — including anything an age
 
 == Upgrade Notice ==
 
-= 1.6.0 =
-Adds Image Generator and WooCommerce integrations, image placement inside posts, and a bridge to plugin abilities. Personal-data tools need explicit permission, and add-on tools no longer reach OAuth connections and Application Passwords automatically.
-
-= 1.5.0 =
-Adds pattern tools and Additional CSS tools, and fixes the OAuth "Last used" column. Every new write tool is off by default on existing tokens.
-
-= 1.4.0 =
-Adds navigation menu tools, block discovery and markup validation, and a fixed-allowlist settings writer that can set a page as your home page. Every new write tool is off by default on existing tokens, and settings that could lock you out of your site still cannot be written at all.
+= 1.6.1 =
+Check compatibility with WordPress 7.2 and WooCommerce 11.3.
