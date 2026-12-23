@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -327,6 +327,10 @@ What it does not remove is your site's own content — including anything an age
 
 == Changelog ==
 
+= 1.6.2 =
+* New: Christmas & New Year Sale notice: 60% OFF every BeautifulPlugins Pro plugin with code XMAS60, until January 3, 2027. Only administrators see it, only on the Plugins screen and Sokket's own pages, and it can be snoozed or dismissed.
+* Fixed: saving Settings → General → Integrations stopped with a critical error, so integrations could not be switched on or off.
+
 = 1.6.1 =
 * Compat: Check compatibility with WordPress 7.2 and WooCommerce 11.3
 
@@ -399,6 +403,9 @@ What it does not remove is your site's own content — including anything an age
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+Fixes a critical error when saving Settings → General → Integrations.
 
 = 1.6.1 =
 Check compatibility with WordPress 7.2 and WooCommerce 11.3.

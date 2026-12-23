@@ -24,6 +24,9 @@ wp_clear_scheduled_hook( 'sokket_oauth_cleanup' );
 delete_option( 'sokket_settings' );
 delete_option( 'sokket_version' );
 
+// Delete the hidden-notice state of every user.
+delete_metadata( 'user', 0, '_sokket_notices', '', true );
+
 // Delete transients (sessions, rate limits, one-time token display).
 $wpdb->query(
 	$wpdb->prepare(

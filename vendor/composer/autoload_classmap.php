@@ -9,6 +9,7 @@ return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'SOKKET\\Admin\\Admin' => $baseDir . '/includes/Admin/Admin.php',
     'SOKKET\\Admin\\Icons' => $baseDir . '/includes/Admin/Icons.php',
+    'SOKKET\\Admin\\Notices' => $baseDir . '/includes/Admin/Notices.php',
     'SOKKET\\Audit\\AuditLog' => $baseDir . '/includes/Audit/AuditLog.php',
     'SOKKET\\Auth\\Authenticator' => $baseDir . '/includes/Auth/Authenticator.php',
     'SOKKET\\Auth\\PermissionGuard' => $baseDir . '/includes/Auth/PermissionGuard.php',

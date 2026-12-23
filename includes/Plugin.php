@@ -93,6 +93,9 @@ final class Plugin {
 		if ( is_admin() ) {
 			$admin = new Admin\Admin( $token_manager, $registry, $audit_log, $oauth_clients, $oauth_tokens );
 			$admin->init();
+
+			$notices = new Admin\Notices();
+			$notices->init();
 		}
 	}
 }

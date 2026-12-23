@@ -9,6 +9,7 @@ namespace SOKKET\Admin;
 
 use SOKKET\Audit\AuditLog;
 use SOKKET\Auth\TokenManager;
+use SOKKET\Integrations\Manager;
 use SOKKET\OAuth\ClientRepository;
 use SOKKET\OAuth\Discovery;
 use SOKKET\OAuth\TokenRepository;

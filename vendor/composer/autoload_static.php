@@ -24,6 +24,7 @@ class ComposerStaticInit50a76b2f5cc51e7f2aa3d38f88e23168
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'SOKKET\\Admin\\Admin' => __DIR__ . '/../..' . '/includes/Admin/Admin.php',
         'SOKKET\\Admin\\Icons' => __DIR__ . '/../..' . '/includes/Admin/Icons.php',
+        'SOKKET\\Admin\\Notices' => __DIR__ . '/../..' . '/includes/Admin/Notices.php',
         'SOKKET\\Audit\\AuditLog' => __DIR__ . '/../..' . '/includes/Audit/AuditLog.php',
         'SOKKET\\Auth\\Authenticator' => __DIR__ . '/../..' . '/includes/Auth/Authenticator.php',
         'SOKKET\\Auth\\PermissionGuard' => __DIR__ . '/../..' . '/includes/Auth/PermissionGuard.php',

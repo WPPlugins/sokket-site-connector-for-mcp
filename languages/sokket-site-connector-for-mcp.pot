@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T08:40:58+00:00\n"
-"Project-Id-Version: Sokket – Site Connector for MCP 1.6.1\n"
+"POT-Creation-Date: 2026-12-23T21:00:39+00:00\n"
+"Project-Id-Version: Sokket – Site Connector for MCP 1.6.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
 "X-Domain: sokket-site-connector-for-mcp\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: sokket-site-connector-for-mcp.php:3
-#: includes/Admin/Admin.php:239
+#: includes/Admin/Admin.php:240
 msgid "Sokket – Site Connector for MCP"
 msgstr ""
 
@@ -40,149 +40,170 @@ msgstr ""
 msgid "https://beautifulplugins.com"
 msgstr ""
 
-#: includes/Admin/Admin.php:221
-#: includes/Admin/Admin.php:259
+#: includes/Admin/Admin.php:222
 #: includes/Admin/Admin.php:260
+#: includes/Admin/Admin.php:261
 #: includes/Admin/views/dashboard.php:84
 #: includes/Admin/views/header.php:21
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:240
+#: includes/Admin/Admin.php:241
 #: includes/Admin/views/header.php:45
 msgid "Sokket"
 msgstr ""
 
-#: includes/Admin/Admin.php:250
 #: includes/Admin/Admin.php:251
+#: includes/Admin/Admin.php:252
 #: includes/Admin/views/header.php:20
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/Admin.php:268
 #: includes/Admin/Admin.php:269
+#: includes/Admin/Admin.php:270
 #: includes/Admin/views/header.php:22
 msgid "Connections"
 msgstr ""
 
-#: includes/Admin/Admin.php:278
 #: includes/Admin/Admin.php:279
-#: includes/Admin/Admin.php:323
+#: includes/Admin/Admin.php:280
+#: includes/Admin/Admin.php:324
 #: includes/Admin/views/header.php:23
 #: includes/Admin/views/logs.php:23
 msgid "Logs"
 msgstr ""
 
-#: includes/Admin/Admin.php:315
+#: includes/Admin/Admin.php:316
 #: includes/Admin/views/oauth.php:41
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Admin.php:316
+#: includes/Admin/Admin.php:317
 #: includes/Admin/views/oauth.php:104
 msgid "Access"
 msgstr ""
 
-#: includes/Admin/Admin.php:319
+#: includes/Admin/Admin.php:320
 #: includes/Admin/views/dashboard.php:249
 msgid "OAuth"
 msgstr ""
 
-#: includes/Admin/Admin.php:320
+#: includes/Admin/Admin.php:321
 #: includes/Admin/views/clients.php:62
 msgid "Connect your AI client"
 msgstr ""
 
-#: includes/Admin/Admin.php:412
+#: includes/Admin/Admin.php:413
 msgid "Copied!"
 msgstr ""
 
-#: includes/Admin/Admin.php:413
+#: includes/Admin/Admin.php:414
 msgid "Copy failed — select and copy manually."
 msgstr ""
 
-#: includes/Admin/Admin.php:414
+#: includes/Admin/Admin.php:415
 msgid "Testing…"
 msgstr ""
 
-#: includes/Admin/Admin.php:415
+#: includes/Admin/Admin.php:416
 msgid "Endpoint reachable. Authentication is enforced as expected."
 msgstr ""
 
-#: includes/Admin/Admin.php:416
+#: includes/Admin/Admin.php:417
 msgid "Endpoint reachable and responding to MCP requests."
 msgstr ""
 
-#: includes/Admin/Admin.php:417
+#: includes/Admin/Admin.php:418
 msgid "Endpoint did not return a JSON response. A security plugin, firewall, or permalink issue may be blocking the REST API."
 msgstr ""
 
-#: includes/Admin/Admin.php:418
+#: includes/Admin/Admin.php:419
 msgid "Could not reach the endpoint from your browser."
 msgstr ""
 
-#: includes/Admin/Admin.php:419
+#: includes/Admin/Admin.php:420
 msgid "The server is disabled. Enable it and save first."
 msgstr ""
 
-#: includes/Admin/Admin.php:696
+#: includes/Admin/Admin.php:697
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:697
+#: includes/Admin/Admin.php:698
 msgid "Integrations saved. Existing bearer tokens get new tools only when you tick them on Settings → Access."
 msgstr ""
 
-#: includes/Admin/Admin.php:698
+#: includes/Admin/Admin.php:699
 msgid "Token created. Copy it now — it will not be shown again."
 msgstr ""
 
-#: includes/Admin/Admin.php:699
+#: includes/Admin/Admin.php:700
 msgid "Token permissions updated."
 msgstr ""
 
-#: includes/Admin/Admin.php:700
+#: includes/Admin/Admin.php:701
 msgid "Token revoked."
 msgstr ""
 
-#: includes/Admin/Admin.php:701
+#: includes/Admin/Admin.php:702
 msgid "Token deleted."
 msgstr ""
 
-#: includes/Admin/Admin.php:702
+#: includes/Admin/Admin.php:703
 msgid "A label and a user are required to create a token."
 msgstr ""
 
-#: includes/Admin/Admin.php:703
+#: includes/Admin/Admin.php:704
 msgid "The token could not be created."
 msgstr ""
 
-#: includes/Admin/Admin.php:704
+#: includes/Admin/Admin.php:705
 msgid "That token no longer exists."
 msgstr ""
 
-#: includes/Admin/Admin.php:705
+#: includes/Admin/Admin.php:706
 msgid "Logs cleared."
 msgstr ""
 
-#: includes/Admin/Admin.php:707
+#: includes/Admin/Admin.php:708
 msgid "OAuth client created."
 msgstr ""
 
-#: includes/Admin/Admin.php:708
+#: includes/Admin/Admin.php:709
 msgid "OAuth client deleted, along with every connection it held."
 msgstr ""
 
-#: includes/Admin/Admin.php:709
+#: includes/Admin/Admin.php:710
 msgid "A name and at least one valid redirect URI are required. Plaintext HTTP is only allowed on localhost."
 msgstr ""
 
-#: includes/Admin/Admin.php:710
+#: includes/Admin/Admin.php:711
 msgid "Connection revoked. The client must be authorized again."
 msgstr ""
 
-#: includes/Admin/Admin.php:728
+#: includes/Admin/Admin.php:729
+#: includes/Admin/Notices.php:159
 msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/Admin/Notices.php:118
+msgid "🎄 Christmas & New Year Sale: 60% OFF every Pro plugin with code XMAS60, until January 3"
+msgstr ""
+
+#: includes/Admin/Notices.php:120
+msgid "See the Pro plugins"
+msgstr ""
+
+#: includes/Admin/Notices.php:120
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Admin/Notices.php:121
+msgid "Remind me later"
+msgstr ""
+
+#: includes/Admin/Notices.php:122
+msgid "Don't show this again"
 msgstr ""
 
 #: includes/Admin/views/access.php:21
