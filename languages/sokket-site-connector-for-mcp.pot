@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T21:00:39+00:00\n"
-"Project-Id-Version: Sokket – Site Connector for MCP 1.6.2\n"
+"POT-Creation-Date: 2026-12-25T20:27:11+00:00\n"
+"Project-Id-Version: Sokket – Site Connector for MCP 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
 "X-Domain: sokket-site-connector-for-mcp\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: sokket-site-connector-for-mcp.php:3
-#: includes/Admin/Admin.php:240
+#: includes/Admin/Admin.php:253
 msgid "Sokket – Site Connector for MCP"
 msgstr ""
 
@@ -40,150 +40,377 @@ msgstr ""
 msgid "https://beautifulplugins.com"
 msgstr ""
 
-#: includes/Admin/Admin.php:222
-#: includes/Admin/Admin.php:260
-#: includes/Admin/Admin.php:261
+#: includes/Admin/Admin.php:235
+#: includes/Admin/Admin.php:273
+#: includes/Admin/Admin.php:274
 #: includes/Admin/views/dashboard.php:84
 #: includes/Admin/views/header.php:21
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:241
+#: includes/Admin/Admin.php:254
 #: includes/Admin/views/header.php:45
 msgid "Sokket"
 msgstr ""
 
-#: includes/Admin/Admin.php:251
-#: includes/Admin/Admin.php:252
+#: includes/Admin/Admin.php:264
+#: includes/Admin/Admin.php:265
 #: includes/Admin/views/header.php:20
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/Admin.php:269
-#: includes/Admin/Admin.php:270
+#: includes/Admin/Admin.php:282
+#: includes/Admin/Admin.php:283
 #: includes/Admin/views/header.php:22
 msgid "Connections"
 msgstr ""
 
-#: includes/Admin/Admin.php:279
-#: includes/Admin/Admin.php:280
-#: includes/Admin/Admin.php:324
+#: includes/Admin/Admin.php:292
+#: includes/Admin/Admin.php:293
 #: includes/Admin/views/header.php:23
-#: includes/Admin/views/logs.php:23
 msgid "Logs"
 msgstr ""
 
-#: includes/Admin/Admin.php:316
+#: includes/Admin/Admin.php:329
 #: includes/Admin/views/oauth.php:41
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Admin.php:317
+#: includes/Admin/Admin.php:330
 #: includes/Admin/views/oauth.php:104
 msgid "Access"
 msgstr ""
 
-#: includes/Admin/Admin.php:320
+#: includes/Admin/Admin.php:333
 #: includes/Admin/views/dashboard.php:249
 msgid "OAuth"
 msgstr ""
 
-#: includes/Admin/Admin.php:321
+#: includes/Admin/Admin.php:334
 #: includes/Admin/views/clients.php:62
 msgid "Connect your AI client"
 msgstr ""
 
-#: includes/Admin/Admin.php:413
+#: includes/Admin/Admin.php:337
+#: includes/Admin/views/logs.php:24
+msgid "Activity"
+msgstr ""
+
+#: includes/Admin/Admin.php:338
+#: includes/Admin/views/changes.php:33
+#: includes/Admin/views/logs.php:47
+msgid "Changes"
+msgstr ""
+
+#: includes/Admin/Admin.php:427
 msgid "Copied!"
 msgstr ""
 
-#: includes/Admin/Admin.php:414
+#: includes/Admin/Admin.php:428
 msgid "Copy failed — select and copy manually."
 msgstr ""
 
-#: includes/Admin/Admin.php:415
+#: includes/Admin/Admin.php:429
 msgid "Testing…"
 msgstr ""
 
-#: includes/Admin/Admin.php:416
+#: includes/Admin/Admin.php:430
 msgid "Endpoint reachable. Authentication is enforced as expected."
 msgstr ""
 
-#: includes/Admin/Admin.php:417
+#: includes/Admin/Admin.php:431
 msgid "Endpoint reachable and responding to MCP requests."
 msgstr ""
 
-#: includes/Admin/Admin.php:418
+#: includes/Admin/Admin.php:432
 msgid "Endpoint did not return a JSON response. A security plugin, firewall, or permalink issue may be blocking the REST API."
 msgstr ""
 
-#: includes/Admin/Admin.php:419
+#: includes/Admin/Admin.php:433
 msgid "Could not reach the endpoint from your browser."
 msgstr ""
 
-#: includes/Admin/Admin.php:420
+#: includes/Admin/Admin.php:434
 msgid "The server is disabled. Enable it and save first."
 msgstr ""
 
-#: includes/Admin/Admin.php:697
+#: includes/Admin/Admin.php:777
+#, php-format
+msgid "%d change reverted."
+msgid_plural "%d changes reverted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Admin.php:778
+msgid "Nothing was reverted."
+msgstr ""
+
+#. translators: 1: change id, 2: reason.
+#: includes/Admin/Admin.php:783
+#, php-format
+msgid "Change #%1$d was skipped. %2$s"
+msgstr ""
+
+#: includes/Admin/Admin.php:790
+msgid "There are more changes in this period. Run it again to continue."
+msgstr ""
+
+#: includes/Admin/Admin.php:828
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:698
+#: includes/Admin/Admin.php:829
 msgid "Integrations saved. Existing bearer tokens get new tools only when you tick them on Settings → Access."
 msgstr ""
 
-#: includes/Admin/Admin.php:699
+#: includes/Admin/Admin.php:830
 msgid "Token created. Copy it now — it will not be shown again."
 msgstr ""
 
-#: includes/Admin/Admin.php:700
+#: includes/Admin/Admin.php:831
 msgid "Token permissions updated."
 msgstr ""
 
-#: includes/Admin/Admin.php:701
+#: includes/Admin/Admin.php:832
 msgid "Token revoked."
 msgstr ""
 
-#: includes/Admin/Admin.php:702
+#: includes/Admin/Admin.php:833
 msgid "Token deleted."
 msgstr ""
 
-#: includes/Admin/Admin.php:703
+#: includes/Admin/Admin.php:834
 msgid "A label and a user are required to create a token."
 msgstr ""
 
-#: includes/Admin/Admin.php:704
+#: includes/Admin/Admin.php:835
 msgid "The token could not be created."
 msgstr ""
 
-#: includes/Admin/Admin.php:705
+#: includes/Admin/Admin.php:836
 msgid "That token no longer exists."
 msgstr ""
 
-#: includes/Admin/Admin.php:706
-msgid "Logs cleared."
+#: includes/Admin/Admin.php:837
+msgid "Logs and change history cleared."
 msgstr ""
 
-#: includes/Admin/Admin.php:708
+#: includes/Admin/Admin.php:838
+msgid "Change reverted."
+msgstr ""
+
+#: includes/Admin/Admin.php:840
 msgid "OAuth client created."
 msgstr ""
 
-#: includes/Admin/Admin.php:709
+#: includes/Admin/Admin.php:841
 msgid "OAuth client deleted, along with every connection it held."
 msgstr ""
 
-#: includes/Admin/Admin.php:710
+#: includes/Admin/Admin.php:842
 msgid "A name and at least one valid redirect URI are required. Plaintext HTTP is only allowed on localhost."
 msgstr ""
 
-#: includes/Admin/Admin.php:711
+#: includes/Admin/Admin.php:843
 msgid "Connection revoked. The client must be authorized again."
 msgstr ""
 
-#: includes/Admin/Admin.php:729
+#: includes/Admin/Admin.php:861
 #: includes/Admin/Notices.php:159
 msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/Admin/ChangeView.php:68
+msgid "Revert anyway"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:68
+msgid "Revert"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:85
+msgid "WordPress admin"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:88
+msgid "Deleted connection"
+msgstr ""
+
+#. translators: %d: token id.
+#: includes/Admin/ChangeView.php:114
+#: includes/Admin/views/logs.php:67
+#, php-format
+msgid "Deleted token #%d"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:116
+msgid "Deleted OAuth client"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:118
+msgid "Application Password"
+msgstr ""
+
+#. translators: %d: number of further objects.
+#: includes/Admin/ChangeView.php:153
+#, php-format
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: kind of object, 2: name.
+#: includes/Admin/ChangeView.php:170
+#, php-format
+msgid "Created %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: kind of object, 2: name.
+#: includes/Admin/ChangeView.php:172
+#, php-format
+msgid "Deleted %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: kind of object, 2: name.
+#: includes/Admin/ChangeView.php:174
+#, php-format
+msgid "Moved %1$s to the trash: %2$s"
+msgstr ""
+
+#. translators: 1: kind of object, 2: name.
+#: includes/Admin/ChangeView.php:176
+#, php-format
+msgid "Restored %1$s from the trash: %2$s"
+msgstr ""
+
+#. translators: 1: kind of object, 2: name.
+#: includes/Admin/ChangeView.php:178
+#, php-format
+msgid "Updated %1$s: %2$s"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:210
+msgid "setting"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:211
+msgid "comment"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:212
+msgid "product attribute"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:228
+msgid "Uploaded by this change. Reverting deletes the file for good."
+msgstr ""
+
+#: includes/Admin/ChangeView.php:232
+msgid "Created by this change. Reverting moves it to the trash."
+msgstr ""
+
+#: includes/Admin/ChangeView.php:233
+msgid "Created by this change. Reverting deletes it."
+msgstr ""
+
+#: includes/Admin/ChangeView.php:246
+msgid "Title"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:247
+#: includes/Tools/Registry.php:201
+msgid "Content"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:248
+msgid "Excerpt"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:249
+#: includes/Admin/ChangeView.php:262
+msgid "Status"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:250
+#: includes/Admin/ChangeView.php:259
+msgid "Slug"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:251
+msgid "Date"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:252
+msgid "Date (UTC)"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:253
+msgid "Author"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:254
+#: includes/Admin/ChangeView.php:261
+msgid "Parent"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:255
+msgid "Password"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:256
+msgid "Comments allowed"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:257
+msgid "Order"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:258
+#: includes/Admin/views/oauth.php:160
+#: includes/Admin/views/oauth.php:213
+msgid "Name"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:260
+msgid "Description"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:263
+msgid "Value"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:264
+msgid "it was deleted"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:265
+msgid "it exists again"
+msgstr ""
+
+#. translators: %s: meta key.
+#: includes/Admin/ChangeView.php:276
+#, php-format
+msgid "Custom field %s"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:294
+msgid "The password was changed."
+msgstr ""
+
+#: includes/Admin/ChangeView.php:301
+msgid "Too long to compare here. Reverting still works."
+msgstr ""
+
+#: includes/Admin/ChangeView.php:309
+msgid "Before"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:310
+msgid "After"
+msgstr ""
+
+#: includes/Admin/ChangeView.php:314
+msgid "Only spaces or line breaks changed."
 msgstr ""
 
 #: includes/Admin/Notices.php:118
@@ -269,7 +496,7 @@ msgid "Token"
 msgstr ""
 
 #: includes/Admin/views/access.php:140
-#: includes/Admin/views/logs.php:41
+#: includes/Admin/views/logs.php:42
 #: includes/Admin/views/oauth.php:103
 msgid "User"
 msgstr ""
@@ -288,6 +515,7 @@ msgid "Last used (UTC)"
 msgstr ""
 
 #: includes/Admin/views/access.php:144
+#: includes/Admin/views/changes.php:88
 msgid "Actions"
 msgstr ""
 
@@ -316,6 +544,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/Admin/views/access.php:189
+#: includes/Admin/views/partials/change-detail.php:85
 msgid "Edit"
 msgstr ""
 
@@ -391,6 +620,77 @@ msgstr ""
 
 #: includes/Admin/views/aside.php:67
 msgid "Popular plugins you may choose"
+msgstr ""
+
+#: includes/Admin/views/changes.php:27
+msgid "the last hour"
+msgstr ""
+
+#: includes/Admin/views/changes.php:28
+msgid "the last 24 hours"
+msgstr ""
+
+#: includes/Admin/views/changes.php:29
+msgid "the last 7 days"
+msgstr ""
+
+#. translators: 1: number of changes, 2: number of days.
+#: includes/Admin/views/changes.php:38
+#, php-format
+msgid "What each tool call changed on your site. Old and new values stay in your own database, so changes can be reverted. The newest %1$d changes are kept, for up to %2$d days."
+msgstr ""
+
+#: includes/Admin/views/changes.php:46
+msgid "No changes recorded yet. They appear here as soon as a connected agent changes something."
+msgstr ""
+
+#: includes/Admin/views/changes.php:52
+#: includes/Admin/views/changes.php:85
+#: includes/Admin/views/logs.php:43
+msgid "Connection"
+msgstr ""
+
+#: includes/Admin/views/changes.php:54
+msgid "All connections"
+msgstr ""
+
+#: includes/Admin/views/changes.php:59
+msgid "Filter"
+msgstr ""
+
+#: includes/Admin/views/changes.php:67
+msgid "Revert everything this connection did in"
+msgstr ""
+
+#: includes/Admin/views/changes.php:73
+msgid "Revert all"
+msgstr ""
+
+#: includes/Admin/views/changes.php:79
+msgid "This connection has not changed anything."
+msgstr ""
+
+#: includes/Admin/views/changes.php:84
+#: includes/Admin/views/logs.php:41
+msgid "Time (UTC)"
+msgstr ""
+
+#: includes/Admin/views/changes.php:86
+#: includes/Admin/views/logs.php:44
+msgid "Tool"
+msgstr ""
+
+#: includes/Admin/views/changes.php:87
+msgid "What changed"
+msgstr ""
+
+#: includes/Admin/views/changes.php:99
+msgid "View changes"
+msgstr ""
+
+#: includes/Admin/views/changes.php:101
+#: includes/Admin/views/partials/change-detail.php:49
+msgid "Reverted"
 msgstr ""
 
 #: includes/Admin/views/clients.php:19
@@ -731,47 +1031,37 @@ msgid "Support"
 msgstr ""
 
 #. translators: %d: number of entries kept.
-#: includes/Admin/views/logs.php:28
+#: includes/Admin/views/logs.php:29
 #, php-format
 msgid "Every tool call made over MCP: who made it, which tool, the outcome, and the object it acted on. Tool arguments are never stored. The newest %d entries are kept."
 msgstr ""
 
-#: includes/Admin/views/logs.php:35
+#: includes/Admin/views/logs.php:36
 msgid "No tool calls recorded yet."
 msgstr ""
 
-#: includes/Admin/views/logs.php:40
-msgid "Time (UTC)"
-msgstr ""
-
-#: includes/Admin/views/logs.php:42
-msgid "Connection"
-msgstr ""
-
-#: includes/Admin/views/logs.php:43
-msgid "Tool"
-msgstr ""
-
-#: includes/Admin/views/logs.php:44
+#: includes/Admin/views/logs.php:45
 msgid "Outcome"
 msgstr ""
 
-#: includes/Admin/views/logs.php:45
+#: includes/Admin/views/logs.php:46
 msgid "Object"
 msgstr ""
 
-#. translators: %d: token id.
-#: includes/Admin/views/logs.php:65
-#, php-format
-msgid "Deleted token #%d"
-msgstr ""
-
-#: includes/Admin/views/logs.php:67
+#: includes/Admin/views/logs.php:69
 msgid "OAuth or Application Password"
 msgstr ""
 
-#: includes/Admin/views/logs.php:94
+#: includes/Admin/views/logs.php:90
+msgid "View or revert"
+msgstr ""
+
+#: includes/Admin/views/logs.php:103
 msgid "Clear logs"
+msgstr ""
+
+#: includes/Admin/views/logs.php:104
+msgid "This also clears the change history, so earlier changes can no longer be reverted."
 msgstr ""
 
 #. translators: %s: link to the General tab.
@@ -849,11 +1139,6 @@ msgstr ""
 msgid "Clients that discover this site register themselves automatically. Add one by hand only for an interface that asks you to paste a client ID and secret."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:160
-#: includes/Admin/views/oauth.php:213
-msgid "Name"
-msgstr ""
-
 #: includes/Admin/views/oauth.php:162
 #: includes/Admin/views/oauth.php:222
 msgid "Redirect URIs"
@@ -893,6 +1178,48 @@ msgstr ""
 
 #: includes/Admin/views/oauth.php:246
 msgid "Create client"
+msgstr ""
+
+#: includes/Admin/views/partials/change-detail.php:26
+msgid "All changes"
+msgstr ""
+
+#. translators: %d: change id.
+#: includes/Admin/views/partials/change-detail.php:30
+#, php-format
+msgid "Change #%d"
+msgstr ""
+
+#. translators: 1: tool name, 2: connection name, 3: user name, 4: date and time.
+#: includes/Admin/views/partials/change-detail.php:37
+#, php-format
+msgid "%1$s, called through %2$s as %3$s on %4$s UTC."
+msgstr ""
+
+#. translators: 1: date and time, 2: user name.
+#: includes/Admin/views/partials/change-detail.php:52
+#, php-format
+msgid "On %1$s UTC by %2$s."
+msgstr ""
+
+#: includes/Admin/views/partials/change-detail.php:60
+msgid "Something was edited after this change:"
+msgstr ""
+
+#: includes/Admin/views/partials/change-detail.php:68
+msgid "This change can no longer be reverted."
+msgstr ""
+
+#: includes/Admin/views/partials/change-detail.php:70
+msgid "Reverting overwrites those edits with the old values shown below."
+msgstr ""
+
+#: includes/Admin/views/partials/change-detail.php:93
+msgid "Deleted. Reverting brings it back with its old id."
+msgstr ""
+
+#: includes/Admin/views/partials/change-detail.php:95
+msgid "Its comments and revisions are not kept."
 msgstr ""
 
 #: includes/Admin/views/partials/tool-checkboxes.php:38
@@ -966,6 +1293,83 @@ msgstr ""
 
 #: includes/Auth/TokenManager.php:69
 msgid "Failed to create the token."
+msgstr ""
+
+#: includes/History/Reverter.php:86
+msgid "The file was deleted and can’t be brought back."
+msgstr ""
+
+#: includes/History/Reverter.php:87
+msgid "A deleted product attribute can’t be brought back."
+msgstr ""
+
+#: includes/History/Reverter.php:129
+msgid "Change not found, or you are not allowed to revert it."
+msgstr ""
+
+#: includes/History/Reverter.php:133
+msgid "This change was already reverted."
+msgstr ""
+
+#: includes/History/Reverter.php:144
+msgid "The old content holds markup that your user is not allowed to write. Ask an administrator to revert this change."
+msgstr ""
+
+#. translators: %s: list of objects with the reason.
+#: includes/History/Reverter.php:176
+#, php-format
+msgid "Some of this change could not be reverted. %s"
+msgstr ""
+
+#. translators: %s: object name.
+#: includes/History/Reverter.php:355
+#, php-format
+msgid "%s was deleted."
+msgstr ""
+
+#. translators: %s: object name.
+#: includes/History/Reverter.php:358
+#, php-format
+msgid "%s exists again."
+msgstr ""
+
+#. translators: 1: object name, 2: comma separated field names.
+#: includes/History/Reverter.php:361
+#, php-format
+msgid "%1$s was edited: %2$s."
+msgstr ""
+
+#: includes/History/Reverter.php:365
+msgid "Not reverted, because something changed since."
+msgstr ""
+
+#: includes/History/Snapshot.php:445
+msgid "WordPress refused the change."
+msgstr ""
+
+#. translators: %s: comma separated field names.
+#: includes/History/Snapshot.php:454
+#, php-format
+msgid "These fields did not take their old value: %s."
+msgstr ""
+
+#: includes/History/Snapshot.php:571
+#: includes/History/Snapshot.php:844
+msgid "The old id is in use by something else."
+msgstr ""
+
+#: includes/History/Snapshot.php:618
+msgid "This page is the front page or posts page now. Choose another one first."
+msgstr ""
+
+#: includes/History/Snapshot.php:817
+msgid "Its taxonomy no longer exists."
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/History/Snapshot.php:951
+#, php-format
+msgid "Comment on \"%s\""
 msgstr ""
 
 #. translators: %s: plugin name, for example "WooCommerce".
@@ -1182,8 +1586,12 @@ msgstr ""
 msgid "%s must be a decimal number like \"19.99\"."
 msgstr ""
 
-#: includes/Mcp/Server.php:226
+#: includes/Mcp/Server.php:242
 msgid "The tool failed with an internal error."
+msgstr ""
+
+#: includes/Mcp/Server.php:278
+msgid "This change was too large to record, so it can’t be reverted from Sokket."
 msgstr ""
 
 #: includes/OAuth/ClientRepository.php:55
@@ -1685,6 +2093,18 @@ msgstr ""
 msgid "Opened %1$d time(s) but closed %2$d time(s). Every block comment needs a matching closing comment unless it ends with \"/-->\"."
 msgstr ""
 
+#: includes/Tools/HistoryTools.php:154
+msgid "Give object_type and object_id together."
+msgstr ""
+
+#: includes/Tools/HistoryTools.php:166
+msgid "since is not a date that can be read."
+msgstr ""
+
+#: includes/Tools/HistoryTools.php:223
+msgid "minutes must be between 1 and 1440."
+msgstr ""
+
 #: includes/Tools/MediaTools.php:184
 msgid "Unknown MIME type filter."
 msgstr ""
@@ -1918,51 +2338,51 @@ msgstr ""
 msgid "This kind of content is not available through the general content tools."
 msgstr ""
 
-#: includes/Tools/Registry.php:199
+#: includes/Tools/Registry.php:200
 msgid "Site & diagnostics"
 msgstr ""
 
-#: includes/Tools/Registry.php:200
-msgid "Content"
-msgstr ""
-
-#: includes/Tools/Registry.php:201
+#: includes/Tools/Registry.php:202
 msgid "Media"
 msgstr ""
 
-#: includes/Tools/Registry.php:202
+#: includes/Tools/Registry.php:203
 msgid "Templates & parts"
 msgstr ""
 
-#: includes/Tools/Registry.php:203
+#: includes/Tools/Registry.php:204
 msgid "Patterns"
 msgstr ""
 
-#: includes/Tools/Registry.php:204
+#: includes/Tools/Registry.php:205
 msgid "Global styles & CSS"
 msgstr ""
 
-#: includes/Tools/Registry.php:205
+#: includes/Tools/Registry.php:206
 msgid "Blocks & validation"
 msgstr ""
 
-#: includes/Tools/Registry.php:206
+#: includes/Tools/Registry.php:207
 msgid "Navigation menus"
 msgstr ""
 
-#: includes/Tools/Registry.php:207
+#: includes/Tools/Registry.php:208
 msgid "Taxonomies & terms"
 msgstr ""
 
-#: includes/Tools/Registry.php:208
+#: includes/Tools/Registry.php:209
 msgid "Comments"
 msgstr ""
 
-#: includes/Tools/Registry.php:209
+#: includes/Tools/Registry.php:210
 msgid "SEO"
 msgstr ""
 
-#: includes/Tools/Registry.php:244
+#: includes/Tools/Registry.php:211
+msgid "Change history"
+msgstr ""
+
+#: includes/Tools/Registry.php:246
 msgid "Other"
 msgstr ""
 
@@ -1997,64 +2417,64 @@ msgid "Group must be one of: %s."
 msgstr ""
 
 #. translators: %s: comma separated list of writable option names.
-#: includes/Tools/SettingsTools.php:333
+#: includes/Tools/SettingsTools.php:334
 #, php-format
 msgid "Provide at least one writable setting. These can be written: %s."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:431
+#: includes/Tools/SettingsTools.php:432
 msgid "show_on_front must be \"posts\" or \"page\"."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:444
+#: includes/Tools/SettingsTools.php:445
 msgid "posts_per_page must be between 1 and 1000."
 msgstr ""
 
 #. translators: %s: the option name.
-#: includes/Tools/SettingsTools.php:458
+#: includes/Tools/SettingsTools.php:459
 #, php-format
 msgid "%s cannot be empty."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:470
+#: includes/Tools/SettingsTools.php:471
 msgid "start_of_week must be 0 (Sunday) through 6 (Saturday)."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:479
+#: includes/Tools/SettingsTools.php:480
 msgid "timezone_string cannot be empty."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:492
+#: includes/Tools/SettingsTools.php:493
 msgid "Use a timezone identifier such as \"Europe/London\", not a UTC offset. An identifier follows daylight saving; an offset does not."
 msgstr ""
 
 #. translators: %s: the value given.
-#: includes/Tools/SettingsTools.php:501
+#: includes/Tools/SettingsTools.php:502
 #, php-format
 msgid "\"%s\" is not a timezone identifier PHP knows about."
 msgstr ""
 
 #. translators: 1: option name, 2: page id.
-#: includes/Tools/SettingsTools.php:538
+#: includes/Tools/SettingsTools.php:539
 #, php-format
 msgid "%1$s must be the id of a page, and %2$d is not one."
 msgstr ""
 
 #. translators: 1: option name, 2: page id, 3: current status.
-#: includes/Tools/SettingsTools.php:554
+#: includes/Tools/SettingsTools.php:555
 #, php-format
 msgid "%1$s points at page %2$d, which is %3$s rather than published. Visitors would see nothing."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:580
+#: includes/Tools/SettingsTools.php:581
 msgid "The front page and the posts page cannot be the same page. WordPress would show the posts listing for both."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:599
+#: includes/Tools/SettingsTools.php:600
 msgid "page_on_front was set, but show_on_front is \"posts\", so the front page still lists posts. Set show_on_front to \"page\" for it to take effect."
 msgstr ""
 
-#: includes/Tools/SettingsTools.php:606
+#: includes/Tools/SettingsTools.php:607
 msgid "show_on_front is \"page\" but no page_on_front is set, so WordPress falls back to listing posts."
 msgstr ""
 

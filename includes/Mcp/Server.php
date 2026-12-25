@@ -9,6 +9,9 @@ namespace SOKKET\Mcp;
 
 use SOKKET\Audit\AuditLog;
 use SOKKET\Auth\PermissionGuard;
+use SOKKET\History\ChangeStore;
+use SOKKET\History\Recorder;
+use SOKKET\History\Reverter;
 use SOKKET\Rest\JsonRpc;
 use SOKKET\Tools\Registry;
 
@@ -50,6 +53,13 @@ class Server {
 	private $audit;
 
 	/**
+	 * Change history.
+	 *
+	 * @var ChangeStore
+	 */
+	private $changes;
+
+	/**
 	 * Protocol version negotiated by the last initialize call.
 	 *
 	 * @var string
@@ -62,11 +72,13 @@ class Server {
 	 * @param Registry        $registry Tool registry.
 	 * @param PermissionGuard $guard    Permission guard.
 	 * @param AuditLog        $audit    Audit log.
+	 * @param ChangeStore     $changes  Change history.
 	 */
-	public function __construct( Registry $registry, PermissionGuard $guard, AuditLog $audit ) {
+	public function __construct( Registry $registry, PermissionGuard $guard, AuditLog $audit, ChangeStore $changes ) {
 		$this->registry = $registry;
 		$this->guard    = $guard;
 		$this->audit    = $audit;
+		$this->changes  = $changes;
 	}
 
 	/**
@@ -220,14 +232,23 @@ class Server {
 			return JsonRpc::error( $id, JsonRpc::FORBIDDEN, $allowed->get_error_message() );
 		}
 
+		$is_write = ! empty( $tool['is_write'] );
+		Reverter::take_reverted();
+		Recorder::start( $context, $is_write );
+
 		try {
 			$result = call_user_func( $tool['callback'], $args );
 		} catch ( \Throwable $e ) {
 			$result = new \WP_Error( 'sokket_tool_exception', __( 'The tool failed with an internal error.', 'sokket-site-connector-for-mcp' ) );
 		}
 
+		$objects = $this->finish_recording();
+
 		if ( is_wp_error( $result ) ) {
-			$this->audit->record( $context, $name, 'error' );
+			$audit_id = $this->audit->record( $context, $name, 'error' );
+
+			// A call can fail halfway. What it did change can still be reverted.
+			$this->changes->add( $context, $name, $tool['capability'], $audit_id, (array) $objects, Reverter::take_reverted() );
 
 			return JsonRpc::success(
 				$id,
@@ -248,7 +269,14 @@ class Server {
 		// are still never stored.
 		$object_id = isset( $result['id'] ) && is_numeric( $result['id'] ) ? (int) $result['id'] : 0;
 
-		$this->audit->record( $context, $name, 'success', $object_id );
+		$audit_id  = $this->audit->record( $context, $name, 'success', $object_id );
+		$change_id = $this->changes->add( $context, $name, $tool['capability'], $audit_id, (array) $objects, Reverter::take_reverted() );
+
+		if ( $change_id && is_array( $result ) ) {
+			$result['change_id'] = $change_id;
+		} elseif ( $is_write && is_array( $result ) && array() !== $objects && ChangeStore::max_rows() ) {
+			$result['change_note'] = __( 'This change was too large to record, so it can’t be reverted from Sokket.', 'sokket-site-connector-for-mcp' );
+		}
 
 		// A tool may attach images (a template preview, a rendered image) so the
 		// agent can see what it made. They travel beside the JSON, not inside it.
@@ -275,6 +303,23 @@ class Server {
 			)
 		);
 	}
+
+	/**
+	 * Stop recording the running call.
+	 *
+	 * A problem here must never turn a finished write into an error.
+	 *
+	 * @since 1.7.0
+	 * @return array[]|null Changed objects, null when they could not be recorded.
+	 */
+	private function finish_recording() {
+		try {
+			return Recorder::finish();
+		} catch ( \Throwable $e ) {
+			return null;
+		}
+	}
+
 	/**
 	 * Image content blocks a tool returned under `_content`.
 	 *

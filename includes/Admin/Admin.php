@@ -9,6 +9,8 @@ namespace SOKKET\Admin;
 
 use SOKKET\Audit\AuditLog;
 use SOKKET\Auth\TokenManager;
+use SOKKET\History\ChangeStore;
+use SOKKET\History\Reverter;
 use SOKKET\Integrations\Manager;
 use SOKKET\OAuth\ClientRepository;
 use SOKKET\OAuth\Discovery;
@@ -93,6 +95,13 @@ class Admin {
 	private $oauth_tokens;
 
 	/**
+	 * Change history.
+	 *
+	 * @var ChangeStore
+	 */
+	private $changes;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param TokenManager     $tokens        Token manager.
@@ -100,13 +109,15 @@ class Admin {
 	 * @param AuditLog         $audit         Audit log.
 	 * @param ClientRepository $oauth_clients OAuth client repository.
 	 * @param TokenRepository  $oauth_tokens  OAuth token repository.
+	 * @param ChangeStore      $changes       Change history.
 	 */
-	public function __construct( TokenManager $tokens, Registry $registry, AuditLog $audit, ClientRepository $oauth_clients, TokenRepository $oauth_tokens ) {
+	public function __construct( TokenManager $tokens, Registry $registry, AuditLog $audit, ClientRepository $oauth_clients, TokenRepository $oauth_tokens, ChangeStore $changes ) {
 		$this->tokens        = $tokens;
 		$this->registry      = $registry;
 		$this->audit         = $audit;
 		$this->oauth_clients = $oauth_clients;
 		$this->oauth_tokens  = $oauth_tokens;
+		$this->changes       = $changes;
 	}
 
 	/**
@@ -129,6 +140,8 @@ class Admin {
 		add_action( 'admin_post_sokket_revoke_token', array( $this, 'handle_revoke_token' ) );
 		add_action( 'admin_post_sokket_delete_token', array( $this, 'handle_delete_token' ) );
 		add_action( 'admin_post_sokket_clear_audit', array( $this, 'handle_clear_audit' ) );
+		add_action( 'admin_post_sokket_revert_change', array( $this, 'handle_revert_change' ) );
+		add_action( 'admin_post_sokket_revert_recent', array( $this, 'handle_revert_recent' ) );
 		add_action( 'admin_post_sokket_create_oauth_client', array( $this, 'handle_create_oauth_client' ) );
 		add_action( 'admin_post_sokket_delete_oauth_client', array( $this, 'handle_delete_oauth_client' ) );
 		add_action( 'admin_post_sokket_revoke_oauth_grant', array( $this, 'handle_revoke_oauth_grant' ) );
@@ -321,7 +334,8 @@ class Admin {
 				'clients' => __( 'Connect your AI client', 'sokket-site-connector-for-mcp' ),
 			),
 			self::LOGS_SLUG        => array(
-				'logs' => __( 'Logs', 'sokket-site-connector-for-mcp' ),
+				'logs'    => __( 'Activity', 'sokket-site-connector-for-mcp' ),
+				'changes' => __( 'Changes', 'sokket-site-connector-for-mcp' ),
 			),
 		);
 	}
@@ -526,6 +540,31 @@ class Admin {
 			delete_transient( 'sokket_new_client_' . get_current_user_id() );
 		}
 
+		$change_ids = array();
+		$change     = null;
+
+		if ( self::LOGS_SLUG === $page_slug ) {
+			$change_ids        = 'logs' === $current_tab ? $this->changes->for_audit( wp_list_pluck( $audit_rows, 'id' ) ) : array();
+			$connection_labels = ChangeView::connection_labels( $token_rows, $oauth_clients, $this->changes->connections() );
+			$change_per_page   = 20;
+
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only filters.
+			$change_page       = isset( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1;
+			$change_connection = isset( $_GET['connection'] ) ? sanitize_text_field( wp_unslash( $_GET['connection'] ) ) : '';
+			$change            = isset( $_GET['change'] ) ? $this->changes->get( absint( wp_unslash( $_GET['change'] ) ) ) : null;
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+			$change_connection = isset( $connection_labels[ $change_connection ] ) ? $change_connection : '';
+			$change_filter     = array( 'connection' => $change_connection );
+			$change_total      = 'changes' === $current_tab ? $this->changes->count( $change_filter ) : 0;
+			$change_rows       = $change_total ? $this->changes->query(
+				$change_filter + array(
+					'limit'  => $change_per_page,
+					'offset' => ( $change_page - 1 ) * $change_per_page,
+				)
+			) : array();
+		}
+
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of which token's permissions form to show.
 		$edit_token_id = isset( $_GET['edit_token'] ) ? absint( wp_unslash( $_GET['edit_token'] ) ) : 0;
 		if ( $edit_token_id > 0 ) {
@@ -680,8 +719,92 @@ class Admin {
 		$this->verify_request( 'sokket_clear_audit' );
 
 		$this->audit->clear();
+		$this->changes->clear();
 
 		$this->redirect( 'logs', 'audit_cleared' );
+	}
+
+	/**
+	 * Revert one change.
+	 *
+	 * @since 1.7.0
+	 * @return void
+	 */
+	public function handle_revert_change() {
+		$id = $this->post_int( 'sokket_change' );
+		$this->verify_request( 'sokket_revert_change_' . $id );
+
+		$reverter = new Reverter( $this->changes );
+		$force    = $this->post_flag( 'sokket_force' );
+		$result   = $reverter->run_as_admin(
+			$this->audit,
+			'revert_change',
+			static function () use ( $reverter, $id, $force ) {
+				return $reverter->revert( $id, $force );
+			}
+		);
+
+		if ( is_wp_error( $result ) ) {
+			$this->hold_message( $result->get_error_message(), 'error' );
+		}
+
+		$this->redirect( 'changes', is_wp_error( $result ) ? 'held' : 'change_reverted', array( 'change' => $id ) );
+	}
+
+	/**
+	 * Revert everything one connection did in a period.
+	 *
+	 * @since 1.7.0
+	 * @return void
+	 */
+	public function handle_revert_recent() {
+		$this->verify_request( 'sokket_revert_recent' );
+
+		$connection = $this->post_text( 'sokket_connection' );
+		$minutes    = min( 10080, $this->post_int( 'sokket_minutes' ) );
+		$reverter   = new Reverter( $this->changes );
+		$report     = $reverter->run_as_admin(
+			$this->audit,
+			'revert_recent_changes',
+			static function () use ( $reverter, $connection, $minutes ) {
+				return $reverter->revert_recent( $connection, $minutes );
+			}
+		);
+
+		$count   = count( $report['reverted'] );
+		$message = $count
+			/* translators: %d: number of changes. */
+			? sprintf( _n( '%d change reverted.', '%d changes reverted.', $count, 'sokket-site-connector-for-mcp' ), $count )
+			: __( 'Nothing was reverted.', 'sokket-site-connector-for-mcp' );
+
+		foreach ( $report['refused'] as $refused ) {
+			$message .= "\n" . sprintf(
+				/* translators: 1: change id, 2: reason. */
+				__( 'Change #%1$d was skipped. %2$s', 'sokket-site-connector-for-mcp' ),
+				$refused['id'],
+				$refused['reason']
+			);
+		}
+
+		if ( $report['more'] ) {
+			$message .= "\n" . __( 'There are more changes in this period. Run it again to continue.', 'sokket-site-connector-for-mcp' );
+		}
+
+		$this->hold_message( $message, $report['refused'] ? 'warning' : 'success' );
+		$this->redirect( 'changes', 'held', array( 'connection' => rawurlencode( $connection ) ) );
+	}
+
+	/**
+	 * Keep a message for the next page load.
+	 *
+	 * @since 1.7.0
+	 *
+	 * @param string $message Message.
+	 * @param string $type    Notice type.
+	 * @return void
+	 */
+	private function hold_message( $message, $type ) {
+		set_transient( 'sokket_message_' . get_current_user_id(), array( $message, $type ), 2 * MINUTE_IN_SECONDS );
 	}
 
 	/**
@@ -693,6 +816,14 @@ class Admin {
 	 * @return array|null Array with message and type, or null.
 	 */
 	public static function notice_message( $notice ) {
+		if ( 'held' === $notice ) {
+			$key  = 'sokket_message_' . get_current_user_id();
+			$held = get_transient( $key );
+			delete_transient( $key );
+
+			return is_array( $held ) ? $held : null;
+		}
+
 		$notices = array(
 			'settings_saved'       => array( __( 'Settings saved.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'integrations_saved'   => array( __( 'Integrations saved. Existing bearer tokens get new tools only when you tick them on Settings → Access.', 'sokket-site-connector-for-mcp' ), 'success' ),
@@ -703,7 +834,8 @@ class Admin {
 			'token_invalid'        => array( __( 'A label and a user are required to create a token.', 'sokket-site-connector-for-mcp' ), 'error' ),
 			'token_failed'         => array( __( 'The token could not be created.', 'sokket-site-connector-for-mcp' ), 'error' ),
 			'token_missing'        => array( __( 'That token no longer exists.', 'sokket-site-connector-for-mcp' ), 'error' ),
-			'audit_cleared'        => array( __( 'Logs cleared.', 'sokket-site-connector-for-mcp' ), 'success' ),
+			'audit_cleared'        => array( __( 'Logs and change history cleared.', 'sokket-site-connector-for-mcp' ), 'success' ),
+			'change_reverted'      => array( __( 'Change reverted.', 'sokket-site-connector-for-mcp' ), 'success' ),
 
 			'oauth_client_created' => array( __( 'OAuth client created.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'oauth_client_deleted' => array( __( 'OAuth client deleted, along with every connection it held.', 'sokket-site-connector-for-mcp' ), 'success' ),
@@ -810,12 +942,13 @@ class Admin {
 	 *
 	 * @param string $tab    Target tab.
 	 * @param string $notice Notice key.
+	 * @param array  $args   Optional. Further query arguments.
 	 * @return void
 	 */
-	private function redirect( $tab, $notice ) {
+	private function redirect( $tab, $notice, array $args = array() ) {
 		wp_safe_redirect(
 			add_query_arg(
-				array(
+				$args + array(
 					'page'   => self::page_for_tab( $tab ),
 					'tab'    => $tab,
 					'notice' => $notice,

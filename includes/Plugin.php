@@ -70,7 +70,8 @@ final class Plugin {
 		$guard         = new Auth\PermissionGuard();
 		$registry      = new Tools\Registry();
 		$audit_log     = new Audit\AuditLog();
-		$server        = new Mcp\Server( $registry, $guard, $audit_log );
+		$changes       = new History\ChangeStore();
+		$server        = new Mcp\Server( $registry, $guard, $audit_log, $changes );
 		$controller    = new Rest\Controller( $server, $authenticator );
 
 		add_action( 'rest_api_init', array( $controller, 'register_routes' ) );
@@ -86,12 +87,13 @@ final class Plugin {
 		$consent->register();
 
 		add_action( 'sokket_oauth_cleanup', array( $oauth_tokens, 'cleanup' ) );
+		add_action( 'sokket_oauth_cleanup', array( $changes, 'prune' ) );
 		if ( ! wp_next_scheduled( 'sokket_oauth_cleanup' ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'sokket_oauth_cleanup' );
 		}
 
 		if ( is_admin() ) {
-			$admin = new Admin\Admin( $token_manager, $registry, $audit_log, $oauth_clients, $oauth_tokens );
+			$admin = new Admin\Admin( $token_manager, $registry, $audit_log, $oauth_clients, $oauth_tokens, $changes );
 			$admin->init();
 
 			$notices = new Admin\Notices();

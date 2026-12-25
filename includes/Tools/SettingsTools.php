@@ -279,9 +279,10 @@ final class SettingsTools {
 	 * for everybody.
 	 *
 	 * @since 1.4.0
+	 * @since 1.7.0 Public, so that the change history covers the same options.
 	 * @return string[]
 	 */
-	private static function write_allowlist() {
+	public static function write_allowlist() {
 		$allowlist = array(
 			'blogname',
 			'blogdescription',

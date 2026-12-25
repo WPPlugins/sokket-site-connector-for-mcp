@@ -43,6 +43,18 @@ final class Installer {
 	}
 
 	/**
+	 * Change history table name (with prefix).
+	 *
+	 * @since 1.7.0
+	 * @return string
+	 */
+	public static function changes_table() {
+		global $wpdb;
+
+		return $wpdb->prefix . 'sokket_changes';
+	}
+
+	/**
 	 * Activation callback: create tables and defaults.
 	 *
 	 * @since 1.0.0
@@ -111,6 +123,7 @@ final class Installer {
 		$charset_collate    = $wpdb->get_charset_collate();
 		$tokens_table       = self::tokens_table();
 		$audit_table        = self::audit_table();
+		$changes_table      = self::changes_table();
 		$clients_table      = OAuth\ClientRepository::table();
 		$codes_table        = OAuth\TokenRepository::codes_table();
 		$oauth_tokens_table = OAuth\TokenRepository::tokens_table();
@@ -141,6 +154,23 @@ final class Installer {
 			created_at datetime NOT NULL,
 			PRIMARY KEY  (id),
 			KEY token_id (token_id),
+			KEY created_at (created_at)
+		) {$charset_collate};
+		CREATE TABLE {$changes_table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			audit_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			connection varchar(100) NOT NULL DEFAULT '',
+			user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			tool_name varchar(190) NOT NULL,
+			object_keys longtext NULL,
+			is_revert tinyint(1) NOT NULL DEFAULT 0,
+			data longtext NULL,
+			created_at datetime NOT NULL,
+			reverted_at datetime NULL DEFAULT NULL,
+			reverted_by bigint(20) unsigned NOT NULL DEFAULT 0,
+			PRIMARY KEY  (id),
+			KEY audit_id (audit_id),
+			KEY connection (connection),
 			KEY created_at (created_at)
 		) {$charset_collate};
 		CREATE TABLE {$clients_table} (

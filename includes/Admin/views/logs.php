@@ -6,6 +6,7 @@
  *
  * @var array[] $audit_rows Recent audit entries, newest first.
  * @var array[] $token_rows Token table rows, for labelling the connection.
+ * @var array   $change_ids Activity log id => change id.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,7 +21,7 @@ foreach ( $token_rows as $sokket_token_row ) {
 $sokket_max_rows = max( 10, (int) apply_filters( 'sokket_audit_max_rows', 500 ) );
 ?>
 <div class="sokket-section">
-	<h2><?php esc_html_e( 'Logs', 'sokket-site-connector-for-mcp' ); ?></h2>
+	<h2><?php esc_html_e( 'Activity', 'sokket-site-connector-for-mcp' ); ?></h2>
 	<p class="description">
 		<?php
 		printf(
@@ -43,6 +44,7 @@ $sokket_max_rows = max( 10, (int) apply_filters( 'sokket_audit_max_rows', 500 ) 
 					<th><?php esc_html_e( 'Tool', 'sokket-site-connector-for-mcp' ); ?></th>
 					<th><?php esc_html_e( 'Outcome', 'sokket-site-connector-for-mcp' ); ?></th>
 					<th><?php esc_html_e( 'Object', 'sokket-site-connector-for-mcp' ); ?></th>
+					<th><?php esc_html_e( 'Changes', 'sokket-site-connector-for-mcp' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -83,6 +85,13 @@ $sokket_max_rows = max( 10, (int) apply_filters( 'sokket_audit_max_rows', 500 ) 
 								—
 							<?php endif; ?>
 						</td>
+						<td>
+							<?php if ( isset( $change_ids[ (int) $sokket_row['id'] ] ) ) : ?>
+								<a href="<?php echo esc_url( \SOKKET\Admin\ChangeView::url( $change_ids[ (int) $sokket_row['id'] ] ) ); ?>"><?php esc_html_e( 'View or revert', 'sokket-site-connector-for-mcp' ); ?></a>
+							<?php else : ?>
+								—
+							<?php endif; ?>
+						</td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -92,6 +101,7 @@ $sokket_max_rows = max( 10, (int) apply_filters( 'sokket_audit_max_rows', 500 ) 
 			<?php wp_nonce_field( 'sokket_clear_audit' ); ?>
 			<input type="hidden" name="action" value="sokket_clear_audit" />
 			<?php submit_button( __( 'Clear logs', 'sokket-site-connector-for-mcp' ), 'delete', 'submit', false ); ?>
+			<span class="description"><?php esc_html_e( 'This also clears the change history, so earlier changes can no longer be reverted.', 'sokket-site-connector-for-mcp' ); ?></span>
 		</form>
 	<?php endif; ?>
 </div>

@@ -32,7 +32,7 @@ class AuditLog {
 	 * @param int    $object_id Optional. Post, attachment, term, or comment id
 	 *                          the call acted on, so an upload or a moderation
 	 *                          action can be traced without logging arguments.
-	 * @return void
+	 * @return int Row id.
 	 */
 	public function record( array $context, $tool_name, $outcome, $object_id = 0 ) {
 		global $wpdb;
@@ -51,7 +51,10 @@ class AuditLog {
 			array( '%d', '%d', '%s', '%s', '%d', '%s' )
 		);
 
+		$id = (int) $wpdb->insert_id;
 		$this->prune();
+
+		return $id;
 	}
 
 	/**
@@ -66,7 +69,7 @@ class AuditLog {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom audit table; admin listing.
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT token_id, user_id, tool_name, outcome, object_id, created_at FROM %i ORDER BY id DESC LIMIT %d', Installer::audit_table(), absint( $limit ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, token_id, user_id, tool_name, outcome, object_id, created_at FROM %i ORDER BY id DESC LIMIT %d', Installer::audit_table(), absint( $limit ) ), ARRAY_A );
 
 		return is_array( $rows ) ? $rows : array();
 	}

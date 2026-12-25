@@ -79,7 +79,8 @@ class Registry {
 			NavigationTools::definitions(),
 			TemplateTools::definitions(),
 			PatternTools::definitions(),
-			CustomCssTools::definitions()
+			CustomCssTools::definitions(),
+			HistoryTools::definitions()
 		);
 
 		$integration = Manager::definitions();
@@ -207,6 +208,7 @@ class Registry {
 			'taxonomy'   => __( 'Taxonomies & terms', 'sokket-site-connector-for-mcp' ),
 			'comments'   => __( 'Comments', 'sokket-site-connector-for-mcp' ),
 			'seo'        => __( 'SEO', 'sokket-site-connector-for-mcp' ),
+			'history'    => __( 'Change history', 'sokket-site-connector-for-mcp' ),
 		);
 
 		// Integration groups sit between the built-in ones and add-on groups.

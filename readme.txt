@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,13 +81,14 @@ Sokket is built on the assumption that you should never have to simply trust the
 * Tools that return **personal data** — WooCommerce orders today, customers and form entries as they arrive — carry a *personal data* badge, are never pre-ticked, and are unavailable to OAuth connections and Application Passwords unless you allow it.
 * The general content tools **cannot reach private data stores** such as WooCommerce orders, coupons and webhooks. Products are written only through the WooCommerce tools, so prices, stock and shop filters stay correct.
 * A capped **audit log** of every tool call on its own **Logs** page: user, connection, tool, outcome, and the object it acted on. Tool arguments are never stored.
+* **Change history with undo.** Every change an agent makes to content, design, products or site settings is recorded with its old and new value. Revert one change, or everything a connection did in the last hour.
 * **Instant revocation** of any token or OAuth connection.
-* Deliberately **no filesystem-write, database-query, or command-execution tools — and none are planned, in the free plugin or any add-on.** More tools is not the goal; tools you can trust are. The template and global styles tools are no exception: they write database rows, exactly as the Site Editor does, and **never modify a theme's files**. Every design change they make is revertible from the plugin, from the Site Editor, or by switching theme.
-* Content written through the tools is **filtered the way WordPress filters it** — callers who can already post unfiltered HTML are not filtered, matching core's behaviour for those same users in the block editor, and everyone else is filtered block by block so the filtering cannot corrupt valid block markup.
+* Deliberately **no filesystem-write, database-query, or command-execution tools — and none are planned, in the free plugin or any add-on.** More tools is not the goal; tools you can trust are. The design tools write database rows, exactly as the Site Editor does, and **never modify a theme's files**.
+* Content written through the tools is **filtered the way WordPress filters it** — users who may post unfiltered HTML are not filtered, as in the block editor, and everyone else is filtered block by block, so valid block markup stays intact.
 
 = Included tools =
 
-46 tools, grouped by area, each individually switchable per connection — plus integration tools for Image Generator, WooCommerce and SEO plugins when they are active (see Integrations below).
+49 tools, grouped by area, each individually switchable per connection — plus integration tools for Image Generator, WooCommerce and SEO plugins when they are active (see Integrations below).
 
 **Site & diagnostics**
 
@@ -164,6 +165,12 @@ Sokket is built on the assumption that you should never have to simply trust the
 * `get_seo_meta` — read the meta description and focus keyword for a post or page
 * `update_seo_meta` — write them back through the active SEO plugin's own post meta (off by default, per token)
 
+**Change history**
+
+* `list_changes` — what earlier tool calls changed: the tool, the objects and the fields
+* `revert_change` — undo one change, unless it was edited since (off by default, per token)
+* `revert_recent_changes` — undo what this connection did recently (off by default, per token)
+
 = Integrations =
 
 Extra tools that appear automatically while their plugin is active — on by default, each switchable in Settings → General → Integrations. During every integration call, any outbound request is blocked, so the no-external-calls promise holds for code Sokket runs in other plugins too.
@@ -180,12 +187,12 @@ Plugins can publish their own agent tools through the WordPress Abilities API. W
 * **Developers and agencies** debugging and maintaining sites with an AI coding assistant instead of a support ticket queue.
 * **Site owners** who want an AI assistant that can actually see the site it's advising them about.
 * **Content teams** letting an agent draft, update, illustrate, and categorise posts under editorial control.
-* **Store owners** letting an agent maintain the WooCommerce catalog — products, variations, galleries and stock — without opening the product screen.
-* **Anyone** who wants AI help with WordPress without shipping their content to another SaaS platform.
+* **Store owners** letting an agent maintain the WooCommerce catalog: products, variations, galleries and stock.
+* **Anyone** who wants AI help without shipping content to another SaaS platform.
 
 = Built for developers =
 
-Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the whole permission model, the audit log, and the transport for free, and shows up in the admin allowlist automatically. Filters are also provided for rate limits, upload restrictions, audit retention, the settings read and write allowlists, private post types, bridged abilities, OAuth authorization rights, and the tool group headings in the allowlist. Plugins that publish WordPress abilities for MCP are picked up automatically, with no Sokket-specific code.
+Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the whole permission model, the audit log, and the transport for free, and shows up in the admin allowlist automatically. Filters are also provided for rate limits, upload restrictions, audit and change history retention, the settings read and write allowlists, private post types, bridged abilities, OAuth authorization rights, and the tool group headings in the allowlist. Plugins that publish WordPress abilities for MCP are picked up automatically, with no Sokket-specific code.
 
 Full documentation: [beautifulplugins.com/docs/sokket-site-connector-for-mcp/](https://beautifulplugins.com/docs/sokket-site-connector-for-mcp/)
 
@@ -271,7 +278,7 @@ Settings are the same story. `update_site_settings` writes a fixed list of optio
 
 On a block theme, yes — and yes. An agent with the template and style tools enabled can edit templates and template parts, change the palette, typography and spacing, and style individual blocks.
 
-Every one of those changes is reversible, and reversible in more than one way. `revert_block_template` discards a template customisation so the theme file takes over again, and `reset_global_styles` throws away the style changes. The Site Editor's own "Reset" and "Clear customizations" work on them too, because they are ordinary WordPress customisation records, not something the plugin invents. And since the theme's files are never modified, switching to another theme and back gives you the theme as it shipped.
+Every one of those changes is reversible, and reversible in more than one way. The Changes tab on the Logs page shows each one with a Revert button. `revert_block_template` discards a template customisation so the theme file takes over again, and `reset_global_styles` throws away the style changes. The Site Editor's own "Reset" and "Clear customizations" work on them too, because they are ordinary WordPress customisation records, not something the plugin invents. And since the theme's files are never modified, switching to another theme and back gives you the theme as it shipped.
 
 These tools are off by default like every other write tool. If you would rather an agent never touched the design, simply leave them unticked.
 
@@ -299,6 +306,16 @@ It sees whatever the WordPress user it is bound to can see through the tools you
 
 The time, the user, the tool, the outcome, and the id of the post, attachment, term, or comment the call acted on. Tool arguments are never stored, so the log tells you what happened without becoming a second copy of your content.
 
+= Can I undo what an agent did? =
+
+Yes. Open Sokket → Logs → Changes. Each entry shows what changed, before and after, with a **Revert** button. To undo a whole session, choose the connection and revert everything it did in the last hour, day or week. The agent can do it too, if you allow the `revert_change` tool: "undo what you just did to the homepage".
+
+The history covers posts, pages, media, terms, comments, templates, styles, patterns, menus, custom CSS, products and the site settings an agent can change. It does not cover orders, coupons, customers, store configuration or SEO plugin settings, and a deleted file can't be brought back.
+
+= What does the change history store? =
+
+The old and new value of the fields a tool call changed, in your own database. For comments only the status is kept, and personal data such as orders is never recorded. The newest 1,000 changes are kept, for up to 90 days; both limits are filterable. **Clear logs** empties it, and deleting the plugin removes the table.
+
 = Can I add my own tools? =
 
 Yes. Register them through the `sokket_register_tools` filter and they appear in the admin allowlist automatically, passing exactly the same permission gates as the built-in tools. See the developer documentation.
@@ -313,7 +330,7 @@ No. The MCP endpoint is a REST route (`/wp-json/sokket/v1/mcp`), so the REST API
 
 = What happens if I delete the plugin? =
 
-The plugin cleans up after itself: the token, audit log, and OAuth tables are dropped, the options are deleted, and the plugin's transients are cleared. Every credential stops working immediately.
+The plugin cleans up after itself: the token, audit log, change history, and OAuth tables are dropped, the options are deleted, and the plugin's transients are cleared. Every credential stops working immediately.
 
 What it does not remove is your site's own content — including anything an agent created or changed through it. Posts, pages, media, terms, template customisations, and global styles all stay exactly as they are, because they are WordPress records that belong to your site, not to Sokket. Your site keeps looking and working the way it did the moment before you deleted the plugin.
 
@@ -326,6 +343,14 @@ What it does not remove is your site's own content — including anything an age
 5. Connections → Connect your AI client — ready-made setup commands and configs for Claude, ChatGPT, Cursor, VS Code, and Windsurf.
 
 == Changelog ==
+
+= 1.7.0 =
+* New: change history. Every change an agent makes is recorded with its old and new value, on the new Changes tab of the Logs page.
+* New: revert any change with one click, or everything a connection did in the last hour, day or week. If somebody edited the same fields since, Sokket shows them and asks first. A revert can be reverted too.
+* New: `list_changes`, `revert_change` and `revert_recent_changes` tools, so an agent can undo its own work. The two revert tools are off by default, per token.
+* New: write tools return a `change_id` when their change was recorded.
+* New: `sokket_change_history_max_rows` and `sokket_change_history_max_days` filters. Changes are kept for 90 days, up to 1,000 of them.
+* Changed: Clear logs also clears the change history.
 
 = 1.6.2 =
 * New: Christmas & New Year Sale notice: 60% OFF every BeautifulPlugins Pro plugin with code XMAS60, until January 3, 2027. Only administrators see it, only on the Plugins screen and Sokket's own pages, and it can be snoozed or dismissed.
@@ -403,6 +428,9 @@ What it does not remove is your site's own content — including anything an age
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+See what an agent changed and undo it with one click. Old and new values of changed fields are now stored in your database for up to 90 days.
 
 = 1.6.2 =
 Fixes a critical error when saving Settings → General → Integrations.

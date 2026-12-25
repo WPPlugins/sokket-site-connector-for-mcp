@@ -13,6 +13,7 @@ global $wpdb;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- One-off removal of this plugin's own tables and options on uninstall; table names are plugin-controlled.
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_tokens" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_audit_log" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_changes" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_oauth_clients" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_oauth_codes" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_oauth_tokens" );

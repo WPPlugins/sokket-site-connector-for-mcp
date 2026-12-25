@@ -30,7 +30,7 @@ $sokket_notice = \SOKKET\Admin\Admin::notice_message( $notice );
 
 	<?php if ( null !== $sokket_notice ) : ?>
 		<div class="notice notice-<?php echo esc_attr( $sokket_notice[1] ); ?> is-dismissible">
-			<p><?php echo esc_html( $sokket_notice[0] ); ?></p>
+			<p><?php echo nl2br( esc_html( $sokket_notice[0] ) ); ?></p>
 		</div>
 	<?php endif; ?>
 
