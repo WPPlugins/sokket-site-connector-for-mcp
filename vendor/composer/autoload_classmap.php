@@ -26,6 +26,7 @@ return array(
     'SOKKET\\Integrations\\Manager' => $baseDir . '/includes/Integrations/Manager.php',
     'SOKKET\\Integrations\\NoOutbound' => $baseDir . '/includes/Integrations/NoOutbound.php',
     'SOKKET\\Integrations\\Seo' => $baseDir . '/includes/Integrations/Seo.php',
+    'SOKKET\\Integrations\\StoreReports' => $baseDir . '/includes/Integrations/StoreReports.php',
     'SOKKET\\Integrations\\WooCommerce' => $baseDir . '/includes/Integrations/WooCommerce.php',
     'SOKKET\\Mcp\\Server' => $baseDir . '/includes/Mcp/Server.php',
     'SOKKET\\Mcp\\Session' => $baseDir . '/includes/Mcp/Session.php',

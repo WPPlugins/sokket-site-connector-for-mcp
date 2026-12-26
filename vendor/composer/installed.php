@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'beautifulplugins/sokket-site-connector-for-mcp',
-        'pretty_version' => 'v1.7.0',
-        'version' => '1.7.0.0',
-        'reference' => '5f08ea1bdcbcf4538e210169caec37aa54647aa3',
+        'pretty_version' => 'v1.8.0',
+        'version' => '1.8.0.0',
+        'reference' => 'a11d1d745811d24f93ecf63e86d011dad100f959',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'beautifulplugins/sokket-site-connector-for-mcp' => array(
-            'pretty_version' => 'v1.7.0',
-            'version' => '1.7.0.0',
-            'reference' => '5f08ea1bdcbcf4538e210169caec37aa54647aa3',
+            'pretty_version' => 'v1.8.0',
+            'version' => '1.8.0.0',
+            'reference' => 'a11d1d745811d24f93ecf63e86d011dad100f959',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

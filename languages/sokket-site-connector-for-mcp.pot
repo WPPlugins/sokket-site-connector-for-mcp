@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T20:27:11+00:00\n"
-"Project-Id-Version: Sokket – Site Connector for MCP 1.7.0\n"
+"POT-Creation-Date: 2026-12-26T06:16:40+00:00\n"
+"Project-Id-Version: Sokket – Site Connector for MCP 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
 "X-Domain: sokket-site-connector-for-mcp\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1471,117 +1471,143 @@ msgstr ""
 msgid "Read and write the meta description and focus keyword of posts and pages."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:52
-msgid "Store profile, product images and galleries, bulk stock, attributes and variations. Product create/update and orders come from the WooCommerce abilities below."
+#. translators: %s: argument name.
+#: includes/Integrations/StoreReports.php:175
+#, php-format
+msgid "%s must be a date like 2026-12-31."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:351
+#: includes/Integrations/StoreReports.php:186
+msgid "after must not be later than before."
+msgstr ""
+
+#: includes/Integrations/StoreReports.php:209
+msgid "That period has more than 100 intervals. Use a longer interval or a shorter period."
+msgstr ""
+
+#: includes/Integrations/StoreReports.php:287
+msgid "WooCommerce Analytics could not create the report."
+msgstr ""
+
+#: includes/Integrations/StoreReports.php:349
+msgid "(deleted product)"
+msgstr ""
+
+#: includes/Integrations/StoreReports.php:389
+msgid "(deleted category)"
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:52
+msgid "Store profile, sales and stock reports, product images and galleries, bulk stock, attributes and variations. Product create/update, orders, customers and coupons come from the WooCommerce abilities below."
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:353
 msgid "Product not found."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:357
+#: includes/Integrations/WooCommerce.php:359
 msgid "You are not allowed to edit this product."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:389
+#: includes/Integrations/WooCommerce.php:391
 msgid "Give image_id, gallery_ids, or both."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:396
-#: includes/Integrations/WooCommerce.php:934
+#: includes/Integrations/WooCommerce.php:398
+#: includes/Integrations/WooCommerce.php:936
 msgid "image_id is not an image in the Media Library."
 msgstr ""
 
 #. translators: %d: attachment id.
-#: includes/Integrations/WooCommerce.php:408
+#: includes/Integrations/WooCommerce.php:410
 #, php-format
 msgid "Gallery item %d is not an image in the Media Library."
 msgstr ""
 
 #. translators: %d: maximum items.
-#: includes/Integrations/WooCommerce.php:437
+#: includes/Integrations/WooCommerce.php:439
 #, php-format
 msgid "Give between 1 and %d items."
 msgstr ""
 
 #. translators: 1: item number, 2: error message.
-#: includes/Integrations/WooCommerce.php:455
+#: includes/Integrations/WooCommerce.php:457
 #, php-format
 msgid "Item %1$d: %2$s"
 msgstr ""
 
 #. translators: %d: item number.
-#: includes/Integrations/WooCommerce.php:460
+#: includes/Integrations/WooCommerce.php:462
 #, php-format
 msgid "Item %d: give quantity or adjust, not both."
 msgstr ""
 
 #. translators: %d: item number.
-#: includes/Integrations/WooCommerce.php:465
+#: includes/Integrations/WooCommerce.php:467
 #, php-format
 msgid "Item %d: nothing to change."
 msgstr ""
 
 #. translators: %d: item number.
-#: includes/Integrations/WooCommerce.php:470
+#: includes/Integrations/WooCommerce.php:472
 #, php-format
 msgid "Item %d: stock_status must be instock, outofstock or onbackorder."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:586
+#: includes/Integrations/WooCommerce.php:588
 msgid "An attribute name is required."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:654
+#: includes/Integrations/WooCommerce.php:656
 msgid "Set attributes on the parent product, not a variation."
 msgstr ""
 
 #. translators: %s: taxonomy name.
-#: includes/Integrations/WooCommerce.php:669
+#: includes/Integrations/WooCommerce.php:671
 #, php-format
 msgid "Unknown global attribute %s. See list_product_attributes."
 msgstr ""
 
 #. translators: 1: term name, 2: taxonomy.
-#: includes/Integrations/WooCommerce.php:680
+#: includes/Integrations/WooCommerce.php:682
 #, php-format
 msgid "\"%1$s\" is not a term of %2$s. Add it with create_product_attribute."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:693
+#: includes/Integrations/WooCommerce.php:695
 msgid "Each attribute needs taxonomy (global) or name (custom)."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:702
+#: includes/Integrations/WooCommerce.php:704
 msgid "Each attribute needs at least one option."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:764
+#: includes/Integrations/WooCommerce.php:766
 msgid "This is not a variable product. Convert it with set_product_attributes type: \"variable\"."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:845
+#: includes/Integrations/WooCommerce.php:847
 msgid "That variation does not belong to this product."
 msgstr ""
 
-#: includes/Integrations/WooCommerce.php:854
+#: includes/Integrations/WooCommerce.php:856
 msgid "attributes must be an object of attribute => value."
 msgstr ""
 
 #. translators: %s: attribute name.
-#: includes/Integrations/WooCommerce.php:872
+#: includes/Integrations/WooCommerce.php:874
 #, php-format
 msgid "%s is not a variation attribute of this product. Set it with set_product_attributes variation: true."
 msgstr ""
 
 #. translators: 1: value, 2: attribute.
-#: includes/Integrations/WooCommerce.php:884
+#: includes/Integrations/WooCommerce.php:886
 #, php-format
 msgid "\"%1$s\" is not an option of %2$s on this product."
 msgstr ""
 
 #. translators: %s: field name.
-#: includes/Integrations/WooCommerce.php:902
+#: includes/Integrations/WooCommerce.php:904
 #, php-format
 msgid "%s must be a decimal number like \"19.99\"."
 msgstr ""

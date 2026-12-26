@@ -49,7 +49,7 @@ final class WooCommerce extends Integration {
 	 * {@inheritDoc}
 	 */
 	public function description() {
-		return __( 'Store profile, product images and galleries, bulk stock, attributes and variations. Product create/update and orders come from the WooCommerce abilities below.', 'sokket-site-connector-for-mcp' );
+		return __( 'Store profile, sales and stock reports, product images and galleries, bulk stock, attributes and variations. Product create/update, orders, customers and coupons come from the WooCommerce abilities below.', 'sokket-site-connector-for-mcp' );
 	}
 
 	/**
@@ -86,7 +86,7 @@ final class WooCommerce extends Integration {
 			'description' => 'Decimal price without currency symbol, e.g. "19.99". Empty string clears it.',
 		);
 
-		return array(
+		$definitions = array(
 			array(
 				'name'        => 'get_store_profile',
 				'description' => 'Get the WooCommerce store setup: currency and how prices are formatted, weight and dimension units, tax display, store page ids (shop, cart, checkout, my account), product types, global attributes, and whether the cart/checkout pages use blocks. Read this before writing prices or designing store pages.',
@@ -277,6 +277,8 @@ final class WooCommerce extends Integration {
 				),
 			),
 		);
+
+		return array_merge( $definitions, StoreReports::definitions() );
 	}
 
 	/**

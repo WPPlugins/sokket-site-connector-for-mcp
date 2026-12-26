@@ -41,6 +41,7 @@ class ComposerStaticInit50a76b2f5cc51e7f2aa3d38f88e23168
         'SOKKET\\Integrations\\Manager' => __DIR__ . '/../..' . '/includes/Integrations/Manager.php',
         'SOKKET\\Integrations\\NoOutbound' => __DIR__ . '/../..' . '/includes/Integrations/NoOutbound.php',
         'SOKKET\\Integrations\\Seo' => __DIR__ . '/../..' . '/includes/Integrations/Seo.php',
+        'SOKKET\\Integrations\\StoreReports' => __DIR__ . '/../..' . '/includes/Integrations/StoreReports.php',
         'SOKKET\\Integrations\\WooCommerce' => __DIR__ . '/../..' . '/includes/Integrations/WooCommerce.php',
         'SOKKET\\Mcp\\Server' => __DIR__ . '/../..' . '/includes/Mcp/Server.php',
         'SOKKET\\Mcp\\Session' => __DIR__ . '/../..' . '/includes/Mcp/Session.php',

@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,7 @@ Ask your AI agent to do the work directly:
 * *"Make the buttons use our brand colour."* — it reads the theme's palette, adds the colour, and points the button block at it.
 * *"Build a landing page and make it the home page."* — it writes the page, checks its own block markup against the block registry, sets it as the front page, and adds it to the menu.
 * *"Add a hoodie in three colours, with our product photos and 20 in stock each."* — with WooCommerce it creates the variable product, its variations, gallery and stock in one go.
+* *"How are sales, and what needs restocking?"* — it compares sales with last month and lists low stock.
 * *"Write a how-to post and illustrate every step."* — with Image Generator it renders an on-brand image per step from your own templates and places each one in the article.
 
 **This is not an AI content generator.** Sokket writes nothing by itself and calls no AI provider. It is the *connector* that lets the AI client you already pay for reach your site safely.
@@ -78,7 +79,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 * **Every write tool is off by default** and must be enabled explicitly, one at a time.
 * Tools that **remove content** are marked with a `delete` badge in the allowlist, and are announced to the client with the MCP `destructiveHint` annotation so it can ask you to confirm before calling one. They count as writes, so a read-only connection can never call them.
 * Rate limiting, origin validation (DNS-rebinding protection), timing-safe token comparison, and session handling per the MCP spec.
-* Tools that return **personal data** — WooCommerce orders today, customers and form entries as they arrive — carry a *personal data* badge, are never pre-ticked, and are unavailable to OAuth connections and Application Passwords unless you allow it.
+* Tools that return **personal data** — WooCommerce orders, customers and coupons — carry a *personal data* badge, are never pre-ticked, and are unavailable to OAuth connections and Application Passwords unless you allow it.
 * The general content tools **cannot reach private data stores** such as WooCommerce orders, coupons and webhooks. Products are written only through the WooCommerce tools, so prices, stock and shop filters stay correct.
 * A capped **audit log** of every tool call on its own **Logs** page: user, connection, tool, outcome, and the object it acted on. Tool arguments are never stored.
 * **Change history with undo.** Every change an agent makes to content, design, products or site settings is recorded with its old and new value. Revert one change, or everything a connection did in the last hour.
@@ -180,7 +181,7 @@ Extra tools that appear automatically while their plugin is active — on by def
 
 **Plugin abilities** — WordPress 6.9 or later
 
-Plugins can publish their own agent tools through the WordPress Abilities API. WooCommerce 10.9+ publishes product create, update, delete and query plus order query, notes and status; Yoast SEO publishes its SEO data. Sokket lists each plugin under Integrations and runs each ability with that plugin's own permission checks. As with every tool, a bearer token gets an ability only when you tick it. Order tools are marked **personal data**: they are never pre-ticked on a token, and OAuth connections and Application Passwords cannot use them unless you allow it.
+Plugins can publish their own agent tools through the WordPress Abilities API. WooCommerce 10.9+ publishes product and order tools, 11.3+ adds customers and 11.4+ coupons; Yoast SEO its SEO data. Each ability keeps that plugin's own permission checks, and a bearer token gets it only when you tick it. Order, customer and coupon tools are marked **personal data**: they are never pre-ticked on a token, and OAuth connections and Application Passwords cannot use them unless you allow it.
 
 = Who it's for =
 
@@ -240,7 +241,7 @@ No. The plugin makes no outbound requests to AI providers or any other external 
 
 = Does Sokket work with WooCommerce and Image Generator? =
 
-Yes. With either plugin active, extra tools appear automatically, listed under Settings → General → Integrations. The agent can then build products and variations, set galleries and stock, and render images from your Image Generator templates into posts. WooCommerce orders contain customer data, so those tools are marked personal data and need your explicit permission. Sokket only uses Image Generator's local template renderer, never its AI or stock-photo features, and blocks any outbound request during an integration call.
+Yes. With either plugin active, extra tools appear automatically, listed under Settings → General → Integrations. The agent can then build products and variations, set galleries and stock, report on sales and low stock, and render images from your Image Generator templates into posts. WooCommerce orders and customers are personal data and coupon codes are secrets, so those tools are marked personal data and need your explicit permission. Sokket only uses Image Generator's local template renderer, never its AI or stock-photo features, and blocks any outbound request during an integration call.
 
 = Do I need an OpenAI or Anthropic API key? =
 
@@ -344,6 +345,12 @@ What it does not remove is your site's own content — including anything an age
 
 == Changelog ==
 
+= 1.8.0 =
+* New: `get_sales_report` tool for WooCommerce. Orders, items sold, gross, net and total sales, refunds, discounts, taxes, shipping and average order value per day, week or month, with the best-selling products and categories, and a comparison with the period before. The figures match WooCommerce → Analytics and contain no customer data.
+* New: `get_stock_report` tool for WooCommerce. Products and variations that are low in stock, out of stock or on backorder, with their quantity and threshold.
+* Changed: WooCommerce's coupon tools are marked personal data, because coupon codes are secrets. They are no longer pre-ticked, and OAuth connections and Application Passwords reach them only if you allow it in Settings. Tokens where you ticked them keep them.
+* Fixed: tools from another plugin's abilities failed when the agent called them without arguments and the ability had no default input.
+
 = 1.7.0 =
 * New: change history. Every change an agent makes is recorded with its old and new value, on the new Changes tab of the Logs page.
 * New: revert any change with one click, or everything a connection did in the last hour, day or week. If somebody edited the same fields since, Sokket shows them and asks first. A revert can be reverted too.
@@ -428,6 +435,9 @@ What it does not remove is your site's own content — including anything an age
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Adds WooCommerce sales and stock reports. Coupon tools now count as personal data: OAuth connections need the Personal data setting to use them.
 
 = 1.7.0 =
 See what an agent changed and undo it with one click. Old and new values of changed fields are now stored in your database for up to 90 days.

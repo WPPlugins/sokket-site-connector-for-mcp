@@ -265,7 +265,7 @@ final class AbilityProvider extends Integration {
 	 * @return bool
 	 */
 	private function is_sensitive( $ability_name ) {
-		$sensitive = (bool) preg_match( '#^woocommerce/(orders?|customers?|refunds?)[-/]#', $ability_name );
+		$sensitive = (bool) preg_match( '#^woocommerce/(orders?|customers?|refunds?|coupons?)[-/]#', $ability_name );
 
 		/**
 		 * Filters whether a bridged ability is marked as returning personal data.
@@ -275,7 +275,7 @@ final class AbilityProvider extends Integration {
 		 *
 		 * @since 1.6.0
 		 *
-		 * @param bool   $sensitive    Whether the ability is sensitive. True for WooCommerce orders, customers and refunds.
+		 * @param bool   $sensitive    Whether the ability is sensitive. True for WooCommerce orders, customers, refunds and coupons.
 		 * @param string $ability_name Ability name.
 		 */
 		return (bool) apply_filters( 'sokket_ability_is_sensitive', $sensitive, $ability_name );
@@ -295,8 +295,13 @@ final class AbilityProvider extends Integration {
 			return new \WP_Error( 'sokket_ability_missing', __( 'The ability behind this tool is no longer registered.', 'sokket-site-connector-for-mcp' ) );
 		}
 
-		if ( is_array( $input ) && empty( $input ) ) {
-			$input = null;
+		// Null makes WordPress use the schema's default. Without a default it would fail validation as "not an object".
+		if ( array() === $input ) {
+			$schema = $ability->get_input_schema();
+
+			if ( empty( $schema ) || array_key_exists( 'default', $schema ) ) {
+				$input = null;
+			}
 		}
 
 		$result = NoOutbound::run(
