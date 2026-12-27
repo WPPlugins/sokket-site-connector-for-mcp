@@ -28,7 +28,7 @@ class AuditLog {
 	 *
 	 * @param array  $context   Request context from the Authenticator.
 	 * @param string $tool_name Tool name.
-	 * @param string $outcome   One of success, denied, error.
+	 * @param string $outcome   One of success, denied, error, pending, rejected.
 	 * @param int    $object_id Optional. Post, attachment, term, or comment id
 	 *                          the call acted on, so an upload or a moderation
 	 *                          action can be traced without logging arguments.
@@ -44,7 +44,7 @@ class AuditLog {
 				'token_id'   => isset( $context['token_id'] ) ? absint( $context['token_id'] ) : 0,
 				'user_id'    => isset( $context['user_id'] ) ? absint( $context['user_id'] ) : 0,
 				'tool_name'  => sanitize_key( $tool_name ),
-				'outcome'    => in_array( $outcome, array( 'success', 'denied', 'error' ), true ) ? $outcome : 'error',
+				'outcome'    => in_array( $outcome, array( 'success', 'denied', 'error', 'pending', 'rejected' ), true ) ? $outcome : 'error',
 				'object_id'  => absint( $object_id ),
 				'created_at' => current_time( 'mysql', true ),
 			),

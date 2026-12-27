@@ -549,4 +549,20 @@ class TokenRepository {
 
 		return is_array( $rows ) ? $rows : array();
 	}
+
+	/**
+	 * Whether a client still holds full access for a user.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param string $client_id Client id.
+	 * @param int    $user_id   User id.
+	 * @return bool
+	 */
+	public function has_write_grant( $client_id, $user_id ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom OAuth table; must be current.
+		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM %i WHERE client_id = %s AND user_id = %d AND token_type = 'refresh' AND is_revoked = 0 AND read_only = 0 AND scope LIKE %s AND expires_at > UTC_TIMESTAMP() LIMIT 1", self::tokens_table(), $client_id, absint( $user_id ), '%' . $wpdb->esc_like( Discovery::SCOPE_WRITE ) . '%' ) );
+	}
 }

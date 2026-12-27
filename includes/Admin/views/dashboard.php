@@ -16,6 +16,7 @@
  * @var array[] $oauth_grants   Active OAuth grants.
  * @var array[] $audit_rows     Most recent audit entries.
  * @var array   $client_names   Map of OAuth client_id => display name.
+ * @var int     $waiting        Calls that wait for approval.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -51,6 +52,11 @@ $sokket_hero_stats = array(
 	array(
 		'value' => number_format_i18n( count( $tools ) ),
 		'label' => __( 'Tools available', 'sokket-site-connector-for-mcp' ),
+	),
+	array(
+		'value' => number_format_i18n( $waiting ),
+		'label' => __( 'Waiting for approval', 'sokket-site-connector-for-mcp' ),
+		'url'   => \SOKKET\Approvals\Approvals::url(),
 	),
 );
 ?>
@@ -89,7 +95,11 @@ $sokket_hero_stats = array(
 					<?php foreach ( $sokket_hero_stats as $sokket_stat ) : ?>
 						<div class="sokket-stat">
 							<span class="sokket-stat__value"><?php echo esc_html( $sokket_stat['value'] ); ?></span>
-							<span class="sokket-stat__label"><?php echo esc_html( $sokket_stat['label'] ); ?></span>
+							<?php if ( isset( $sokket_stat['url'] ) ) : ?>
+								<a class="sokket-stat__label" href="<?php echo esc_url( $sokket_stat['url'] ); ?>"><?php echo esc_html( $sokket_stat['label'] ); ?></a>
+							<?php else : ?>
+								<span class="sokket-stat__label"><?php echo esc_html( $sokket_stat['label'] ); ?></span>
+							<?php endif; ?>
 						</div>
 					<?php endforeach; ?>
 				</div>

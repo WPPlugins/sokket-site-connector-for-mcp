@@ -7,8 +7,10 @@
 
 namespace SOKKET\Mcp;
 
+use SOKKET\Approvals\Approvals;
 use SOKKET\Audit\AuditLog;
 use SOKKET\Auth\PermissionGuard;
+use SOKKET\Auth\ToolModes;
 use SOKKET\History\ChangeStore;
 use SOKKET\History\Recorder;
 use SOKKET\History\Reverter;
@@ -60,6 +62,13 @@ class Server {
 	private $changes;
 
 	/**
+	 * Calls that wait for approval.
+	 *
+	 * @var Approvals
+	 */
+	private $approvals;
+
+	/**
 	 * Protocol version negotiated by the last initialize call.
 	 *
 	 * @var string
@@ -69,16 +78,18 @@ class Server {
 	/**
 	 * Constructor.
 	 *
-	 * @param Registry        $registry Tool registry.
-	 * @param PermissionGuard $guard    Permission guard.
-	 * @param AuditLog        $audit    Audit log.
-	 * @param ChangeStore     $changes  Change history.
+	 * @param Registry        $registry  Tool registry.
+	 * @param PermissionGuard $guard     Permission guard.
+	 * @param AuditLog        $audit     Audit log.
+	 * @param ChangeStore     $changes   Change history.
+	 * @param Approvals       $approvals Calls that wait for approval.
 	 */
-	public function __construct( Registry $registry, PermissionGuard $guard, AuditLog $audit, ChangeStore $changes ) {
-		$this->registry = $registry;
-		$this->guard    = $guard;
-		$this->audit    = $audit;
-		$this->changes  = $changes;
+	public function __construct( Registry $registry, PermissionGuard $guard, AuditLog $audit, ChangeStore $changes, Approvals $approvals ) {
+		$this->registry  = $registry;
+		$this->guard     = $guard;
+		$this->audit     = $audit;
+		$this->changes   = $changes;
+		$this->approvals = $approvals;
 	}
 
 	/**
@@ -189,7 +200,7 @@ class Server {
 
 			$tools[] = array(
 				'name'        => $tool['name'],
-				'description' => $tool['description'],
+				'description' => $tool['description'] . ( ToolModes::APPROVAL === ToolModes::of( $context, $tool ) ? ' ' . __( '(Needs approval: a call is stored until a person approves it in WordPress. You get a pending_id for get_pending_action.)', 'sokket-site-connector-for-mcp' ) : '' ),
 				'inputSchema' => empty( $tool['input_schema'] )
 					? array(
 						'type'       => 'object',
@@ -232,24 +243,13 @@ class Server {
 			return JsonRpc::error( $id, JsonRpc::FORBIDDEN, $allowed->get_error_message() );
 		}
 
-		$is_write = ! empty( $tool['is_write'] );
-		Reverter::take_reverted();
-		Recorder::start( $context, $is_write );
-
-		try {
-			$result = call_user_func( $tool['callback'], $args );
-		} catch ( \Throwable $e ) {
-			$result = new \WP_Error( 'sokket_tool_exception', __( 'The tool failed with an internal error.', 'sokket-site-connector-for-mcp' ) );
+		if ( ToolModes::APPROVAL === ToolModes::of( $context, $tool ) ) {
+			$result = $this->approvals->request( $context, $tool, $args );
+		} else {
+			$result = $this->run_tool( $context, $tool, $args )['result'];
 		}
 
-		$objects = $this->finish_recording();
-
 		if ( is_wp_error( $result ) ) {
-			$audit_id = $this->audit->record( $context, $name, 'error' );
-
-			// A call can fail halfway. What it did change can still be reverted.
-			$this->changes->add( $context, $name, $tool['capability'], $audit_id, (array) $objects, Reverter::take_reverted() );
-
 			return JsonRpc::success(
 				$id,
 				array(
@@ -262,20 +262,6 @@ class Server {
 					'isError' => true,
 				)
 			);
-		}
-
-		// Tools that act on a single object return its id, which the audit log
-		// records so an upload or moderation action can be traced. Arguments
-		// are still never stored.
-		$object_id = isset( $result['id'] ) && is_numeric( $result['id'] ) ? (int) $result['id'] : 0;
-
-		$audit_id  = $this->audit->record( $context, $name, 'success', $object_id );
-		$change_id = $this->changes->add( $context, $name, $tool['capability'], $audit_id, (array) $objects, Reverter::take_reverted() );
-
-		if ( $change_id && is_array( $result ) ) {
-			$result['change_id'] = $change_id;
-		} elseif ( $is_write && is_array( $result ) && array() !== $objects && ChangeStore::max_rows() ) {
-			$result['change_note'] = __( 'This change was too large to record, so it can’t be reverted from Sokket.', 'sokket-site-connector-for-mcp' );
 		}
 
 		// A tool may attach images (a template preview, a rendered image) so the
@@ -302,6 +288,58 @@ class Server {
 				'isError' => false,
 			)
 		);
+	}
+
+	/**
+	 * Run a tool, log the call and record what it changed.
+	 *
+	 * The permission gates must have been checked for the context.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param array $context Request context.
+	 * @param array $tool    Tool definition.
+	 * @param array $args    Arguments.
+	 * @return array{result:mixed,change_id:int} Result of the tool, or a WP_Error, and the recorded change.
+	 */
+	public function run_tool( array $context, array $tool, array $args ) {
+		$name     = $tool['name'];
+		$is_write = ! empty( $tool['is_write'] );
+		Reverter::take_reverted();
+		Recorder::start( $context, $is_write );
+
+		try {
+			$result = call_user_func( $tool['callback'], $args );
+		} catch ( \Throwable $e ) {
+			$result = new \WP_Error( 'sokket_tool_exception', __( 'The tool failed with an internal error.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$objects = $this->finish_recording();
+
+		if ( is_wp_error( $result ) ) {
+			$audit_id = $this->audit->record( $context, $name, 'error' );
+
+			// A call can fail halfway. What it did change can still be reverted.
+			$change_id = $this->changes->add( $context, $name, $tool['capability'], $audit_id, (array) $objects, Reverter::take_reverted() );
+
+			return compact( 'result', 'change_id' );
+		}
+
+		// Tools that act on a single object return its id, which the audit log
+		// records so an upload or moderation action can be traced. Arguments
+		// are still never stored.
+		$object_id = isset( $result['id'] ) && is_numeric( $result['id'] ) ? (int) $result['id'] : 0;
+
+		$audit_id  = $this->audit->record( $context, $name, 'success', $object_id );
+		$change_id = $this->changes->add( $context, $name, $tool['capability'], $audit_id, (array) $objects, Reverter::take_reverted() );
+
+		if ( $change_id && is_array( $result ) ) {
+			$result['change_id'] = $change_id;
+		} elseif ( $is_write && is_array( $result ) && array() !== $objects && ChangeStore::max_rows() ) {
+			$result['change_note'] = __( 'This change was too large to record, so it can’t be reverted from Sokket.', 'sokket-site-connector-for-mcp' );
+		}
+
+		return compact( 'result', 'change_id' );
 	}
 
 	/**

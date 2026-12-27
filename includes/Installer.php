@@ -55,6 +55,18 @@ final class Installer {
 	}
 
 	/**
+	 * Table of calls that wait for approval (with prefix).
+	 *
+	 * @since 1.9.0
+	 * @return string
+	 */
+	public static function pending_table() {
+		global $wpdb;
+
+		return $wpdb->prefix . 'sokket_pending';
+	}
+
+	/**
 	 * Activation callback: create tables and defaults.
 	 *
 	 * @since 1.0.0
@@ -124,6 +136,7 @@ final class Installer {
 		$tokens_table       = self::tokens_table();
 		$audit_table        = self::audit_table();
 		$changes_table      = self::changes_table();
+		$pending_table      = self::pending_table();
 		$clients_table      = OAuth\ClientRepository::table();
 		$codes_table        = OAuth\TokenRepository::codes_table();
 		$oauth_tokens_table = OAuth\TokenRepository::tokens_table();
@@ -135,6 +148,7 @@ final class Installer {
 			token_prefix varchar(20) NOT NULL,
 			wp_user_id bigint(20) unsigned NOT NULL,
 			allowed_tools longtext NULL,
+			approval_tools longtext NULL,
 			read_only tinyint(1) NOT NULL DEFAULT 1,
 			is_active tinyint(1) NOT NULL DEFAULT 1,
 			last_used_at datetime NULL DEFAULT NULL,
@@ -173,12 +187,27 @@ final class Installer {
 			KEY connection (connection),
 			KEY created_at (created_at)
 		) {$charset_collate};
+		CREATE TABLE {$pending_table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			connection varchar(100) NOT NULL DEFAULT '',
+			user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			tool_name varchar(190) NOT NULL,
+			arguments longtext NULL,
+			call_hash char(64) NOT NULL DEFAULT '',
+			created_at datetime NOT NULL,
+			expires_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY connection (connection),
+			KEY call_hash (call_hash),
+			KEY expires_at (expires_at)
+		) {$charset_collate};
 		CREATE TABLE {$clients_table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			client_id varchar(64) NOT NULL,
 			client_secret_hash varchar(64) NOT NULL DEFAULT '',
 			client_name varchar(190) NOT NULL,
 			redirect_uris longtext NULL,
+			tool_modes longtext NULL,
 			is_confidential tinyint(1) NOT NULL DEFAULT 0,
 			created_by bigint(20) unsigned NOT NULL DEFAULT 0,
 			last_used_at datetime NULL DEFAULT NULL,

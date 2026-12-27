@@ -7,6 +7,8 @@
 
 namespace SOKKET\OAuth;
 
+use SOKKET\Auth\ToolModes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -80,11 +82,13 @@ class ClientRepository {
 				'client_secret_hash' => $secret_hash,
 				'client_name'        => $name,
 				'redirect_uris'      => wp_json_encode( $uris ),
+				// No choice made yet: ToolModes has the defaults. Clients from before 1.9.0 hold null.
+				'tool_modes'         => '{}',
 				'is_confidential'    => $confidential ? 1 : 0,
 				'created_by'         => isset( $args['created_by'] ) ? absint( $args['created_by'] ) : 0,
 				'created_at'         => current_time( 'mysql', true ),
 			),
-			array( '%s', '%s', '%s', '%s', '%d', '%d', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s' )
 		);
 
 		if ( false === $result ) {
@@ -266,6 +270,22 @@ class ClientRepository {
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC LIMIT 200', self::table() ), ARRAY_A );
 
 		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Set what a client may do with each write tool.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param int   $id    Row id.
+	 * @param array $modes Tool name => mode, see ToolModes.
+	 * @return bool
+	 */
+	public function update_modes( $id, array $modes ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom OAuth table.
+		return false !== $wpdb->update( self::table(), array( 'tool_modes' => wp_json_encode( (object) ToolModes::sanitize( $modes ) ) ), array( 'id' => absint( $id ) ), array( '%s' ), array( '%d' ) );
 	}
 
 	/**

@@ -6,9 +6,11 @@
  *
  * @var array[] $tools                     Registered tool definitions.
  * @var array   $sokket_checked_tools      Tool names to pre-check.
+ * @var array   $sokket_approval_tools     Checked tools that need approval.
  * @var bool    $sokket_read_only          Whether the read-only box is checked.
  */
 
+use SOKKET\Auth\ToolModes;
 use SOKKET\Tools\Registry;
 
 defined( 'ABSPATH' ) || exit;
@@ -47,12 +49,17 @@ $sokket_grouped = array_intersect_key(
 			<?php foreach ( $sokket_grouped as $sokket_group => $sokket_group_tools ) : ?>
 				<p class="sokket-tools__group"><?php echo esc_html( $sokket_group_labels[ $sokket_group ] ); ?></p>
 				<?php foreach ( $sokket_group_tools as $sokket_tool ) : ?>
-					<label class="sokket-tool">
+					<?php
+					$sokket_on   = in_array( $sokket_tool['name'], $sokket_checked_tools, true );
+					$sokket_asks = $sokket_on ? in_array( $sokket_tool['name'], $sokket_approval_tools, true ) : ToolModes::APPROVAL === ToolModes::default_for( $sokket_tool );
+					?>
+					<div class="sokket-tool">
+					<label>
 						<input
 							type="checkbox"
 							name="sokket_tools[]"
 							value="<?php echo esc_attr( $sokket_tool['name'] ); ?>"
-							<?php checked( in_array( $sokket_tool['name'], $sokket_checked_tools, true ) ); ?>
+							<?php checked( $sokket_on ); ?>
 						/>
 						<code><?php echo esc_html( $sokket_tool['name'] ); ?></code>
 						<?php if ( ! empty( $sokket_tool['is_destructive'] ) ) : ?>
@@ -65,13 +72,20 @@ $sokket_grouped = array_intersect_key(
 						<?php if ( ! empty( $sokket_tool['sensitive'] ) ) : ?>
 							<span class="sokket-badge sokket-badge-sensitive"><?php esc_html_e( 'personal data', 'sokket-site-connector-for-mcp' ); ?></span>
 						<?php endif; ?>
-						<span class="description"><?php echo esc_html( $sokket_tool['description'] ); ?></span>
 					</label>
+					<?php if ( ! empty( $sokket_tool['is_write'] ) ) : ?>
+						<select class="sokket-tool__mode" name="sokket_modes[<?php echo esc_attr( $sokket_tool['name'] ); ?>]" aria-label="<?php /* translators: %s: tool name. */ echo esc_attr( sprintf( __( 'When %s is called', 'sokket-site-connector-for-mcp' ), $sokket_tool['name'] ) ); ?>">
+							<option value="on" <?php selected( ! $sokket_asks ); ?>><?php esc_html_e( 'Runs right away', 'sokket-site-connector-for-mcp' ); ?></option>
+							<option value="approval" <?php selected( $sokket_asks ); ?>><?php esc_html_e( 'Needs approval', 'sokket-site-connector-for-mcp' ); ?></option>
+						</select>
+					<?php endif; ?>
+					<span class="description"><?php echo esc_html( $sokket_tool['description'] ); ?></span>
+					</div>
 				<?php endforeach; ?>
 			<?php endforeach; ?>
 		</fieldset>
 		<p class="description">
-			<?php esc_html_e( 'Write tools and personal-data tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user.', 'sokket-site-connector-for-mcp' ); ?>
+			<?php esc_html_e( 'Write tools and personal-data tools are off by default. A tool that needs approval only stores the call, until an administrator approves it under Sokket → Approvals. Every call is additionally checked against the WordPress capabilities of the bound user.', 'sokket-site-connector-for-mcp' ); ?>
 		</p>
 	</td>
 </tr>

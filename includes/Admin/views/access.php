@@ -48,8 +48,9 @@ use SOKKET\Auth\TokenManager;
 
 			<table class="form-table" role="presentation">
 				<?php
-				$sokket_checked_tools = TokenManager::allowed_tools( $edit_token );
-				$sokket_read_only     = ! empty( $edit_token['read_only'] );
+				$sokket_checked_tools  = TokenManager::allowed_tools( $edit_token );
+				$sokket_approval_tools = TokenManager::approval_tools( $edit_token );
+				$sokket_read_only      = ! empty( $edit_token['read_only'] );
 				require SOKKET_PLUGIN_DIR . 'includes/Admin/views/partials/tool-checkboxes.php';
 				?>
 			</table>
@@ -110,7 +111,8 @@ use SOKKET\Auth\TokenManager;
 				</tr>
 				<?php
 				// New tokens start with the read-only inspection tools checked, minus personal data.
-				$sokket_checked_tools = array();
+				$sokket_checked_tools  = array();
+				$sokket_approval_tools = array();
 				foreach ( $tools as $sokket_tool_def ) {
 					if ( empty( $sokket_tool_def['is_write'] ) && empty( $sokket_tool_def['sensitive'] ) ) {
 						$sokket_checked_tools[] = $sokket_tool_def['name'];
@@ -168,6 +170,12 @@ use SOKKET\Auth\TokenManager;
 									esc_html( _n( '%d tool', '%d tools', count( $sokket_allowed ), 'sokket-site-connector-for-mcp' ) ),
 									(int) count( $sokket_allowed )
 								);
+
+								$sokket_asking = empty( $sokket_row['read_only'] ) ? count( TokenManager::approval_tools( $sokket_row ) ) : 0;
+								if ( $sokket_asking ) {
+									/* translators: %d: number of tools. */
+									echo esc_html( ', ' . sprintf( _n( '%d needs approval', '%d need approval', $sokket_asking, 'sokket-site-connector-for-mcp' ), $sokket_asking ) );
+								}
 								?>
 							<?php endif; ?>
 						</td>
@@ -210,6 +218,6 @@ use SOKKET\Auth\TokenManager;
 	<?php endif; ?>
 
 	<p class="description">
-		<?php esc_html_e( 'WordPress Application Passwords also work as an alternative: they authenticate with the user’s full capabilities and all tools enabled.', 'sokket-site-connector-for-mcp' ); ?>
+		<?php esc_html_e( 'WordPress Application Passwords also work as an alternative: they authenticate with the user’s full capabilities and all tools enabled, and their calls never wait for approval.', 'sokket-site-connector-for-mcp' ); ?>
 	</p>
 </div>

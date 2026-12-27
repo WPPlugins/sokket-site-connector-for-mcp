@@ -4,7 +4,7 @@ Tags: mcp, mcp server, ai agent, claude, chatgpt
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,7 +63,7 @@ This is the part most "AI for WordPress" plugins can't say:
 
 = Two ways to connect =
 
-**Bearer tokens** — create a token in the admin, bind it to a WordPress user, and tick exactly which tools it may call. Tokens are stored as SHA-256 hashes and shown in plaintext exactly once. This is the option with the finest control, and it works with Claude Code, ChatGPT, Cursor, VS Code, and Windsurf.
+**Bearer tokens** — create a token in the admin, bind it to a WordPress user, and tick exactly which tools it may call. Tokens are stored as SHA-256 hashes and shown in plaintext exactly once. This is the option with the finest control.
 
 **OAuth 2.1** — for connector interfaces that have no field for a token, such as Claude Desktop's custom connectors. Turn it on and clients configure themselves from the endpoint URL alone: RFC 9728 and RFC 8414 discovery, dynamic client registration, PKCE (S256) required, and refresh tokens. The person connecting signs in to WordPress, approves on a consent screen, and chooses read-only or full access. Every grant is listed in the admin and revocable in one click.
 
@@ -77,11 +77,12 @@ Sokket is built on the assumption that you should never have to simply trust the
 * Every credential is **bound to a WordPress user** — a request can never do anything that user could not do in wp-admin.
 * **Three independent gates** on every single tool call: the connection's tool allowlist, a **read-only ceiling**, and a real `current_user_can()` capability check. The token is never trusted on its own.
 * **Every write tool is off by default** and must be enabled explicitly, one at a time.
+* **Approvals.** Set a write tool to *Needs approval* and its calls wait until you compare before and after, then approve or reject. New connections ask before they delete something or touch personal data.
 * Tools that **remove content** are marked with a `delete` badge in the allowlist, and are announced to the client with the MCP `destructiveHint` annotation so it can ask you to confirm before calling one. They count as writes, so a read-only connection can never call them.
 * Rate limiting, origin validation (DNS-rebinding protection), timing-safe token comparison, and session handling per the MCP spec.
 * Tools that return **personal data** — WooCommerce orders, customers and coupons — carry a *personal data* badge, are never pre-ticked, and are unavailable to OAuth connections and Application Passwords unless you allow it.
 * The general content tools **cannot reach private data stores** such as WooCommerce orders, coupons and webhooks. Products are written only through the WooCommerce tools, so prices, stock and shop filters stay correct.
-* A capped **audit log** of every tool call on its own **Logs** page: user, connection, tool, outcome, and the object it acted on. Tool arguments are never stored.
+* A capped **audit log** of every tool call on its own **Logs** page: user, connection, tool, outcome, and the object it acted on. The log never stores tool arguments.
 * **Change history with undo.** Every change an agent makes to content, design, products or site settings is recorded with its old and new value. Revert one change, or everything a connection did in the last hour.
 * **Instant revocation** of any token or OAuth connection.
 * Deliberately **no filesystem-write, database-query, or command-execution tools — and none are planned, in the free plugin or any add-on.** More tools is not the goal; tools you can trust are. The design tools write database rows, exactly as the Site Editor does, and **never modify a theme's files**.
@@ -89,7 +90,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 
 = Included tools =
 
-49 tools, grouped by area, each individually switchable per connection — plus integration tools for Image Generator, WooCommerce and SEO plugins when they are active (see Integrations below).
+50 tools, grouped by area, each individually switchable per connection — plus integration tools for Image Generator, WooCommerce and SEO plugins when they are active (see Integrations below).
 
 **Site & diagnostics**
 
@@ -169,6 +170,7 @@ Sokket is built on the assumption that you should never have to simply trust the
 **Change history**
 
 * `list_changes` — what earlier tool calls changed: the tool, the objects and the fields
+* `get_pending_action` — what became of a call that needed approval
 * `revert_change` — undo one change, unless it was edited since (off by default, per token)
 * `revert_recent_changes` — undo what this connection did recently (off by default, per token)
 
@@ -193,7 +195,7 @@ Plugins can publish their own agent tools through the WordPress Abilities API. W
 
 = Built for developers =
 
-Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the whole permission model, the audit log, and the transport for free, and shows up in the admin allowlist automatically. Filters are also provided for rate limits, upload restrictions, audit and change history retention, the settings read and write allowlists, private post types, bridged abilities, OAuth authorization rights, and the tool group headings in the allowlist. Plugins that publish WordPress abilities for MCP are picked up automatically, with no Sokket-specific code.
+Register your own tools with a single filter, `sokket_register_tools`. Anything you add inherits the permission model, approvals, the audit log and the transport, and shows up in the allowlist automatically. More filters cover rate limits, uploads, retention, settings allowlists, private post types and OAuth rights.
 
 Full documentation: [beautifulplugins.com/docs/sokket-site-connector-for-mcp/](https://beautifulplugins.com/docs/sokket-site-connector-for-mcp/)
 
@@ -265,7 +267,13 @@ The server is disabled by default and rejects every request until you enable it.
 
 = Can I control exactly which tools the AI can use? =
 
-Yes — that is the core of the plugin. Each bearer token has its own tool allowlist and an optional read-only ceiling that blocks every write tool regardless of what else is ticked. OAuth connections are scope-based instead: read-only or full access, still bounded by the WordPress user's capabilities.
+Yes — that is the core of the plugin. Each bearer token has its own tool allowlist and an optional read-only ceiling that blocks every write tool regardless of what else is ticked. OAuth connections are read-only or full access, and you can switch each write tool of a client off or let it need approval.
+
+= Can I approve changes before they happen? =
+
+Yes. Set a tool to **Needs approval** on a token or an OAuth client. A call is checked and then waits under Sokket → Approvals, where you see each value before and after. Approve runs it as the connection's own user, with all permissions checked again. Reject drops it, with a note for the agent if you like. You can get an email when something waits.
+
+What the agent sent is stored for the review only, and deleted once you decide or after 72 hours. Existing connections keep working as before until you change them. Application Passwords never wait for approval.
 
 = Can the AI modify files or run database queries? =
 
@@ -305,7 +313,7 @@ It sees whatever the WordPress user it is bound to can see through the tools you
 
 = What does the audit log record? =
 
-The time, the user, the tool, the outcome, and the id of the post, attachment, term, or comment the call acted on. Tool arguments are never stored, so the log tells you what happened without becoming a second copy of your content.
+The time, the user, the tool, the outcome, and the id of the post, attachment, term, or comment the call acted on. The log never contains tool arguments, so it tells you what happened without becoming a second copy of your content. Only calls that wait for approval are stored with their arguments, until you decide.
 
 = Can I undo what an agent did? =
 
@@ -342,8 +350,19 @@ What it does not remove is your site's own content — including anything an age
 3. Settings → Access — create bearer tokens bound to a WordPress user, with a per-token tool allowlist and read-only ceiling.
 4. Connections → OAuth — approved AI connections and registered clients, each revocable in one click.
 5. Connections → Connect your AI client — ready-made setup commands and configs for Claude, ChatGPT, Cursor, VS Code, and Windsurf.
+6. Approvals — compare what an agent wants to change, before and after, then approve or reject it.
 
 == Changelog ==
+
+= 1.9.0 =
+* New: approvals. Set any write tool of a token or an OAuth client to "Needs approval", and its calls wait until an administrator approves them.
+* New: Approvals screen. Compare each value before and after, then approve or reject, with an optional note for the agent.
+* New: permissions for each OAuth client. Every write tool runs right away, needs approval or is off.
+* New: `get_pending_action` tool, so an agent can see what you decided.
+* New: a notice while calls are waiting, and an optional email from your own site.
+* New: `sokket_approval_expiry_hours` and `sokket_max_pending_actions` filters, and a `validate` callback for your own tools.
+* Changed: new OAuth clients ask before they delete something, overwrite store data or touch personal data. Existing connections keep working as they did.
+* Fixed: several redirect URIs for a manually added OAuth client were saved as one.
 
 = 1.8.0 =
 * New: `get_sales_report` tool for WooCommerce. Orders, items sold, gross, net and total sales, refunds, discounts, taxes, shipping and average order value per day, week or month, with the best-selling products and categories, and a comparison with the period before. The figures match WooCommerce → Analytics and contain no customer data.
@@ -435,6 +454,9 @@ What it does not remove is your site's own content — including anything an age
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Let an agent ask first: calls can wait for your approval. Existing connections keep working as before.
 
 = 1.8.0 =
 Adds WooCommerce sales and stock reports. Coupon tools now count as personal data: OAuth connections need the Personal data setting to use them.

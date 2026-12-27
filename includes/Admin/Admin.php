@@ -7,8 +7,10 @@
 
 namespace SOKKET\Admin;
 
+use SOKKET\Approvals\PendingStore;
 use SOKKET\Audit\AuditLog;
 use SOKKET\Auth\TokenManager;
+use SOKKET\Auth\ToolModes;
 use SOKKET\History\ChangeStore;
 use SOKKET\History\Reverter;
 use SOKKET\Integrations\Manager;
@@ -39,6 +41,13 @@ class Admin {
 	 * Connections screen slug (OAuth + AI Clients tabs).
 	 */
 	const CONNECTIONS_SLUG = 'sokket-connections';
+
+	/**
+	 * Approvals page slug.
+	 *
+	 * @since 1.9.0
+	 */
+	const APPROVALS_SLUG = 'sokket-approvals';
 
 	/**
 	 * Logs page slug.
@@ -135,6 +144,7 @@ class Admin {
 
 		add_action( 'admin_post_sokket_save_settings', array( $this, 'handle_save_settings' ) );
 		add_action( 'admin_post_sokket_save_integrations', array( $this, 'handle_save_integrations' ) );
+		add_action( 'admin_post_sokket_save_alerts', array( $this, 'handle_save_alerts' ) );
 		add_action( 'admin_post_sokket_create_token', array( $this, 'handle_create_token' ) );
 		add_action( 'admin_post_sokket_update_token', array( $this, 'handle_update_token' ) );
 		add_action( 'admin_post_sokket_revoke_token', array( $this, 'handle_revoke_token' ) );
@@ -143,6 +153,7 @@ class Admin {
 		add_action( 'admin_post_sokket_revert_change', array( $this, 'handle_revert_change' ) );
 		add_action( 'admin_post_sokket_revert_recent', array( $this, 'handle_revert_recent' ) );
 		add_action( 'admin_post_sokket_create_oauth_client', array( $this, 'handle_create_oauth_client' ) );
+		add_action( 'admin_post_sokket_update_oauth_client', array( $this, 'handle_update_oauth_client' ) );
 		add_action( 'admin_post_sokket_delete_oauth_client', array( $this, 'handle_delete_oauth_client' ) );
 		add_action( 'admin_post_sokket_revoke_oauth_grant', array( $this, 'handle_revoke_oauth_grant' ) );
 	}
@@ -157,7 +168,8 @@ class Admin {
 		$this->verify_request( 'sokket_create_oauth_client' );
 
 		$name = $this->post_text( 'sokket_client_name' );
-		$uris = $this->post_text( 'sokket_redirect_uris' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above. One URI per line, so line breaks have to stay.
+		$uris = isset( $_POST['sokket_redirect_uris'] ) ? sanitize_textarea_field( wp_unslash( $_POST['sokket_redirect_uris'] ) ) : '';
 
 		if ( '' === $name || '' === $uris ) {
 			$this->redirect( 'oauth', 'oauth_client_invalid' );
@@ -182,6 +194,30 @@ class Admin {
 		}
 
 		$this->redirect( 'oauth', 'oauth_client_created' );
+	}
+
+	/**
+	 * Save what an OAuth client may do with each write tool.
+	 *
+	 * @since 1.9.0
+	 * @return void
+	 */
+	public function handle_update_oauth_client() {
+		$this->verify_request( 'sokket_update_oauth_client' );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above.
+		$posted = isset( $_POST['sokket_modes'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['sokket_modes'] ) ) : array();
+		$modes  = array();
+
+		foreach ( $this->registry->get_tools() as $name => $tool ) {
+			if ( ! empty( $tool['is_write'] ) && isset( $posted[ $name ] ) ) {
+				$modes[ $name ] = $posted[ $name ];
+			}
+		}
+
+		$this->oauth_clients->update_modes( $this->post_int( 'sokket_client' ), $modes );
+
+		$this->redirect( 'oauth', 'oauth_client_updated' );
 	}
 
 	/**
@@ -286,6 +322,16 @@ class Admin {
 			array( $this, 'render_connections_page' )
 		);
 
+		$waiting = ApprovalsScreen::waiting();
+		$hooks[] = add_submenu_page(
+			self::PAGE_SLUG,
+			__( 'Approvals', 'sokket-site-connector-for-mcp' ),
+			__( 'Approvals', 'sokket-site-connector-for-mcp' ) . ( $waiting ? ' <span class="awaiting-mod">' . number_format_i18n( $waiting ) . '</span>' : '' ),
+			'manage_options',
+			self::APPROVALS_SLUG,
+			array( $this, 'render_approvals_page' )
+		);
+
 		// Last on purpose: a record to look back at, not a place to configure.
 		$hooks[] = add_submenu_page(
 			self::PAGE_SLUG,
@@ -332,6 +378,9 @@ class Admin {
 			self::CONNECTIONS_SLUG => array(
 				'oauth'   => __( 'OAuth', 'sokket-site-connector-for-mcp' ),
 				'clients' => __( 'Connect your AI client', 'sokket-site-connector-for-mcp' ),
+			),
+			self::APPROVALS_SLUG   => array(
+				'approvals' => __( 'Approvals', 'sokket-site-connector-for-mcp' ),
 			),
 			self::LOGS_SLUG        => array(
 				'logs'    => __( 'Activity', 'sokket-site-connector-for-mcp' ),
@@ -455,6 +504,7 @@ class Admin {
 		$token_rows    = $this->tokens->get_all();
 		$oauth_grants  = $this->oauth_tokens->active_grants();
 		$audit_rows    = $this->audit->get_recent( 10 );
+		$waiting       = ApprovalsScreen::waiting();
 
 		// Resolve client display names once so the view needs no repository access.
 		$client_names = array();
@@ -483,6 +533,16 @@ class Admin {
 	 */
 	public function render_connections_page() {
 		$this->render_tabbed_page( self::CONNECTIONS_SLUG );
+	}
+
+	/**
+	 * Render the Approvals page.
+	 *
+	 * @since 1.9.0
+	 * @return void
+	 */
+	public function render_approvals_page() {
+		$this->render_tabbed_page( self::APPROVALS_SLUG );
 	}
 
 	/**
@@ -543,6 +603,10 @@ class Admin {
 		$change_ids = array();
 		$change     = null;
 
+		if ( self::APPROVALS_SLUG === $page_slug ) {
+			$connection_labels = ChangeView::connection_labels( $token_rows, $oauth_clients, wp_list_pluck( ( new PendingStore() )->all( ApprovalsScreen::PER_PAGE ), 'connection' ) );
+		}
+
 		if ( self::LOGS_SLUG === $page_slug ) {
 			$change_ids        = 'logs' === $current_tab ? $this->changes->for_audit( wp_list_pluck( $audit_rows, 'id' ) ) : array();
 			$connection_labels = ChangeView::connection_labels( $token_rows, $oauth_clients, $this->changes->connections() );
@@ -569,6 +633,14 @@ class Admin {
 		$edit_token_id = isset( $_GET['edit_token'] ) ? absint( wp_unslash( $_GET['edit_token'] ) ) : 0;
 		if ( $edit_token_id > 0 ) {
 			$edit_token = $this->tokens->get( $edit_token_id );
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of which client's permissions form to show.
+		$edit_client_id = isset( $_GET['edit_client'] ) ? absint( wp_unslash( $_GET['edit_client'] ) ) : 0;
+		$edit_client    = null;
+
+		foreach ( $edit_client_id ? $oauth_clients : array() as $oauth_client ) {
+			$edit_client = (int) $oauth_client['id'] === $edit_client_id ? $oauth_client : $edit_client;
 		}
 
 		require SOKKET_PLUGIN_DIR . 'includes/Admin/views/page.php';
@@ -625,6 +697,26 @@ class Admin {
 	}
 
 	/**
+	 * Save who gets an email when a call waits for approval.
+	 *
+	 * @since 1.9.0
+	 * @return void
+	 */
+	public function handle_save_alerts() {
+		$this->verify_request( 'sokket_save_alerts' );
+
+		$email = $this->post_flag( 'sokket_approval_mail' ) ? sanitize_email( $this->post_text( 'sokket_approval_email' ) ) : '';
+
+		if ( '' === $email && $this->post_flag( 'sokket_approval_mail' ) ) {
+			$this->redirect( 'general', 'email_invalid' );
+		}
+
+		Settings::save( array( 'approval_email' => $email ) );
+
+		$this->redirect( 'general', 'settings_saved' );
+	}
+
+	/**
 	 * Create a token.
 	 *
 	 * @since 1.0.0
@@ -640,12 +732,9 @@ class Admin {
 			$this->redirect( 'access', 'token_invalid' );
 		}
 
-		$result = $this->tokens->create(
-			$label,
-			$user_id,
-			$this->read_tools_from_post(),
-			$this->post_flag( 'sokket_read_only' )
-		);
+		list( $allowed, $approval ) = $this->read_tools_from_post();
+
+		$result = $this->tokens->create( $label, $user_id, $allowed, $this->post_flag( 'sokket_read_only' ), $approval );
 
 		if ( is_wp_error( $result ) ) {
 			$this->redirect( 'access', 'token_failed' );
@@ -672,11 +761,9 @@ class Admin {
 			$this->redirect( 'access', 'token_missing' );
 		}
 
-		$this->tokens->update_permissions(
-			$token_id,
-			$this->read_tools_from_post(),
-			$this->post_flag( 'sokket_read_only' )
-		);
+		list( $allowed, $approval ) = $this->read_tools_from_post();
+
+		$this->tokens->update_permissions( $token_id, $allowed, $this->post_flag( 'sokket_read_only' ), $approval );
 
 		$this->redirect( 'access', 'token_updated' );
 	}
@@ -745,7 +832,7 @@ class Admin {
 		);
 
 		if ( is_wp_error( $result ) ) {
-			$this->hold_message( $result->get_error_message(), 'error' );
+			self::hold_message( $result->get_error_message(), 'error' );
 		}
 
 		$this->redirect( 'changes', is_wp_error( $result ) ? 'held' : 'change_reverted', array( 'change' => $id ) );
@@ -790,7 +877,7 @@ class Admin {
 			$message .= "\n" . __( 'There are more changes in this period. Run it again to continue.', 'sokket-site-connector-for-mcp' );
 		}
 
-		$this->hold_message( $message, $report['refused'] ? 'warning' : 'success' );
+		self::hold_message( $message, $report['refused'] ? 'warning' : 'success' );
 		$this->redirect( 'changes', 'held', array( 'connection' => rawurlencode( $connection ) ) );
 	}
 
@@ -803,7 +890,7 @@ class Admin {
 	 * @param string $type    Notice type.
 	 * @return void
 	 */
-	private function hold_message( $message, $type ) {
+	public static function hold_message( $message, $type ) {
 		set_transient( 'sokket_message_' . get_current_user_id(), array( $message, $type ), 2 * MINUTE_IN_SECONDS );
 	}
 
@@ -827,6 +914,7 @@ class Admin {
 		$notices = array(
 			'settings_saved'       => array( __( 'Settings saved.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'integrations_saved'   => array( __( 'Integrations saved. Existing bearer tokens get new tools only when you tick them on Settings → Access.', 'sokket-site-connector-for-mcp' ), 'success' ),
+			'email_invalid'        => array( __( 'Enter a valid email address for the approval emails.', 'sokket-site-connector-for-mcp' ), 'error' ),
 			'token_created'        => array( __( 'Token created. Copy it now — it will not be shown again.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'token_updated'        => array( __( 'Token permissions updated.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'token_revoked'        => array( __( 'Token revoked.', 'sokket-site-connector-for-mcp' ), 'success' ),
@@ -838,6 +926,7 @@ class Admin {
 			'change_reverted'      => array( __( 'Change reverted.', 'sokket-site-connector-for-mcp' ), 'success' ),
 
 			'oauth_client_created' => array( __( 'OAuth client created.', 'sokket-site-connector-for-mcp' ), 'success' ),
+			'oauth_client_updated' => array( __( 'Client permissions updated.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'oauth_client_deleted' => array( __( 'OAuth client deleted, along with every connection it held.', 'sokket-site-connector-for-mcp' ), 'success' ),
 			'oauth_client_invalid' => array( __( 'A name and at least one valid redirect URI are required. Plaintext HTTP is only allowed on localhost.', 'sokket-site-connector-for-mcp' ), 'error' ),
 			'oauth_grant_revoked'  => array( __( 'Connection revoked. The client must be authorized again.', 'sokket-site-connector-for-mcp' ), 'success' ),
@@ -863,18 +952,33 @@ class Admin {
 	}
 
 	/**
-	 * Read the checked tool names from a submitted form.
+	 * Read the checked tools from a submitted form.
 	 *
 	 * @since 1.0.0
-	 * @return array
+	 * @return array[] Names of the allowed tools, and of those that need approval.
 	 */
 	private function read_tools_from_post() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in verify_request() before this runs.
 		$raw = isset( $_POST['sokket_tools'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['sokket_tools'] ) ) : array();
 
-		$known = array_keys( $this->registry->get_tools() );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in verify_request() before this runs.
+		$modes    = isset( $_POST['sokket_modes'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['sokket_modes'] ) ) : array();
+		$tools    = $this->registry->get_tools();
+		$allowed  = array_values( array_intersect( $raw, array_keys( $tools ) ) );
+		$approval = array();
 
-		return array_values( array_intersect( $raw, $known ) );
+		foreach ( $allowed as $name ) {
+			if ( ! empty( $tools[ $name ]['is_write'] ) && ToolModes::ON !== ( isset( $modes[ $name ] ) ? $modes[ $name ] : ToolModes::default_for( $tools[ $name ] ) ) ) {
+				$approval[] = $name;
+			}
+		}
+
+		// Without it the agent could not find out what was decided.
+		if ( $approval && ! in_array( 'get_pending_action', $allowed, true ) ) {
+			$allowed[] = 'get_pending_action';
+		}
+
+		return array( $allowed, $approval );
 	}
 
 	/**

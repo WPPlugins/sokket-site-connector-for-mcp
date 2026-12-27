@@ -221,6 +221,9 @@ final class AbilityProvider extends Integration {
 				'callback'       => function ( array $args ) use ( $name, $wrapped ) {
 					return self::call( $name, $wrapped ? ( isset( $args['input'] ) ? $args['input'] : null ) : $args );
 				},
+				'validate'       => function ( array $args ) use ( $name, $wrapped ) {
+					return self::validate( $name, $wrapped ? ( isset( $args['input'] ) ? $args['input'] : null ) : $args );
+				},
 			);
 
 			if ( ! empty( $schema ) ) {
@@ -282,6 +285,62 @@ final class AbilityProvider extends Integration {
 	}
 
 	/**
+	 * Check the input and the ability's own permissions, without running it.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param string $ability_name Ability name.
+	 * @param mixed  $input        Input.
+	 * @return true|\WP_Error
+	 */
+	private static function validate( $ability_name, $input ) {
+		$ability = wp_get_ability( $ability_name );
+
+		if ( ! $ability ) {
+			return new \WP_Error( 'sokket_ability_missing', __( 'The ability behind this tool is no longer registered.', 'sokket-site-connector-for-mcp' ) );
+		}
+
+		$input = $ability->normalize_input( self::input( $ability, $input ) );
+		$valid = is_wp_error( $input ) ? $input : $ability->validate_input( $input );
+
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+
+		$allowed = NoOutbound::run(
+			static function () use ( $ability, $input ) {
+				return $ability->check_permissions( $input );
+			}
+		);
+
+		if ( is_wp_error( $allowed ) ) {
+			return $allowed;
+		}
+
+		return $allowed ? true : new \WP_Error( 'sokket_ability_forbidden', __( 'The connected user may not do this.', 'sokket-site-connector-for-mcp' ) );
+	}
+
+	/**
+	 * Input in the form an ability expects.
+	 *
+	 * @param \WP_Ability $ability Ability.
+	 * @param mixed       $input   Input.
+	 * @return mixed
+	 */
+	private static function input( $ability, $input ) {
+		// Null makes WordPress use the schema's default. Without a default it would fail validation as "not an object".
+		if ( array() === $input ) {
+			$schema = $ability->get_input_schema();
+
+			if ( empty( $schema ) || array_key_exists( 'default', $schema ) ) {
+				return null;
+			}
+		}
+
+		return $input;
+	}
+
+	/**
 	 * Run an ability.
 	 *
 	 * @param string $ability_name Ability name.
@@ -295,14 +354,7 @@ final class AbilityProvider extends Integration {
 			return new \WP_Error( 'sokket_ability_missing', __( 'The ability behind this tool is no longer registered.', 'sokket-site-connector-for-mcp' ) );
 		}
 
-		// Null makes WordPress use the schema's default. Without a default it would fail validation as "not an object".
-		if ( array() === $input ) {
-			$schema = $ability->get_input_schema();
-
-			if ( empty( $schema ) || array_key_exists( 'default', $schema ) ) {
-				$input = null;
-			}
-		}
+		$input = self::input( $ability, $input );
 
 		$result = NoOutbound::run(
 			function () use ( $ability, $input ) {

@@ -7,6 +7,7 @@
 
 namespace SOKKET\OAuth;
 
+use SOKKET\Auth\ToolModes;
 use SOKKET\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -367,6 +368,9 @@ class Consent {
 						<span>
 							<strong><?php esc_html_e( 'Full access', 'sokket-site-connector-for-mcp' ); ?></strong>
 							<em><?php esc_html_e( 'Everything above, plus creating and updating posts and pages.', 'sokket-site-connector-for-mcp' ); ?></em>
+							<?php if ( null !== ToolModes::of_client( $client ) ) : ?>
+								<em><?php esc_html_e( 'Some changes, such as deleting, wait for an administrator’s approval.', 'sokket-site-connector-for-mcp' ); ?></em>
+							<?php endif; ?>
 						</span>
 					</label>
 				<?php endif; ?>

@@ -20,6 +20,7 @@ $sokket_nav = array(
 	Admin::PAGE_SLUG        => __( 'Dashboard', 'sokket-site-connector-for-mcp' ),
 	Admin::SETTINGS_SLUG    => __( 'Settings', 'sokket-site-connector-for-mcp' ),
 	Admin::CONNECTIONS_SLUG => __( 'Connections', 'sokket-site-connector-for-mcp' ),
+	Admin::APPROVALS_SLUG   => __( 'Approvals', 'sokket-site-connector-for-mcp' ),
 	Admin::LOGS_SLUG        => __( 'Logs', 'sokket-site-connector-for-mcp' ),
 );
 

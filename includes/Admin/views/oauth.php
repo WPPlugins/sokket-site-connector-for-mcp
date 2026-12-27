@@ -11,9 +11,17 @@
  * @var string     $oauth_metadata  Protected resource metadata URL.
  * @var string     $oauth_authorize Authorization endpoint URL.
  * @var array|bool $new_client      Just-created client, if any.
+ * @var array|null $edit_client     Client whose permissions are being edited, if any.
  */
 
+use SOKKET\Admin\Admin;
+
 defined( 'ABSPATH' ) || exit;
+
+if ( null !== $edit_client ) {
+	require SOKKET_PLUGIN_DIR . 'includes/Admin/views/partials/client-modes.php';
+	return;
+}
 ?>
 <div class="sokket-section">
 	<h2><?php esc_html_e( 'OAuth 2.1', 'sokket-site-connector-for-mcp' ); ?></h2>
@@ -188,6 +196,7 @@ defined( 'ABSPATH' ) || exit;
 						</td>
 						<td><?php echo esc_html( $sokket_client_row['last_used_at'] ? $sokket_client_row['last_used_at'] : '—' ); ?></td>
 						<td>
+							<a class="button button-small" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin::CONNECTIONS_SLUG . '&tab=oauth&edit_client=' . (int) $sokket_client_row['id'] ) ); ?>"><?php esc_html_e( 'Permissions', 'sokket-site-connector-for-mcp' ); ?></a>
 							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="sokket-inline-form">
 								<?php wp_nonce_field( 'sokket_delete_oauth_client' ); ?>
 								<input type="hidden" name="action" value="sokket_delete_oauth_client" />

@@ -26,7 +26,7 @@ $sokket_max_rows = max( 10, (int) apply_filters( 'sokket_audit_max_rows', 500 ) 
 		<?php
 		printf(
 			/* translators: %d: number of entries kept. */
-			esc_html__( 'Every tool call made over MCP: who made it, which tool, the outcome, and the object it acted on. Tool arguments are never stored. The newest %d entries are kept.', 'sokket-site-connector-for-mcp' ),
+			esc_html__( 'Every tool call made over MCP: who made it, which tool, the outcome, and the object it acted on. Tool arguments are never stored in this log. The newest %d entries are kept.', 'sokket-site-connector-for-mcp' ),
 			(int) $sokket_max_rows
 		);
 		?>

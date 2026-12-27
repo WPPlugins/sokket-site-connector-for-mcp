@@ -13,7 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Decides whether a request context may call a given tool.
  *
  * Three independent gates must all pass:
- *  1. The token's tool allowlist (the `*` wildcard is scoped, see wildcard_covers()).
+ *  1. The token's tool allowlist (the `*` wildcard is scoped, see wildcard_covers()),
+ *     or the write tools an OAuth client may use (see ToolModes).
  *  2. The token's read-only ceiling (write tools blocked on read-only tokens,
  *     deletion included).
  *  3. A real current_user_can() check against the tool's mapped capability.
@@ -68,6 +69,10 @@ class PermissionGuard {
 		}
 
 		if ( ! empty( $context['read_only'] ) && ! empty( $tool['is_write'] ) ) {
+			return false;
+		}
+
+		if ( ToolModes::OFF === ToolModes::of( $context, $tool ) ) {
 			return false;
 		}
 

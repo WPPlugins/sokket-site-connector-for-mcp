@@ -39,6 +39,7 @@ final class Settings {
 	 *
 	 * @since 1.0.0
 	 * @since 1.6.0 Added `integrations` and `sensitive_wildcard`.
+	 * @since 1.9.0 Added `approval_email`.
 	 * @return array
 	 */
 	public static function defaults() {
@@ -47,6 +48,7 @@ final class Settings {
 			'oauth_enabled'      => false,
 			'integrations'       => array(),
 			'sensitive_wildcard' => false,
+			'approval_email'     => '',
 		);
 	}
 
@@ -108,6 +110,18 @@ final class Settings {
 	}
 
 	/**
+	 * Address that gets an email when a call waits for approval.
+	 *
+	 * @since 1.9.0
+	 * @return string Empty when no email is wanted.
+	 */
+	public static function approval_email() {
+		$settings = self::all();
+
+		return is_string( $settings['approval_email'] ) ? $settings['approval_email'] : '';
+	}
+
+	/**
 	 * Persist settings.
 	 *
 	 * Keys left out keep their stored value, so the integration toggles and
@@ -126,6 +140,10 @@ final class Settings {
 			if ( array_key_exists( $flag, $settings ) ) {
 				$clean[ $flag ] = ! empty( $settings[ $flag ] );
 			}
+		}
+
+		if ( isset( $settings['approval_email'] ) ) {
+			$clean['approval_email'] = sanitize_email( (string) $settings['approval_email'] );
 		}
 
 		if ( isset( $settings['integrations'] ) && is_array( $settings['integrations'] ) ) {

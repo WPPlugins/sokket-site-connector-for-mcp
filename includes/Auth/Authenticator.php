@@ -7,6 +7,7 @@
 
 namespace SOKKET\Auth;
 
+use SOKKET\OAuth\ClientRepository;
 use SOKKET\OAuth\TokenRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -147,15 +148,73 @@ class Authenticator {
 		$read_only = ! empty( $row['read_only'] )
 			|| false === strpos( (string) $row['scope'], \SOKKET\OAuth\Discovery::SCOPE_WRITE );
 
-		// Full access reaches every tool; capabilities remain the real limit.
+		return self::oauth_context( (string) $row['client_id'], $user->ID, $read_only );
+	}
+
+	/**
+	 * Context of an OAuth connection.
+	 *
+	 * Full access reaches every tool the administrator left on for the client;
+	 * capabilities remain the real limit.
+	 *
+	 * @param string $client_id Client id.
+	 * @param int    $user_id   User id.
+	 * @param bool   $read_only Whether write tools are blocked.
+	 * @return array
+	 */
+	private static function oauth_context( $client_id, $user_id, $read_only ) {
+		$client = ( new ClientRepository() )->get( $client_id );
+
 		return array(
 			'auth'          => 'oauth',
-			'user_id'       => $user->ID,
+			'user_id'       => $user_id,
 			'token_id'      => 0,
-			'client_id'     => (string) $row['client_id'],
+			'client_id'     => $client_id,
 			'allowed_tools' => array( '*' ),
+			'tool_modes'    => $client ? ToolModes::of_client( $client ) : array(),
 			'read_only'     => $read_only,
 		);
+	}
+
+	/**
+	 * Context of a bearer token.
+	 *
+	 * @param array $row Token row.
+	 * @return array
+	 */
+	private static function token_context( array $row ) {
+		return array(
+			'auth'           => 'token',
+			'user_id'        => (int) $row['wp_user_id'],
+			'token_id'       => (int) $row['id'],
+			'allowed_tools'  => TokenManager::allowed_tools( $row ),
+			'approval_tools' => TokenManager::approval_tools( $row ),
+			'read_only'      => ! empty( $row['read_only'] ),
+		);
+	}
+
+	/**
+	 * What a connection may do at this moment, without a request from it.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param string $connection Connection key, see ChangeStore::connection().
+	 * @return array|null Request context, null when the connection was revoked.
+	 */
+	public function context_for( $connection ) {
+		list( $type, $id, $user_id ) = array_pad( explode( ':', $connection, 3 ), 3, '' );
+
+		if ( 'token' === $type ) {
+			$row = $this->tokens->get( (int) $id );
+
+			return $row && ! empty( $row['is_active'] ) && get_userdata( (int) $row['wp_user_id'] ) ? self::token_context( $row ) : null;
+		}
+
+		if ( 'oauth' === $type && \SOKKET\Settings::is_oauth_enabled() && get_userdata( (int) $user_id ) && $this->oauth_tokens->has_write_grant( $id, (int) $user_id ) ) {
+			return self::oauth_context( $id, (int) $user_id, false );
+		}
+
+		return null;
 	}
 
 	/**
@@ -194,15 +253,7 @@ class Authenticator {
 		wp_set_current_user( $user->ID );
 		$this->tokens->touch( (int) $row['id'] );
 
-		$read_only = ! empty( $row['read_only'] );
-
-		return array(
-			'auth'          => 'token',
-			'user_id'       => $user->ID,
-			'token_id'      => (int) $row['id'],
-			'allowed_tools' => TokenManager::allowed_tools( $row ),
-			'read_only'     => $read_only,
-		);
+		return self::token_context( $row );
 	}
 
 	/**

@@ -36,9 +36,10 @@ class TokenManager {
 	 * @param int    $wp_user_id    Bound WordPress user id.
 	 * @param array  $allowed_tools Tool names this token may call.
 	 * @param bool   $read_only     Whether write tools are blocked for this token.
+	 * @param array  $approval      Optional. Allowed tools that need approval for every call.
 	 * @return array|\WP_Error Array with id, token (plaintext, shown once), prefix; or WP_Error.
 	 */
-	public function create( $label, $wp_user_id, array $allowed_tools, $read_only ) {
+	public function create( $label, $wp_user_id, array $allowed_tools, $read_only, array $approval = array() ) {
 		global $wpdb;
 
 		$wp_user_id = absint( $wp_user_id );
@@ -53,16 +54,17 @@ class TokenManager {
 		$result = $wpdb->insert(
 			Installer::tokens_table(),
 			array(
-				'label'         => sanitize_text_field( $label ),
-				'token_hash'    => hash( 'sha256', $raw_token ),
-				'token_prefix'  => $prefix,
-				'wp_user_id'    => $wp_user_id,
-				'allowed_tools' => wp_json_encode( array_values( array_map( 'sanitize_key', $allowed_tools ) ) ),
-				'read_only'     => $read_only ? 1 : 0,
-				'is_active'     => 1,
-				'created_at'    => current_time( 'mysql', true ),
+				'label'          => sanitize_text_field( $label ),
+				'token_hash'     => hash( 'sha256', $raw_token ),
+				'token_prefix'   => $prefix,
+				'wp_user_id'     => $wp_user_id,
+				'allowed_tools'  => self::encode_tools( $allowed_tools ),
+				'approval_tools' => self::encode_tools( $approval ),
+				'read_only'      => $read_only ? 1 : 0,
+				'is_active'      => 1,
+				'created_at'     => current_time( 'mysql', true ),
 			),
-			array( '%s', '%s', '%s', '%d', '%s', '%d', '%d', '%s' )
+			array( '%s', '%s', '%s', '%d', '%s', '%s', '%d', '%d', '%s' )
 		);
 
 		if ( false === $result ) {
@@ -149,7 +151,7 @@ class TokenManager {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom token table; admin listing, small table.
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, label, token_prefix, wp_user_id, allowed_tools, read_only, is_active, last_used_at, created_at FROM %i ORDER BY id DESC LIMIT 200', Installer::tokens_table() ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, label, token_prefix, wp_user_id, allowed_tools, approval_tools, read_only, is_active, last_used_at, created_at FROM %i ORDER BY id DESC LIMIT 200', Installer::tokens_table() ), ARRAY_A );
 
 		return is_array( $rows ) ? $rows : array();
 	}
@@ -177,9 +179,10 @@ class TokenManager {
 	 * @param int   $token_id      Token id.
 	 * @param array $allowed_tools Tool names this token may call.
 	 * @param bool  $read_only     Whether write tools are blocked.
+	 * @param array $approval      Optional. Allowed tools that need approval for every call.
 	 * @return bool
 	 */
-	public function update_permissions( $token_id, array $allowed_tools, $read_only ) {
+	public function update_permissions( $token_id, array $allowed_tools, $read_only, array $approval = array() ) {
 		global $wpdb;
 
 		$this->flush_cache( $token_id );
@@ -188,11 +191,12 @@ class TokenManager {
 		$updated = $wpdb->update(
 			Installer::tokens_table(),
 			array(
-				'allowed_tools' => wp_json_encode( array_values( array_map( 'sanitize_key', $allowed_tools ) ) ),
-				'read_only'     => $read_only ? 1 : 0,
+				'allowed_tools'  => self::encode_tools( $allowed_tools ),
+				'approval_tools' => self::encode_tools( $approval ),
+				'read_only'      => $read_only ? 1 : 0,
 			),
 			array( 'id' => absint( $token_id ) ),
-			array( '%s', '%d' ),
+			array( '%s', '%s', '%d' ),
 			array( '%d' )
 		);
 
@@ -266,6 +270,30 @@ class TokenManager {
 		$tools = isset( $row['allowed_tools'] ) ? json_decode( (string) $row['allowed_tools'], true ) : array();
 
 		return is_array( $tools ) ? $tools : array();
+	}
+
+	/**
+	 * Decode the tools of a token row that need approval.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param array $row Token row.
+	 * @return array
+	 */
+	public static function approval_tools( array $row ) {
+		$tools = isset( $row['approval_tools'] ) ? json_decode( (string) $row['approval_tools'], true ) : array();
+
+		return is_array( $tools ) ? $tools : array();
+	}
+
+	/**
+	 * Encode a list of tool names.
+	 *
+	 * @param array $tools Tool names.
+	 * @return string
+	 */
+	private static function encode_tools( array $tools ) {
+		return (string) wp_json_encode( array_values( array_map( 'sanitize_key', $tools ) ) );
 	}
 
 	/**

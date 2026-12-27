@@ -32,6 +32,10 @@ defined( 'ABSPATH' ) || exit;
  *                            a full-access grant unless Settings allows it.
  *  - callback     (callable) function( array $args ): array|\WP_Error.
  *
+ *  - validate     (callable) function( array $args ): true|\WP_Error. Optional.
+ *                            Checks the arguments without changing anything,
+ *                            before a call is stored for approval.
+ *
  * Every definition also gets an `origin`, set here and never taken from the
  * definition itself: `core` for this plugin's own tools, `integration` for
  * tools of an enabled integration, and `addon` for tools added through the
@@ -41,6 +45,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 1.0.0
  * @since 1.6.0 Added `sensitive` and `origin`.
+ * @since 1.9.0 Added `validate`.
  */
 class Registry {
 
@@ -80,7 +85,8 @@ class Registry {
 			TemplateTools::definitions(),
 			PatternTools::definitions(),
 			CustomCssTools::definitions(),
-			HistoryTools::definitions()
+			HistoryTools::definitions(),
+			ApprovalTools::definitions()
 		);
 
 		$integration = Manager::definitions();

@@ -14,6 +14,7 @@ global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_tokens" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_audit_log" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_changes" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_pending" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_oauth_clients" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_oauth_codes" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sokket_oauth_tokens" );

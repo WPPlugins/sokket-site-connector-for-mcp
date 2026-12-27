@@ -125,6 +125,8 @@ final class ImageGenerator extends Integration {
 				'is_write'     => true,
 				'group'        => 'images',
 				'callback'     => array( __CLASS__, 'render_image_template' ),
+				// Writes the image file before the database, so it can't be rehearsed.
+				'validate'     => '__return_true',
 				'input_schema' => array(
 					'type'       => 'object',
 					'properties' => array(

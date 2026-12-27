@@ -109,6 +109,7 @@ final class ChangeStore {
 				'capability' => (string) $capability,
 				'reverts'    => array_map( 'intval', $reverts ),
 				'objects'    => $objects,
+				'approved'   => isset( $context['approved_by'] ) ? (int) $context['approved_by'] : 0,
 			),
 			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
 		);
@@ -372,6 +373,7 @@ final class ChangeStore {
 			'capability'  => isset( $data['capability'] ) ? $data['capability'] : 'manage_options',
 			'reverts'     => isset( $data['reverts'] ) ? $data['reverts'] : array(),
 			'objects'     => isset( $data['objects'] ) ? $data['objects'] : array(),
+			'approved_by' => isset( $data['approved'] ) ? (int) $data['approved'] : 0,
 			'created_at'  => $row['created_at'],
 			'reverted_at' => $row['reverted_at'],
 			'reverted_by' => (int) $row['reverted_by'],

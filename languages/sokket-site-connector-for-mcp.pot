@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T06:16:40+00:00\n"
-"Project-Id-Version: Sokket – Site Connector for MCP 1.8.0\n"
+"POT-Creation-Date: 2026-12-27T03:12:22+00:00\n"
+"Project-Id-Version: Sokket – Site Connector for MCP 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sokket-site-connector-for-mcp\n"
 "X-Domain: sokket-site-connector-for-mcp\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: sokket-site-connector-for-mcp.php:3
-#: includes/Admin/Admin.php:253
+#: includes/Admin/Admin.php:289
 msgid "Sokket – Site Connector for MCP"
 msgstr ""
 
@@ -40,184 +40,237 @@ msgstr ""
 msgid "https://beautifulplugins.com"
 msgstr ""
 
-#: includes/Admin/Admin.php:235
-#: includes/Admin/Admin.php:273
-#: includes/Admin/Admin.php:274
-#: includes/Admin/views/dashboard.php:84
+#: includes/Admin/Admin.php:271
+#: includes/Admin/Admin.php:309
+#: includes/Admin/Admin.php:310
+#: includes/Admin/views/dashboard.php:90
 #: includes/Admin/views/header.php:21
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:254
-#: includes/Admin/views/header.php:45
+#: includes/Admin/Admin.php:290
+#: includes/Admin/views/header.php:46
 msgid "Sokket"
 msgstr ""
 
-#: includes/Admin/Admin.php:264
-#: includes/Admin/Admin.php:265
+#: includes/Admin/Admin.php:300
+#: includes/Admin/Admin.php:301
 #: includes/Admin/views/header.php:20
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/Admin.php:282
-#: includes/Admin/Admin.php:283
+#: includes/Admin/Admin.php:318
+#: includes/Admin/Admin.php:319
 #: includes/Admin/views/header.php:22
 msgid "Connections"
 msgstr ""
 
-#: includes/Admin/Admin.php:292
-#: includes/Admin/Admin.php:293
+#: includes/Admin/Admin.php:328
+#: includes/Admin/Admin.php:329
+#: includes/Admin/Admin.php:383
 #: includes/Admin/views/header.php:23
+#: includes/Admin/views/partials/approval-list.php:18
+msgid "Approvals"
+msgstr ""
+
+#: includes/Admin/Admin.php:338
+#: includes/Admin/Admin.php:339
+#: includes/Admin/views/header.php:24
 msgid "Logs"
 msgstr ""
 
-#: includes/Admin/Admin.php:329
-#: includes/Admin/views/oauth.php:41
+#: includes/Admin/Admin.php:375
+#: includes/Admin/views/oauth.php:49
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Admin.php:330
-#: includes/Admin/views/oauth.php:104
+#: includes/Admin/Admin.php:376
+#: includes/Admin/views/oauth.php:112
 msgid "Access"
 msgstr ""
 
-#: includes/Admin/Admin.php:333
-#: includes/Admin/views/dashboard.php:249
+#: includes/Admin/Admin.php:379
+#: includes/Admin/views/dashboard.php:259
 msgid "OAuth"
 msgstr ""
 
-#: includes/Admin/Admin.php:334
+#: includes/Admin/Admin.php:380
 #: includes/Admin/views/clients.php:62
 msgid "Connect your AI client"
 msgstr ""
 
-#: includes/Admin/Admin.php:337
+#: includes/Admin/Admin.php:386
 #: includes/Admin/views/logs.php:24
 msgid "Activity"
 msgstr ""
 
-#: includes/Admin/Admin.php:338
+#: includes/Admin/Admin.php:387
 #: includes/Admin/views/changes.php:33
 #: includes/Admin/views/logs.php:47
 msgid "Changes"
 msgstr ""
 
-#: includes/Admin/Admin.php:427
+#: includes/Admin/Admin.php:476
 msgid "Copied!"
 msgstr ""
 
-#: includes/Admin/Admin.php:428
+#: includes/Admin/Admin.php:477
 msgid "Copy failed — select and copy manually."
 msgstr ""
 
-#: includes/Admin/Admin.php:429
+#: includes/Admin/Admin.php:478
 msgid "Testing…"
 msgstr ""
 
-#: includes/Admin/Admin.php:430
+#: includes/Admin/Admin.php:479
 msgid "Endpoint reachable. Authentication is enforced as expected."
 msgstr ""
 
-#: includes/Admin/Admin.php:431
+#: includes/Admin/Admin.php:480
 msgid "Endpoint reachable and responding to MCP requests."
 msgstr ""
 
-#: includes/Admin/Admin.php:432
+#: includes/Admin/Admin.php:481
 msgid "Endpoint did not return a JSON response. A security plugin, firewall, or permalink issue may be blocking the REST API."
 msgstr ""
 
-#: includes/Admin/Admin.php:433
+#: includes/Admin/Admin.php:482
 msgid "Could not reach the endpoint from your browser."
 msgstr ""
 
-#: includes/Admin/Admin.php:434
+#: includes/Admin/Admin.php:483
 msgid "The server is disabled. Enable it and save first."
 msgstr ""
 
-#: includes/Admin/Admin.php:777
+#: includes/Admin/Admin.php:864
 #, php-format
 msgid "%d change reverted."
 msgid_plural "%d changes reverted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Admin.php:778
+#: includes/Admin/Admin.php:865
 msgid "Nothing was reverted."
 msgstr ""
 
 #. translators: 1: change id, 2: reason.
-#: includes/Admin/Admin.php:783
+#: includes/Admin/Admin.php:870
 #, php-format
 msgid "Change #%1$d was skipped. %2$s"
 msgstr ""
 
-#: includes/Admin/Admin.php:790
+#: includes/Admin/Admin.php:877
 msgid "There are more changes in this period. Run it again to continue."
 msgstr ""
 
-#: includes/Admin/Admin.php:828
+#: includes/Admin/Admin.php:915
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:829
+#: includes/Admin/Admin.php:916
 msgid "Integrations saved. Existing bearer tokens get new tools only when you tick them on Settings → Access."
 msgstr ""
 
-#: includes/Admin/Admin.php:830
+#: includes/Admin/Admin.php:917
+msgid "Enter a valid email address for the approval emails."
+msgstr ""
+
+#: includes/Admin/Admin.php:918
 msgid "Token created. Copy it now — it will not be shown again."
 msgstr ""
 
-#: includes/Admin/Admin.php:831
+#: includes/Admin/Admin.php:919
 msgid "Token permissions updated."
 msgstr ""
 
-#: includes/Admin/Admin.php:832
+#: includes/Admin/Admin.php:920
 msgid "Token revoked."
 msgstr ""
 
-#: includes/Admin/Admin.php:833
+#: includes/Admin/Admin.php:921
 msgid "Token deleted."
 msgstr ""
 
-#: includes/Admin/Admin.php:834
+#: includes/Admin/Admin.php:922
 msgid "A label and a user are required to create a token."
 msgstr ""
 
-#: includes/Admin/Admin.php:835
+#: includes/Admin/Admin.php:923
 msgid "The token could not be created."
 msgstr ""
 
-#: includes/Admin/Admin.php:836
+#: includes/Admin/Admin.php:924
 msgid "That token no longer exists."
 msgstr ""
 
-#: includes/Admin/Admin.php:837
+#: includes/Admin/Admin.php:925
 msgid "Logs and change history cleared."
 msgstr ""
 
-#: includes/Admin/Admin.php:838
+#: includes/Admin/Admin.php:926
 msgid "Change reverted."
 msgstr ""
 
-#: includes/Admin/Admin.php:840
+#: includes/Admin/Admin.php:928
 msgid "OAuth client created."
 msgstr ""
 
-#: includes/Admin/Admin.php:841
+#: includes/Admin/Admin.php:929
+msgid "Client permissions updated."
+msgstr ""
+
+#: includes/Admin/Admin.php:930
 msgid "OAuth client deleted, along with every connection it held."
 msgstr ""
 
-#: includes/Admin/Admin.php:842
+#: includes/Admin/Admin.php:931
 msgid "A name and at least one valid redirect URI are required. Plaintext HTTP is only allowed on localhost."
 msgstr ""
 
-#: includes/Admin/Admin.php:843
+#: includes/Admin/Admin.php:932
 msgid "Connection revoked. The client must be authorized again."
 msgstr ""
 
-#: includes/Admin/Admin.php:861
+#: includes/Admin/Admin.php:950
+#: includes/Admin/ApprovalsScreen.php:177
 #: includes/Admin/Notices.php:159
 msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/Admin/ApprovalsScreen.php:124
+msgid "Sokket:"
+msgstr ""
+
+#. translators: %d: number of calls.
+#: includes/Admin/ApprovalsScreen.php:127
+#, php-format
+msgid "%d change by an AI client waits for your approval."
+msgid_plural "%d changes by AI clients wait for your approval."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/ApprovalsScreen.php:129
+#: includes/Admin/views/partials/approval-list.php:56
+msgid "Review"
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/Admin/ApprovalsScreen.php:193
+#, php-format
+msgid "You approved the call, but it failed: %s"
+msgstr ""
+
+#: includes/Admin/ApprovalsScreen.php:198
+#, php-format
+msgid "Approved and done. It is change #%d under Logs → Changes, where you can revert it."
+msgstr ""
+
+#: includes/Admin/ApprovalsScreen.php:199
+msgid "Approved and done."
+msgstr ""
+
+#: includes/Admin/ApprovalsScreen.php:206
+msgid "Rejected. Nothing was changed."
 msgstr ""
 
 #: includes/Admin/ChangeView.php:68
@@ -318,7 +371,7 @@ msgid "Title"
 msgstr ""
 
 #: includes/Admin/ChangeView.php:247
-#: includes/Tools/Registry.php:201
+#: includes/Tools/Registry.php:207
 msgid "Content"
 msgstr ""
 
@@ -366,8 +419,8 @@ msgid "Order"
 msgstr ""
 
 #: includes/Admin/ChangeView.php:258
-#: includes/Admin/views/oauth.php:160
-#: includes/Admin/views/oauth.php:213
+#: includes/Admin/views/oauth.php:168
+#: includes/Admin/views/oauth.php:222
 msgid "Name"
 msgstr ""
 
@@ -451,115 +504,126 @@ msgstr ""
 msgid "Edit permissions: %s"
 msgstr ""
 
-#: includes/Admin/views/access.php:58
+#: includes/Admin/views/access.php:59
+#: includes/Admin/views/partials/client-modes.php:72
 msgid "Update permissions"
 msgstr ""
 
-#: includes/Admin/views/access.php:68
-#: includes/OAuth/Consent.php:385
+#: includes/Admin/views/access.php:69
+#: includes/Admin/views/partials/client-modes.php:73
+#: includes/OAuth/Consent.php:389
 msgid "Cancel"
 msgstr ""
 
-#: includes/Admin/views/access.php:74
-#: includes/Admin/views/access.php:124
+#: includes/Admin/views/access.php:75
+#: includes/Admin/views/access.php:126
 msgid "Create token"
 msgstr ""
 
-#: includes/Admin/views/access.php:83
-#: includes/Admin/views/access.php:138
+#: includes/Admin/views/access.php:84
+#: includes/Admin/views/access.php:140
 msgid "Label"
 msgstr ""
 
-#: includes/Admin/views/access.php:87
+#: includes/Admin/views/access.php:88
 msgid "e.g. Claude Code on my laptop"
 msgstr ""
 
-#: includes/Admin/views/access.php:92
+#: includes/Admin/views/access.php:93
 msgid "Run as user"
 msgstr ""
 
-#: includes/Admin/views/access.php:107
+#: includes/Admin/views/access.php:108
 msgid "Every request with this token runs as this user and can never exceed their capabilities."
 msgstr ""
 
-#: includes/Admin/views/access.php:130
+#: includes/Admin/views/access.php:132
 msgid "Tokens"
 msgstr ""
 
-#: includes/Admin/views/access.php:133
+#: includes/Admin/views/access.php:135
 msgid "No tokens yet. Create one above to connect an AI client."
 msgstr ""
 
-#: includes/Admin/views/access.php:139
-#: includes/Admin/views/dashboard.php:274
+#: includes/Admin/views/access.php:141
+#: includes/Admin/views/dashboard.php:284
 msgid "Token"
 msgstr ""
 
-#: includes/Admin/views/access.php:140
+#: includes/Admin/views/access.php:142
 #: includes/Admin/views/logs.php:42
-#: includes/Admin/views/oauth.php:103
+#: includes/Admin/views/oauth.php:111
 msgid "User"
 msgstr ""
 
-#: includes/Admin/views/access.php:141
-#: includes/Admin/views/partials/tool-checkboxes.php:34
+#: includes/Admin/views/access.php:143
+#: includes/Admin/views/partials/tool-checkboxes.php:36
 msgid "Scope"
 msgstr ""
 
-#: includes/Admin/views/access.php:142
+#: includes/Admin/views/access.php:144
 msgid "Created (UTC)"
 msgstr ""
 
-#: includes/Admin/views/access.php:143
+#: includes/Admin/views/access.php:145
 msgid "Last used (UTC)"
 msgstr ""
 
-#: includes/Admin/views/access.php:144
+#: includes/Admin/views/access.php:146
 #: includes/Admin/views/changes.php:88
+#: includes/Admin/views/partials/approval-list.php:44
 msgid "Actions"
 msgstr ""
 
-#: includes/Admin/views/access.php:160
+#: includes/Admin/views/access.php:162
 msgid "revoked"
 msgstr ""
 
-#: includes/Admin/views/access.php:163
-#: includes/Admin/views/dashboard.php:253
-#: includes/Admin/views/dashboard.php:278
+#: includes/Admin/views/access.php:165
+#: includes/Admin/views/dashboard.php:263
+#: includes/Admin/views/dashboard.php:288
 msgid "read-write"
 msgstr ""
 
-#: includes/Admin/views/access.php:163
-#: includes/Admin/views/dashboard.php:253
-#: includes/Admin/views/dashboard.php:278
+#: includes/Admin/views/access.php:165
+#: includes/Admin/views/dashboard.php:263
+#: includes/Admin/views/dashboard.php:288
 msgid "read-only"
 msgstr ""
 
 #. translators: %d: number of allowed tools.
-#: includes/Admin/views/access.php:168
+#: includes/Admin/views/access.php:170
 #, php-format
 msgid "%d tool"
 msgid_plural "%d tools"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/views/access.php:189
-#: includes/Admin/views/partials/change-detail.php:85
+#. translators: %d: number of tools.
+#: includes/Admin/views/access.php:177
+#, php-format
+msgid "%d needs approval"
+msgid_plural "%d need approval"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/views/access.php:197
+#: includes/Admin/views/partials/change-detail.php:92
 msgid "Edit"
 msgstr ""
 
-#: includes/Admin/views/access.php:195
-#: includes/Admin/views/oauth.php:141
+#: includes/Admin/views/access.php:203
+#: includes/Admin/views/oauth.php:149
 msgid "Revoke"
 msgstr ""
 
-#: includes/Admin/views/access.php:202
-#: includes/Admin/views/oauth.php:195
+#: includes/Admin/views/access.php:210
+#: includes/Admin/views/oauth.php:204
 msgid "Delete"
 msgstr ""
 
-#: includes/Admin/views/access.php:213
-msgid "WordPress Application Passwords also work as an alternative: they authenticate with the user’s full capabilities and all tools enabled."
+#: includes/Admin/views/access.php:221
+msgid "WordPress Application Passwords also work as an alternative: they authenticate with the user’s full capabilities and all tools enabled, and their calls never wait for approval."
 msgstr ""
 
 #: includes/Admin/views/aside.php:19
@@ -647,6 +711,7 @@ msgstr ""
 #: includes/Admin/views/changes.php:52
 #: includes/Admin/views/changes.php:85
 #: includes/Admin/views/logs.php:43
+#: includes/Admin/views/partials/approval-list.php:41
 msgid "Connection"
 msgstr ""
 
@@ -677,6 +742,7 @@ msgstr ""
 
 #: includes/Admin/views/changes.php:86
 #: includes/Admin/views/logs.php:44
+#: includes/Admin/views/partials/approval-list.php:39
 msgid "Tool"
 msgstr ""
 
@@ -689,7 +755,7 @@ msgid "View changes"
 msgstr ""
 
 #: includes/Admin/views/changes.php:101
-#: includes/Admin/views/partials/change-detail.php:49
+#: includes/Admin/views/partials/change-detail.php:56
 msgid "Reverted"
 msgstr ""
 
@@ -766,13 +832,13 @@ msgid "Your client:"
 msgstr ""
 
 #: includes/Admin/views/clients.php:83
-#: includes/Admin/views/dashboard.php:128
+#: includes/Admin/views/dashboard.php:138
 #: includes/Admin/views/general.php:61
-#: includes/Admin/views/oauth.php:52
-#: includes/Admin/views/oauth.php:58
-#: includes/Admin/views/oauth.php:64
-#: includes/Admin/views/oauth.php:80
-#: includes/Admin/views/oauth.php:86
+#: includes/Admin/views/oauth.php:60
+#: includes/Admin/views/oauth.php:66
+#: includes/Admin/views/oauth.php:72
+#: includes/Admin/views/oauth.php:88
+#: includes/Admin/views/oauth.php:94
 msgid "Copy"
 msgstr ""
 
@@ -780,172 +846,177 @@ msgstr ""
 msgid "This plugin never connects to any AI provider. Your AI client connects to your site, authenticated with your token, and can only use the tools that token allows."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:45
+#: includes/Admin/views/dashboard.php:46
 msgid "Active tokens"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:49
+#: includes/Admin/views/dashboard.php:50
 msgid "OAuth connections"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:53
+#: includes/Admin/views/dashboard.php:54
 msgid "Tools available"
 msgstr ""
 
+#: includes/Admin/views/dashboard.php:58
+msgid "Waiting for approval"
+msgstr ""
+
 #. translators: %s: user display name.
-#: includes/Admin/views/dashboard.php:69
+#: includes/Admin/views/dashboard.php:75
 #, php-format
 msgid "👋 Hello %s"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:75
+#: includes/Admin/views/dashboard.php:81
 msgid "Welcome to Sokket"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:76
+#: includes/Admin/views/dashboard.php:82
 msgid "Your site is its own MCP server. Connect Claude, ChatGPT, Cursor or any MCP client straight to WordPress — with the tools and permissions you decide, and no data ever sent to an AI vendor by this plugin."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:80
+#: includes/Admin/views/dashboard.php:86
 msgid "Connect a client"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:101
+#: includes/Admin/views/dashboard.php:111
 msgid "Server Status"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:102
+#: includes/Admin/views/dashboard.php:112
 msgid "Where MCP clients reach this site, and how they are allowed to authenticate."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:105
+#: includes/Admin/views/dashboard.php:115
 msgid "Configure"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:112
+#: includes/Admin/views/dashboard.php:122
 msgid "MCP server"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:114
-#: includes/Admin/views/dashboard.php:120
+#: includes/Admin/views/dashboard.php:124
+#: includes/Admin/views/dashboard.php:130
 #: includes/Admin/views/general.php:19
-#: includes/Admin/views/oauth.php:23
+#: includes/Admin/views/oauth.php:31
 msgid "Enabled"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:114
-#: includes/Admin/views/dashboard.php:120
+#: includes/Admin/views/dashboard.php:124
+#: includes/Admin/views/dashboard.php:130
 #: includes/Admin/views/general.php:19
-#: includes/Admin/views/oauth.php:23
+#: includes/Admin/views/oauth.php:31
 msgid "Disabled"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:118
-#: includes/Admin/views/oauth.php:19
+#: includes/Admin/views/dashboard.php:128
+#: includes/Admin/views/oauth.php:27
 msgid "OAuth 2.1"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:124
+#: includes/Admin/views/dashboard.php:134
 #: includes/Admin/views/general.php:57
-#: includes/Admin/views/oauth.php:50
+#: includes/Admin/views/oauth.php:58
 msgid "Endpoint URL"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:138
+#: includes/Admin/views/dashboard.php:148
 #: includes/Admin/views/general.php:84
 msgid "Integrations"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:139
+#: includes/Admin/views/dashboard.php:149
 msgid "Tools for the plugins active on this site, on by default."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:142
-#: includes/Admin/views/dashboard.php:220
+#: includes/Admin/views/dashboard.php:152
+#: includes/Admin/views/dashboard.php:230
 msgid "Manage"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:151
+#: includes/Admin/views/dashboard.php:161
 msgid "No supported plugin is active. Image Generator, WooCommerce, SEO plugins and plugins that publish WordPress abilities add tools here when active."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:161
+#: includes/Admin/views/dashboard.php:171
 msgid "Active"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:163
+#: includes/Admin/views/dashboard.php:173
+#: includes/Admin/views/partials/client-modes.php:24
 msgid "Off"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:165
+#: includes/Admin/views/dashboard.php:175
 msgid "Needs update"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:178
+#: includes/Admin/views/dashboard.php:188
 msgid "Recent Activity"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:180
+#: includes/Admin/views/dashboard.php:190
 msgid "View all"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:186
+#: includes/Admin/views/dashboard.php:196
 msgid "No tool calls recorded yet. Once a client connects and runs a tool, it will show up here."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:204
+#: includes/Admin/views/dashboard.php:214
 msgid "UTC"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:218
+#: includes/Admin/views/dashboard.php:228
 msgid "Active Connections"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:227
+#: includes/Admin/views/dashboard.php:237
 msgid "Nothing is connected yet."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:228
+#: includes/Admin/views/dashboard.php:238
 msgid "Create a token"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:229
+#: includes/Admin/views/dashboard.php:239
 msgid "or enable OAuth to let a client sign in."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:289
+#: includes/Admin/views/dashboard.php:299
 msgid "Join Our Community"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:290
+#: includes/Admin/views/dashboard.php:300
 msgid "Get the latest updates, tutorials and news. Have a question or want to say hi? Come join us!"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:296
+#: includes/Admin/views/dashboard.php:306
 msgid "Facebook"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:302
+#: includes/Admin/views/dashboard.php:312
 msgid "LinkedIn"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:308
+#: includes/Admin/views/dashboard.php:318
 msgid "YouTube"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:314
+#: includes/Admin/views/dashboard.php:324
 msgid "Enjoying the plugin?"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:316
+#: includes/Admin/views/dashboard.php:326
 msgid "5 out of 5 stars"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:322
+#: includes/Admin/views/dashboard.php:332
 msgid "Leave a Review"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:326
+#: includes/Admin/views/dashboard.php:336
 msgid "A 5-star review takes a minute and helps us grow and keep improving the plugin. Thank you!"
 msgstr ""
 
@@ -1022,18 +1093,46 @@ msgstr ""
 msgid "Save integrations"
 msgstr ""
 
-#: includes/Admin/views/header.php:50
+#: includes/Admin/views/general.php:146
+msgid "Approval alerts"
+msgstr ""
+
+#: includes/Admin/views/general.php:148
+msgid "Waiting calls are always shown on the WordPress dashboard and on every Sokket screen."
+msgstr ""
+
+#: includes/Admin/views/general.php:158
+msgid "Email"
+msgstr ""
+
+#: includes/Admin/views/general.php:162
+msgid "Send an email when a call waits for approval"
+msgstr ""
+
+#: includes/Admin/views/general.php:167
+msgid "Send it to"
+msgstr ""
+
+#: includes/Admin/views/general.php:171
+msgid "Sent by your own site. It names the tool and links to the review screen, without the content of the call. Several calls in a row send one email."
+msgstr ""
+
+#: includes/Admin/views/general.php:177
+msgid "Save alerts"
+msgstr ""
+
+#: includes/Admin/views/header.php:51
 msgid "Primary"
 msgstr ""
 
-#: includes/Admin/views/header.php:64
+#: includes/Admin/views/header.php:65
 msgid "Support"
 msgstr ""
 
 #. translators: %d: number of entries kept.
 #: includes/Admin/views/logs.php:29
 #, php-format
-msgid "Every tool call made over MCP: who made it, which tool, the outcome, and the object it acted on. Tool arguments are never stored. The newest %d entries are kept."
+msgid "Every tool call made over MCP: who made it, which tool, the outcome, and the object it acted on. Tool arguments are never stored in this log. The newest %d entries are kept."
 msgstr ""
 
 #: includes/Admin/views/logs.php:36
@@ -1065,119 +1164,227 @@ msgid "This also clears the change history, so earlier changes can no longer be 
 msgstr ""
 
 #. translators: %s: link to the General tab.
-#: includes/Admin/views/oauth.php:32
+#: includes/Admin/views/oauth.php:40
 #, php-format
 msgid "Turn OAuth on from the %s tab. Until then the discovery documents return 404 and connector interfaces cannot configure themselves."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:46
+#: includes/Admin/views/oauth.php:54
 msgid "Clients discover everything they need from the endpoint URL. Each connection is approved by a signed-in user, acts as that user, and can be revoked below."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:56
+#: includes/Admin/views/oauth.php:64
 msgid "Discovery document"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:62
+#: includes/Admin/views/oauth.php:70
 msgid "Authorization endpoint"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:73
+#: includes/Admin/views/oauth.php:81
 msgid "Client credentials"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:74
+#: includes/Admin/views/oauth.php:82
 msgid "Copy the secret now. It is stored only as a hash and cannot be shown again."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:78
-#: includes/Admin/views/oauth.php:161
+#: includes/Admin/views/oauth.php:86
+#: includes/Admin/views/oauth.php:169
 msgid "Client ID"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:84
-#: includes/Admin/views/oauth.php:233
+#: includes/Admin/views/oauth.php:92
+#: includes/Admin/views/oauth.php:242
 msgid "Client secret"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:94
+#: includes/Admin/views/oauth.php:102
 msgid "Active connections"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:97
+#: includes/Admin/views/oauth.php:105
 msgid "No client has been authorized yet."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:102
+#: includes/Admin/views/oauth.php:110
 msgid "Client"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:105
+#: includes/Admin/views/oauth.php:113
 msgid "Approved (UTC)"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:106
-#: includes/Admin/views/oauth.php:164
+#: includes/Admin/views/oauth.php:114
+#: includes/Admin/views/oauth.php:172
 msgid "Last used"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:128
-#: includes/OAuth/Consent.php:359
+#: includes/Admin/views/oauth.php:136
+#: includes/OAuth/Consent.php:360
 msgid "Read-only"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:130
-#: includes/OAuth/Consent.php:368
+#: includes/Admin/views/oauth.php:138
+#: includes/OAuth/Consent.php:369
 msgid "Full access"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:152
+#: includes/Admin/views/oauth.php:160
 msgid "Registered clients"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:154
+#: includes/Admin/views/oauth.php:162
 msgid "Clients that discover this site register themselves automatically. Add one by hand only for an interface that asks you to paste a client ID and secret."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:162
-#: includes/Admin/views/oauth.php:222
+#: includes/Admin/views/oauth.php:170
+#: includes/Admin/views/oauth.php:231
 msgid "Redirect URIs"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:163
+#: includes/Admin/views/oauth.php:171
 msgid "Origin"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:184
+#: includes/Admin/views/oauth.php:192
 msgid "Added by admin"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:186
+#: includes/Admin/views/oauth.php:194
 msgid "Self-registered"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:204
+#: includes/Admin/views/oauth.php:199
+msgid "Permissions"
+msgstr ""
+
+#: includes/Admin/views/oauth.php:213
 msgid "Add a client manually"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:217
+#: includes/Admin/views/oauth.php:226
 msgid "e.g. Claude Desktop"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:228
+#: includes/Admin/views/oauth.php:237
 msgid "One per line, matched exactly. HTTPS only, except on localhost."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:237
+#: includes/Admin/views/oauth.php:246
 msgid "Issue a client secret"
 msgstr ""
 
-#: includes/Admin/views/oauth.php:240
+#: includes/Admin/views/oauth.php:249
 msgid "Only for interfaces that ask for one. Apps that cannot keep a secret should rely on PKCE instead."
 msgstr ""
 
-#: includes/Admin/views/oauth.php:246
+#: includes/Admin/views/oauth.php:255
 msgid "Create client"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:21
+msgid "All waiting calls"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:24
+msgid "Not waiting any more"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:25
+msgid "Somebody decided on this call already, or it expired. An approved call is listed under Logs."
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:36
+msgid "overwrites or deletes"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:39
+#: includes/Admin/views/partials/client-modes.php:61
+#: includes/Admin/views/partials/tool-checkboxes.php:73
+msgid "personal data"
+msgstr ""
+
+#. translators: 1: connection name, 2: user name, 3: date and time, 4: date and time.
+#: includes/Admin/views/partials/approval-detail.php:55
+#, php-format
+msgid "Asked by %1$s on %3$s UTC. It would run as %2$s. Expires on %4$s UTC."
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:69
+msgid "The picture to upload"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:71
+msgid "(empty)"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:73
+msgid "Stays as it is:"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:76
+msgid "Too long to compare here. This is the new value:"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:87
+msgid "Your decision"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:91
+msgid "This call can’t run any more:"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:102
+msgid "Note for the agent (optional)"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:106
+msgid "Approve and run"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-detail.php:107
+msgid "Reject"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-list.php:20
+msgid "Calls of tools you set to “Needs approval”. Nothing changes until you approve. A waiting call is stored with everything the agent sent, so that you can check it, and deleted as soon as you decide or when it expires."
+msgstr ""
+
+#: includes/Admin/views/partials/approval-list.php:24
+msgid "Nothing is waiting for you."
+msgstr ""
+
+#. translators: 1: link to Settings → Access, 2: link to Connections → OAuth.
+#: includes/Admin/views/partials/approval-list.php:29
+#, php-format
+msgid "Choose which tools need approval for each token under %1$s, and for each OAuth client under %2$s."
+msgstr ""
+
+#: includes/Admin/views/partials/approval-list.php:30
+msgid "Settings → Access"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-list.php:31
+msgid "Connections → OAuth"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-list.php:40
+msgid "Asked (UTC)"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-list.php:42
+msgid "Runs as"
+msgstr ""
+
+#: includes/Admin/views/partials/approval-list.php:43
+msgid "Expires (UTC)"
+msgstr ""
+
+#. translators: 1: number of calls shown, 2: number of waiting calls.
+#: includes/Admin/views/partials/approval-list.php:66
+#, php-format
+msgid "The oldest %1$d of %2$d waiting calls are shown."
 msgstr ""
 
 #: includes/Admin/views/partials/change-detail.php:26
@@ -1196,102 +1403,264 @@ msgstr ""
 msgid "%1$s, called through %2$s as %3$s on %4$s UTC."
 msgstr ""
 
+#. translators: %s: user name.
+#: includes/Admin/views/partials/change-detail.php:48
+#, php-format
+msgid "Approved by %s."
+msgstr ""
+
 #. translators: 1: date and time, 2: user name.
-#: includes/Admin/views/partials/change-detail.php:52
+#: includes/Admin/views/partials/change-detail.php:59
 #, php-format
 msgid "On %1$s UTC by %2$s."
 msgstr ""
 
-#: includes/Admin/views/partials/change-detail.php:60
+#: includes/Admin/views/partials/change-detail.php:67
 msgid "Something was edited after this change:"
 msgstr ""
 
-#: includes/Admin/views/partials/change-detail.php:68
+#: includes/Admin/views/partials/change-detail.php:75
 msgid "This change can no longer be reverted."
 msgstr ""
 
-#: includes/Admin/views/partials/change-detail.php:70
+#: includes/Admin/views/partials/change-detail.php:77
 msgid "Reverting overwrites those edits with the old values shown below."
 msgstr ""
 
-#: includes/Admin/views/partials/change-detail.php:93
+#: includes/Admin/views/partials/change-detail.php:100
 msgid "Deleted. Reverting brings it back with its old id."
 msgstr ""
 
-#: includes/Admin/views/partials/change-detail.php:95
+#: includes/Admin/views/partials/change-detail.php:102
 msgid "Its comments and revisions are not kept."
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:38
-msgid "Read-only — block every write tool for this token, even if checked below"
+#: includes/Admin/views/partials/client-modes.php:22
+#: includes/Admin/views/partials/tool-checkboxes.php:78
+msgid "Runs right away"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:43
-#: includes/Admin/views/partials/tool-checkboxes.php:46
-msgid "Allowed tools"
+#: includes/Admin/views/partials/client-modes.php:23
+#: includes/Admin/views/partials/tool-checkboxes.php:79
+msgid "Needs approval"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:59
+#. translators: %s: client name.
+#: includes/Admin/views/partials/client-modes.php:31
+#, php-format
+msgid "Permissions: %s"
+msgstr ""
+
+#: includes/Admin/views/partials/client-modes.php:34
+msgid "What this client may do when somebody gives it full access. A tool that needs approval only stores the call, until an administrator approves it under Sokket → Approvals. Connections with read-only access can’t use any of these tools."
+msgstr ""
+
+#: includes/Admin/views/partials/client-modes.php:58
+#: includes/Admin/views/partials/tool-checkboxes.php:66
 msgid "delete"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:61
+#: includes/Admin/views/partials/tool-checkboxes.php:40
+msgid "Read-only — block every write tool for this token, even if checked below"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:45
+#: includes/Admin/views/partials/tool-checkboxes.php:48
+msgid "Allowed tools"
+msgstr ""
+
+#: includes/Admin/views/partials/tool-checkboxes.php:68
 msgid "write"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:63
+#: includes/Admin/views/partials/tool-checkboxes.php:70
 msgid "read"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:66
-msgid "personal data"
+#. translators: %s: tool name.
+#: includes/Admin/views/partials/tool-checkboxes.php:77
+#, php-format
+msgid "When %s is called"
 msgstr ""
 
-#: includes/Admin/views/partials/tool-checkboxes.php:74
-msgid "Write tools and personal-data tools are off by default. Every call is additionally checked against the WordPress capabilities of the bound user."
+#: includes/Admin/views/partials/tool-checkboxes.php:88
+msgid "Write tools and personal-data tools are off by default. A tool that needs approval only stores the call, until an administrator approves it under Sokket → Approvals. Every call is additionally checked against the WordPress capabilities of the bound user."
 msgstr ""
 
-#: includes/Auth/Authenticator.php:93
+#: includes/Approvals/Alerts.php:53
+msgid "An AI client asked to change something on your site. Nothing happens until you approve it."
+msgstr ""
+
+#. translators: %s: tool name.
+#: includes/Approvals/Alerts.php:56
+#, php-format
+msgid "Tool: %s"
+msgstr ""
+
+#. translators: %s: user name.
+#: includes/Approvals/Alerts.php:58
+#, php-format
+msgid "Runs as: %s"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/Approvals/Alerts.php:60
+#, php-format
+msgid "Expires: %s UTC"
+msgstr ""
+
+#. translators: %d: number of calls.
+#: includes/Approvals/Alerts.php:62
+#, php-format
+msgid "Waiting in total: %d"
+msgstr ""
+
+#. translators: %s: URL.
+#: includes/Approvals/Alerts.php:65
+#, php-format
+msgid "Review it: %s"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/Approvals/Alerts.php:73
+#, php-format
+msgid "[%s] A change waits for your approval"
+msgstr ""
+
+#: includes/Approvals/Approvals.php:134
+msgid "Nothing has changed yet. A person has to approve this call in WordPress first. Give them the review_url, and use get_pending_action to see what they decided. Do not repeat the call."
+msgstr ""
+
+#: includes/Approvals/Approvals.php:153
+msgid "The tool is no longer available. The plugin that provides it may be inactive."
+msgstr ""
+
+#: includes/Approvals/Approvals.php:159
+msgid "The connection was revoked, or its user no longer exists."
+msgstr ""
+
+#: includes/Approvals/Approvals.php:247
+msgid "Something changed since you opened this page. Look at it again before you approve."
+msgstr ""
+
+#: includes/Approvals/Approvals.php:336
+msgid "This call is no longer waiting. Somebody decided on it already, or it expired."
+msgstr ""
+
+#: includes/Approvals/PendingStore.php:65
+msgid "This call is too large to wait for approval."
+msgstr ""
+
+#: includes/Approvals/PendingStore.php:87
+msgid "Too many calls of this connection already wait for approval. Ask the site administrator to review them first."
+msgstr ""
+
+#: includes/Approvals/PendingStore.php:108
+msgid "The call could not be stored for approval."
+msgstr ""
+
+#: includes/Approvals/Preview.php:59
+msgid "The item this call is about does not exist."
+msgstr ""
+
+#. translators: %s: id.
+#: includes/Approvals/Preview.php:227
+#, php-format
+msgid "#%s (not found)"
+msgstr ""
+
+#. translators: 1: comment id, 2: author name, 3: the comment.
+#: includes/Approvals/Preview.php:243
+#, php-format
+msgid "Comment #%1$s by %2$s: %3$s"
+msgstr ""
+
+#. translators: 1: order number, 2: customer name, 3: order total.
+#: includes/Approvals/Preview.php:247
+#, php-format
+msgid "Order #%1$s, %2$s, %3$s"
+msgstr ""
+
+#. translators: 1: change id, 2: tool name, 3: what it changed.
+#: includes/Approvals/Preview.php:251
+#, php-format
+msgid "Change #%1$s by %2$s: %3$s"
+msgstr ""
+
+#: includes/Approvals/Preview.php:303
+msgid "Site title"
+msgstr ""
+
+#: includes/Approvals/Preview.php:304
+msgid "Tagline"
+msgstr ""
+
+#: includes/Approvals/Preview.php:305
+msgid "CSS"
+msgstr ""
+
+#: includes/Approvals/Preview.php:306
+msgid "File"
+msgstr ""
+
+#: includes/Approvals/Preview.php:592
+msgid "none"
+msgstr ""
+
+#: includes/Approvals/Preview.php:603
+msgid "Yes"
+msgstr ""
+
+#: includes/Approvals/Preview.php:603
+msgid "No"
+msgstr ""
+
+#: includes/Approvals/Rehearsal.php:100
+#: includes/Mcp/Server.php:314
+msgid "The tool failed with an internal error."
+msgstr ""
+
+#: includes/Auth/Authenticator.php:94
 msgid "Authentication required. Provide a bearer token or an Application Password."
 msgstr ""
 
-#: includes/Auth/Authenticator.php:113
+#: includes/Auth/Authenticator.php:114
 msgid "OAuth connections are disabled on this site."
 msgstr ""
 
-#: includes/Auth/Authenticator.php:123
+#: includes/Auth/Authenticator.php:124
 msgid "The access token is invalid, expired, or revoked."
 msgstr ""
 
-#: includes/Auth/Authenticator.php:132
+#: includes/Auth/Authenticator.php:133
 msgid "The user bound to this connection no longer exists."
 msgstr ""
 
-#: includes/Auth/Authenticator.php:175
+#: includes/Auth/Authenticator.php:234
 msgid "Invalid or revoked token."
 msgstr ""
 
-#: includes/Auth/Authenticator.php:184
+#: includes/Auth/Authenticator.php:243
 msgid "The user bound to this token no longer exists."
 msgstr ""
 
-#: includes/Auth/Authenticator.php:277
+#: includes/Auth/Authenticator.php:328
 msgid "Rate limit exceeded. Try again in a minute."
 msgstr ""
 
-#: includes/Auth/PermissionGuard.php:38
+#: includes/Auth/PermissionGuard.php:39
 msgid "This token is not permitted to call this tool."
 msgstr ""
 
-#: includes/Auth/PermissionGuard.php:45
+#: includes/Auth/PermissionGuard.php:46
 msgid "The connected user lacks the capability required by this tool."
 msgstr ""
 
-#: includes/Auth/TokenManager.php:46
+#: includes/Auth/TokenManager.php:47
 msgid "The selected user does not exist."
 msgstr ""
 
-#: includes/Auth/TokenManager.php:69
+#: includes/Auth/TokenManager.php:71
 msgid "Failed to create the token."
 msgstr ""
 
@@ -1392,8 +1761,13 @@ msgstr[1] ""
 msgid "(Provided by the %s ability.)"
 msgstr ""
 
-#: includes/Integrations/AbilityProvider.php:295
+#: includes/Integrations/AbilityProvider.php:300
+#: includes/Integrations/AbilityProvider.php:354
 msgid "The ability behind this tool is no longer registered."
+msgstr ""
+
+#: includes/Integrations/AbilityProvider.php:320
+msgid "The connected user may not do this."
 msgstr ""
 
 #: includes/Integrations/ImageGenerator.php:58
@@ -1408,7 +1782,7 @@ msgstr ""
 msgid "Image templates"
 msgstr ""
 
-#: includes/Integrations/ImageGenerator.php:251
+#: includes/Integrations/ImageGenerator.php:253
 #: includes/Tools/ContentImages.php:113
 #: includes/Tools/CoreTools.php:345
 #: includes/Tools/CoreTools.php:651
@@ -1423,15 +1797,15 @@ msgstr ""
 msgid "Post not found."
 msgstr ""
 
-#: includes/Integrations/ImageGenerator.php:260
+#: includes/Integrations/ImageGenerator.php:262
 msgid "You are not allowed to edit the post this image is for."
 msgstr ""
 
-#: includes/Integrations/ImageGenerator.php:263
+#: includes/Integrations/ImageGenerator.php:265
 msgid "set_featured needs post_id."
 msgstr ""
 
-#: includes/Integrations/ImageGenerator.php:267
+#: includes/Integrations/ImageGenerator.php:269
 msgid "tags must be an object of name => text."
 msgstr ""
 
@@ -1612,105 +1986,109 @@ msgstr ""
 msgid "%s must be a decimal number like \"19.99\"."
 msgstr ""
 
-#: includes/Mcp/Server.php:242
-msgid "The tool failed with an internal error."
+#: includes/Mcp/Server.php:203
+msgid "(Needs approval: a call is stored until a person approves it in WordPress. You get a pending_id for get_pending_action.)"
 msgstr ""
 
-#: includes/Mcp/Server.php:278
+#: includes/Mcp/Server.php:339
 msgid "This change was too large to record, so it can’t be reverted from Sokket."
 msgstr ""
 
-#: includes/OAuth/ClientRepository.php:55
+#: includes/OAuth/ClientRepository.php:57
 msgid "Unnamed client"
 msgstr ""
 
-#: includes/OAuth/ClientRepository.php:91
+#: includes/OAuth/ClientRepository.php:95
 msgid "Failed to register the client."
 msgstr ""
 
-#: includes/OAuth/ClientRepository.php:127
+#: includes/OAuth/ClientRepository.php:131
 msgid "Redirect URIs must be absolute."
 msgstr ""
 
-#: includes/OAuth/ClientRepository.php:132
+#: includes/OAuth/ClientRepository.php:136
 msgid "Redirect URIs must not contain a fragment."
 msgstr ""
 
-#: includes/OAuth/ClientRepository.php:140
+#: includes/OAuth/ClientRepository.php:144
 msgid "That redirect URI scheme is not allowed."
 msgstr ""
 
-#: includes/OAuth/ClientRepository.php:144
+#: includes/OAuth/ClientRepository.php:148
 msgid "Plaintext HTTP redirect URIs are only allowed on loopback addresses."
 msgstr ""
 
-#: includes/OAuth/ClientRepository.php:155
+#: includes/OAuth/ClientRepository.php:159
 msgid "At least one valid redirect URI is required."
 msgstr ""
 
-#: includes/OAuth/Consent.php:80
+#: includes/OAuth/Consent.php:81
 msgid "This site is not accepting OAuth connections."
 msgstr ""
 
-#: includes/OAuth/Consent.php:141
+#: includes/OAuth/Consent.php:142
 msgid "Missing client_id."
 msgstr ""
 
-#: includes/OAuth/Consent.php:146
+#: includes/OAuth/Consent.php:147
 msgid "Unknown client. It may have been removed by an administrator."
 msgstr ""
 
-#: includes/OAuth/Consent.php:150
+#: includes/OAuth/Consent.php:151
 msgid "The redirect URI does not match any registered for this client."
 msgstr ""
 
-#: includes/OAuth/Consent.php:225
+#: includes/OAuth/Consent.php:226
 msgid "This authorization form expired. Start the connection again from your client."
 msgstr ""
 
-#: includes/OAuth/Consent.php:229
+#: includes/OAuth/Consent.php:230
 msgid "You must be signed in to approve a connection."
 msgstr ""
 
-#: includes/OAuth/Consent.php:327
-#: includes/OAuth/Consent.php:329
+#: includes/OAuth/Consent.php:328
+#: includes/OAuth/Consent.php:330
 msgid "Authorize connection"
 msgstr ""
 
 #. translators: 1: client application name, 2: site name.
-#: includes/OAuth/Consent.php:335
+#: includes/OAuth/Consent.php:336
 #, php-format
 msgid "%1$s wants to connect to %2$s through the Model Context Protocol."
 msgstr ""
 
 #. translators: %s: WordPress username.
-#: includes/OAuth/Consent.php:346
+#: includes/OAuth/Consent.php:347
 #, php-format
 msgid "It will act as %s and can never exceed that account's permissions."
 msgstr ""
 
-#: includes/OAuth/Consent.php:354
+#: includes/OAuth/Consent.php:355
 msgid "Access level"
 msgstr ""
 
-#: includes/OAuth/Consent.php:360
+#: includes/OAuth/Consent.php:361
 msgid "Browse posts, search content, and inspect site information. Nothing can be changed."
 msgstr ""
 
-#: includes/OAuth/Consent.php:369
+#: includes/OAuth/Consent.php:370
 msgid "Everything above, plus creating and updating posts and pages."
 msgstr ""
 
-#: includes/OAuth/Consent.php:382
+#: includes/OAuth/Consent.php:372
+msgid "Some changes, such as deleting, wait for an administrator’s approval."
+msgstr ""
+
+#: includes/OAuth/Consent.php:386
 msgid "Approve"
 msgstr ""
 
-#: includes/OAuth/Consent.php:391
+#: includes/OAuth/Consent.php:395
 msgid "You can revoke this connection at any time from the MCP Connector settings."
 msgstr ""
 
-#: includes/OAuth/Consent.php:407
-#: includes/OAuth/Consent.php:408
+#: includes/OAuth/Consent.php:411
+#: includes/OAuth/Consent.php:412
 msgid "Authorization failed"
 msgstr ""
 
@@ -1799,6 +2177,10 @@ msgstr ""
 
 #: includes/Rest/Controller.php:197
 msgid "Cross-origin requests are not allowed."
+msgstr ""
+
+#: includes/Tools/ApprovalTools.php:80
+msgid "No such call. It may have expired without a decision, in which case nothing was changed."
 msgstr ""
 
 #: includes/Tools/CommentTools.php:143
@@ -2364,51 +2746,51 @@ msgstr ""
 msgid "This kind of content is not available through the general content tools."
 msgstr ""
 
-#: includes/Tools/Registry.php:200
+#: includes/Tools/Registry.php:206
 msgid "Site & diagnostics"
 msgstr ""
 
-#: includes/Tools/Registry.php:202
+#: includes/Tools/Registry.php:208
 msgid "Media"
 msgstr ""
 
-#: includes/Tools/Registry.php:203
+#: includes/Tools/Registry.php:209
 msgid "Templates & parts"
 msgstr ""
 
-#: includes/Tools/Registry.php:204
+#: includes/Tools/Registry.php:210
 msgid "Patterns"
 msgstr ""
 
-#: includes/Tools/Registry.php:205
+#: includes/Tools/Registry.php:211
 msgid "Global styles & CSS"
 msgstr ""
 
-#: includes/Tools/Registry.php:206
+#: includes/Tools/Registry.php:212
 msgid "Blocks & validation"
 msgstr ""
 
-#: includes/Tools/Registry.php:207
+#: includes/Tools/Registry.php:213
 msgid "Navigation menus"
 msgstr ""
 
-#: includes/Tools/Registry.php:208
+#: includes/Tools/Registry.php:214
 msgid "Taxonomies & terms"
 msgstr ""
 
-#: includes/Tools/Registry.php:209
+#: includes/Tools/Registry.php:215
 msgid "Comments"
 msgstr ""
 
-#: includes/Tools/Registry.php:210
+#: includes/Tools/Registry.php:216
 msgid "SEO"
 msgstr ""
 
-#: includes/Tools/Registry.php:211
+#: includes/Tools/Registry.php:217
 msgid "Change history"
 msgstr ""
 
-#: includes/Tools/Registry.php:246
+#: includes/Tools/Registry.php:252
 msgid "Other"
 msgstr ""
 

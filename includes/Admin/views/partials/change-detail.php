@@ -40,6 +40,13 @@ foreach ( $sokket_conflicts as $sokket_fields ) {
 			esc_html( $sokket_user ? $sokket_user->user_login : '—' ),
 			esc_html( $change['created_at'] )
 		);
+
+		$sokket_approver = $change['approved_by'] ? get_userdata( $change['approved_by'] ) : null;
+
+		if ( $sokket_approver ) {
+			/* translators: %s: user name. */
+			echo ' ' . esc_html( sprintf( __( 'Approved by %s.', 'sokket-site-connector-for-mcp' ), $sokket_approver->user_login ) );
+		}
 		?>
 	</p>
 

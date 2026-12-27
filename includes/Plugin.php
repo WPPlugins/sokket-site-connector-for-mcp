@@ -71,7 +71,9 @@ final class Plugin {
 		$registry      = new Tools\Registry();
 		$audit_log     = new Audit\AuditLog();
 		$changes       = new History\ChangeStore();
-		$server        = new Mcp\Server( $registry, $guard, $audit_log, $changes );
+		$pending       = new Approvals\PendingStore();
+		$approvals     = new Approvals\Approvals( $pending, $registry, $guard, $audit_log, $authenticator );
+		$server        = new Mcp\Server( $registry, $guard, $audit_log, $changes, $approvals );
 		$controller    = new Rest\Controller( $server, $authenticator );
 
 		add_action( 'rest_api_init', array( $controller, 'register_routes' ) );
@@ -88,6 +90,7 @@ final class Plugin {
 
 		add_action( 'sokket_oauth_cleanup', array( $oauth_tokens, 'cleanup' ) );
 		add_action( 'sokket_oauth_cleanup', array( $changes, 'prune' ) );
+		add_action( 'sokket_oauth_cleanup', array( $pending, 'prune' ) );
 		if ( ! wp_next_scheduled( 'sokket_oauth_cleanup' ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'sokket_oauth_cleanup' );
 		}
@@ -95,6 +98,9 @@ final class Plugin {
 		if ( is_admin() ) {
 			$admin = new Admin\Admin( $token_manager, $registry, $audit_log, $oauth_clients, $oauth_tokens, $changes );
 			$admin->init();
+
+			$approvals_screen = new Admin\ApprovalsScreen( $pending, $approvals, $server );
+			$approvals_screen->init();
 
 			$notices = new Admin\Notices();
 			$notices->init();

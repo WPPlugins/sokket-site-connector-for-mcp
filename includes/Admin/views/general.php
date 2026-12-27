@@ -141,3 +141,39 @@ defined( 'ABSPATH' ) || exit;
 		<?php submit_button( __( 'Save integrations', 'sokket-site-connector-for-mcp' ) ); ?>
 	</form>
 </div>
+
+<div class="sokket-section" id="sokket-alerts">
+	<h2><?php esc_html_e( 'Approval alerts', 'sokket-site-connector-for-mcp' ); ?></h2>
+	<p class="description">
+		<?php esc_html_e( 'Waiting calls are always shown on the WordPress dashboard and on every Sokket screen.', 'sokket-site-connector-for-mcp' ); ?>
+	</p>
+
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php wp_nonce_field( 'sokket_save_alerts' ); ?>
+		<input type="hidden" name="action" value="sokket_save_alerts" />
+		<?php $sokket_email = \SOKKET\Settings::approval_email(); ?>
+
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Email', 'sokket-site-connector-for-mcp' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="sokket_approval_mail" value="1" <?php checked( '' !== $sokket_email ); ?> />
+						<?php esc_html_e( 'Send an email when a call waits for approval', 'sokket-site-connector-for-mcp' ); ?>
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="sokket_approval_email"><?php esc_html_e( 'Send it to', 'sokket-site-connector-for-mcp' ); ?></label></th>
+				<td>
+					<input type="email" id="sokket_approval_email" name="sokket_approval_email" class="regular-text" value="<?php echo esc_attr( '' !== $sokket_email ? $sokket_email : (string) get_option( 'admin_email' ) ); ?>" />
+					<p class="description">
+						<?php esc_html_e( 'Sent by your own site. It names the tool and links to the review screen, without the content of the call. Several calls in a row send one email.', 'sokket-site-connector-for-mcp' ); ?>
+					</p>
+				</td>
+			</tr>
+		</table>
+
+		<?php submit_button( __( 'Save alerts', 'sokket-site-connector-for-mcp' ) ); ?>
+	</form>
+</div>
